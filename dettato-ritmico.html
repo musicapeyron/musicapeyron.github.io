@@ -2367,7 +2367,18 @@ function getAudioContext() {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
         masterGain = audioContext.createGain();
         masterGain.gain.value = masterVolume;
-        masterGain.connect(audioContext.destination);
+        // tutto più forte (+8 dB) con un "limitatore morbido" senza ritardo:
+        // anche al massimo il suono non gracchia
+        const spinta = audioContext.createGain();
+        spinta.gain.value = 2.5;
+        const limitatore = audioContext.createWaveShaper();
+        const n = 2048, curva = new Float32Array(n);
+        for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; curva[i] = 0.97 * Math.tanh(1.2 * x) / Math.tanh(1.2); }
+        limitatore.curve = curva;
+        limitatore.oversample = "2x";
+        masterGain.connect(spinta);
+        spinta.connect(limitatore);
+        limitatore.connect(audioContext.destination);
     }
     if (audioContext.state === "suspended") audioContext.resume();
     return audioContext;
@@ -2493,7 +2504,7 @@ function scheduleTick(t, level, quiet) {
     const gain = ctx.createGain();
     osc.type = "triangle";
     osc.frequency.value = level === 2 ? 1500 : level === 1 ? 1050 : 900;
-    const peak = (level === 2 ? 0.3 : level === 1 ? 0.2 : 0.09) * (quiet ? 0.55 : 1);
+    const peak = (level === 2 ? 0.48 : level === 1 ? 0.32 : 0.15) * (quiet ? 0.55 : 1);
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.linearRampToValueAtTime(peak, t + 0.003);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
