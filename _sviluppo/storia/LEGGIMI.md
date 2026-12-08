@@ -24,6 +24,11 @@ Per le altre epoche si copia il Medioevo e si cambiano solo i dati.
   prassi e contesto («Che cos'è un oratorio?»), non su nomi, date o città («Chi scrisse…?», «In che anno…?»).
   I nomi restano solo nell'esercizio «Chi ha fatto cosa?», che Cristiano ha voluto apposta.
   Colori dei riquadri: viola = sacro (o metà destra del banner), arancio = profano (o metà sinistra).
+  **Chiare, precise, inequivocabili** (Cristiano, 8 dicembre 2026): niente metafore o allusioni nei riquadri
+  («una perla dalla forma irregolare»), niente etichette criptiche sulle frecce («la fede:», «i ricordi:»).
+  Ogni freccia deve leggersi come una frase sensata: riquadro di partenza + parola-legame + riquadro di arrivo
+  (occhio agli articoli doppi: «la scrive prima il» + «il musicista»). Quando il riquadro centrale non è il soggetto
+  giusto (chi paga, gli strumenti, dove si ascolta), la parola-legame è un'etichetta con i due punti («chi paga:»).
 - **Strumenti**: in «Che strumento è?» ogni strumento ha l'immagine d'epoca (`img`, o `epoca` se diversa) e una foto
   (`foto`: ricostruzione o strumento da museo, licenza libera, oggetto intero). Se nell'immagine d'epoca ci sono più
   strumenti, `cerchio` = ovale rosso sottile su quello giusto (coordinate su 640x400).
