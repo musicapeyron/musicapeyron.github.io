@@ -52,6 +52,11 @@ Regole complete in `_sviluppo/LEGGIMI.md` (sezione "Risparmio energetico"). In b
 animazioni infinite; durante la riproduzione si ridisegna solo quando cambia qualcosa; AudioContext in pausa
 quando tace; si ridisegna al resize solo se cambia la larghezza.
 
+## Giochi che "pulsano" (sfarfallio dello zoom)
+Su alcuni portatili lo zoom di `adatta-schermo.js` può andare avanti e indietro senza fine se l'altezza della
+schermata cambia con lo zoom. Il freno nello script lo blocca: non toglierlo. Regole per non provocarlo e prova
+(`_sviluppo/prove/sfarfallio.py`) in `_sviluppo/GUIDA-INTERFACCE-GIOCHI.md`, punto 4.2.
+
 ## Prove prima di pubblicare
 Playwright (Chromium già installato) a 1920x1080 (LIM), 1366x768 e 390x844 (telefono):
 nessun errore JavaScript, nessuna richiesta esterna prima del play, schermate guardate davvero.

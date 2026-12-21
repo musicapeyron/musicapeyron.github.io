@@ -55,6 +55,41 @@
     d.style.setProperty("--zoom", z);
   }
 
+  /* FRENO ANTI-SFARFALLIO
+     Su alcuni computer (caratteri disegnati in modo un po' diverso, Windows, scala dello schermo
+     al 125-150%) una riga di testo ci sta a un ingrandimento e va a capo a quello appena diverso:
+     la schermata cambia altezza, si ricalcola, torna come prima... e lo zoom va avanti e indietro
+     senza fine (gli elementi "pulsano"). Se lo zoom cambia direzione 3 volte in 2 secondi con la
+     stessa finestra e la stessa schermata, si ferma sul valore più piccolo visto; da lì può solo
+     scendere (se il contenuto cresce davvero), mai risalire. Si riparte da zero quando cambia la
+     finestra o la schermata. */
+  var freno = { chiave: "", storia: [], fermo: 0 };
+  function frena(el, z) {
+    var chiave = window.innerWidth + "x" + window.innerHeight + "|" + (el.id || el.className) + "|" + (window.devicePixelRatio || 1);
+    var ora = Date.now();
+    if (freno.chiave !== chiave) { freno.chiave = chiave; freno.storia = []; freno.fermo = 0; }
+    if (freno.fermo) {
+      if (z < freno.fermo - 0.005) freno.fermo = z;
+      return freno.fermo;
+    }
+    var st = freno.storia.filter(function (v) { return ora - v.t < 2000; });
+    st.push({ t: ora, z: z });
+    freno.storia = st;
+    var giri = 0, prima = 0;
+    for (var i = 1; i < st.length; i++) {
+      var d = st[i].z - st[i - 1].z;
+      if (Math.abs(d) < 0.001) continue;
+      var segno = d > 0 ? 1 : -1;
+      if (prima && segno !== prima) giri++;
+      prima = segno;
+    }
+    if (giri >= 3) {
+      freno.fermo = Math.min.apply(null, st.map(function (v) { return v.z; }));
+      return freno.fermo;
+    }
+    return z;
+  }
+
   function adatta() {
     var b = document.body;
     if (!largo.matches) {
@@ -79,6 +114,8 @@
       z -= 0.02;
       b.style.zoom = z;
     }
+    var zf = frena(el, z);
+    if (zf !== z) { z = zf; b.style.zoom = z; }
     document.documentElement.style.setProperty("--zoom", z);
   }
 

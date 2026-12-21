@@ -107,6 +107,21 @@ Esempi riusciti da guardare: `acuto-o-grave.html` (il primo, "pilota"), `nomina-
   specificità (`#gameContainer .game-col` batte `#nomeSezione`): ripetere l'id del contenitore.
 - Se lo zoom di uno stato è molto più basso degli altri, c'è un elemento troppo alto o troppo largo:
   trovarlo e ridurlo, non accettarlo.
+- **Sfarfallio (dicembre 2026, Dettato ritmico e melodico sui portatili della scuola).** Lo zoom dipende
+  dall'altezza della schermata; se l'altezza a sua volta dipende dallo zoom (una riga che va a capo solo a
+  certi ingrandimenti, un disegno che si ridimensiona con la larghezza, un arrotondamento di un pixel), si crea
+  un circolo: gli elementi "pulsano" senza fine. Succede su alcuni computer sì e su altri no (Windows, scala
+  dello schermo al 125–150%, caratteri disegnati diversi), quindi **qui spesso non si vede**. Regole:
+  1. In `adatta-schermo.js` c'è un **freno**: se lo zoom cambia direzione 3 volte in 2 s con la stessa
+     finestra e schermata, si ferma sul valore più piccolo. **Non toglierlo** e non scavalcarlo
+     (niente zoom impostati a mano dal gioco).
+  2. Nelle schermate del blocco largo, **testi e contenitori con larghezza fissa** (es. `.game { width: 1000px }`):
+     così l'impaginazione non cambia con lo zoom. Niente larghezze in `vw` o `%` della finestra dentro il blocco largo.
+  3. Righe di testo che rischiano di andare a capo (istruzioni, etichette sotto i pulsanti): dare un'altezza
+     minima pari a **due righe**, così andare a capo non cambia l'altezza della schermata.
+  4. Disegni che si adattano alla larghezza (pentagrammi VexFlow): ridisegnare **solo** quando cambia davvero
+     la larghezza della finestra, mai in risposta a un cambio di zoom o di altezza.
+  5. Prova: `_sviluppo/prove/sfarfallio.py pagina.html` (crea apposta il circolo e controlla che il freno lo fermi).
 
 ### 4.3 Pulsanti: il problema del "bordo alto"
 Mai `transform: translateY(...)` o `scale(...)` su `:hover`/`:active` dei pulsanti di gioco
