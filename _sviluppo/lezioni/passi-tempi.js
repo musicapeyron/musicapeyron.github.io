@@ -233,10 +233,10 @@ function battutaEv(lista, i0) {
 PASSI.push({
   cap: 2, breve: "Quale tempo?", titolo: "Quale tempo?",
   punti: [
-    "Manca l'indicazione di tempo! <b>Conta</b> quanti movimenti ci sono nella battuta e scegli: 2/4, 3/4 o 4/4.",
+    "Manca l'indicazione di tempo! Qui la semiminima vale 1: <b>conta</b> quanti movimenti ci sono nella battuta e scegli: 2/4, 3/4 o 4/4.",
     "Se sbagli, sotto la battuta compare il conto. Poi premi «Un'altra»."
   ],
-  quaderno: "<p>Per trovare il tempo: si <b>sommano</b> i valori delle figure di una battuta.</p>",
+  quaderno: "<p>Per scegliere fra 2/4, 3/4 e 4/4 si <b>sommano</b> i valori delle figure di una battuta.</p>",
   crea() {
     this.giuste = this.giuste || 0; this.fatte = this.fatte || 0;
     svg(VB, `<g class="scena"></g>`);

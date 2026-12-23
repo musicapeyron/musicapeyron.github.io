@@ -1306,21 +1306,22 @@ PASSI.push(passoVoci({
   breve: "Voci femminili", titolo: "Le voci femminili", L: ["soprano", "mezzo", "contralto"], vis: [["soprano"], ["soprano", "mezzo", "contralto"], ["soprano", "mezzo", "contralto"]],
   punti: [
     `Le voci si dividono in <b>registri</b>, dal più acuto al più grave. La voce femminile più acuta è il <b>soprano</b>: spesso fa la protagonista dell'opera. ${ASCOLTA("asc", "▶ Estensione", "soprano")}`,
-    `Un po' più grave c'è il <b>mezzosoprano</b> (Carmen, nell'opera di Bizet). La più grave è il <b>contralto</b>, una voce rara e scura. ${ASCOLTA("asc", "▶ Contralto", "contralto")}`,
+    `Un po' più grave c'è il <b>mezzosoprano</b> (Carmen, nell'opera di Bizet). La più grave è il <b>contralto</b>, una voce rara. ${ASCOLTA("asc", "▶ Contralto", "contralto")}`,
     "Prima della muta le voci di bambine e bambini sono acute: si chiamano <b>voci bianche</b>."
   ],
   quaderno: "<p><b>Voci femminili</b>, dalla più acuta: <b>soprano</b>, <b>mezzosoprano</b>, <b>contralto</b>. <b>Voci bianche</b>: le voci dei bambini, prima della muta.</p>",
   cart: ["<b>Soprano</b>: la più acuta", "Soprano, mezzosoprano, contralto", "Tocca una voce per sentire da dove a dove arriva"]
 }));
 PASSI.push(passoVoci({
-  breve: "Voci maschili", titolo: "Le voci maschili", L: ["tenore", "baritono", "basso"], vis: [["tenore"], ["tenore", "baritono"], ["tenore", "baritono", "basso"]],
+  breve: "Voci maschili", titolo: "Le voci maschili", L: ["tenore", "baritono", "basso"], vis: [["tenore"], ["tenore", "baritono"], ["tenore", "baritono", "basso"], ["tenore", "baritono", "basso"]],
   punti: [
-    `La voce maschile più acuta è il <b>tenore</b>: nell'opera è quasi sempre l'innamorato. Pavarotti era un tenore. ${ASCOLTA("asc", "▶ Estensione", "tenore")}`,
-    `In mezzo c'è il <b>baritono</b>, la voce maschile più comune. Figaro, il barbiere di Rossini, è un baritono. ${ASCOLTA("asc", "▶ Estensione", "baritono")}`,
-    `La più grave è il <b>basso</b>: nell'opera fa re, sacerdoti, vecchi saggi… o cattivi. ${ASCOLTA("asc", "▶ Estensione", "basso")}`
+    `Fra le voci maschili più comuni la più acuta è il <b>tenore</b>: nell'opera spesso è l'innamorato. Pavarotti era un tenore. ${ASCOLTA("asc", "▶ Estensione", "tenore")}`,
+    `In mezzo c'è il <b>baritono</b>, una voce molto comune. Figaro, il barbiere di Rossini, è un baritono. ${ASCOLTA("asc", "▶ Estensione", "baritono")}`,
+    `La più grave è il <b>basso</b>: nell'opera fa re, sacerdoti, vecchi saggi… o cattivi. ${ASCOLTA("asc", "▶ Estensione", "basso")}`,
+    "Alcuni uomini cantano ancora più in alto: sono i <b>controtenori</b>."
   ],
-  quaderno: "<p><b>Voci maschili</b>, dalla più acuta: <b>tenore</b>, <b>baritono</b>, <b>basso</b>.</p>",
-  cart: ["<b>Tenore</b>: la più acuta", "<b>Baritono</b>: in mezzo", "<b>Basso</b>: la più grave"]
+  quaderno: "<p><b>Voci maschili</b>, dalla più acuta: <b>tenore</b>, <b>baritono</b>, <b>basso</b>. <b>Controtenori</b>: uomini che cantano più in alto dei tenori.</p>",
+  cart: ["<b>Tenore</b>: la più acuta", "<b>Baritono</b>: in mezzo", "<b>Basso</b>: la più grave", "<b>Controtenori</b>: ancora più acuti"]
 }));
 PASSI.push(passoVoci({
   breve: "Tutte insieme", titolo: "Le sei voci a confronto", L: ["soprano", "mezzo", "contralto", "tenore", "baritono", "basso"], vis: [["soprano", "mezzo", "contralto", "tenore", "baritono", "basso"], ["soprano", "tenore", "contralto", "basso"], ["soprano", "mezzo", "contralto", "tenore", "baritono", "basso"]],
@@ -1423,7 +1424,7 @@ PASSI.push(passoQuiz({
 }));
 
 /* ---------- 10. Che voce è? ---------- */
-const IND_V = { soprano: ["La voce femminile più acuta", "Nel coro sta in cima: canta la parte più alta"], mezzo: ["La voce femminile di mezzo", "La voce di Carmen, nell'opera di Bizet"], contralto: ["La voce femminile più grave", "Nel coro canta subito sotto i soprani"], tenore: ["La voce maschile più acuta", "Nell'opera è quasi sempre l'innamorato", "La voce di Luciano Pavarotti"], baritono: ["La voce maschile di mezzo", "La voce di Figaro, il barbiere di Rossini"], basso: ["La voce maschile più grave", "Nel coro canta la parte più bassa"] };
+const IND_V = { soprano: ["La voce femminile più acuta", "Nel coro sta in cima: canta la parte più alta"], mezzo: ["La voce femminile di mezzo", "La voce di Carmen, nell'opera di Bizet"], contralto: ["La voce femminile più grave", "Nel coro canta subito sotto i soprani"], tenore: ["Fra tenore, baritono e basso è il più acuto", "Nell'opera spesso è l'innamorato", "La voce di Luciano Pavarotti"], baritono: ["La voce maschile di mezzo", "La voce di Figaro, il barbiere di Rossini"], basso: ["La voce maschile più grave", "Nel coro canta la parte più bassa"] };
 PASSI.push(passoQuiz({
   cap: 3, breve: "Che voce è?", titolo: "Che voce è?",
   punti: ["Leggi l'indizio: di quale <b>registro</b> si parla?", "Dalla più acuta: soprano, mezzosoprano, contralto · tenore, baritono, basso."],

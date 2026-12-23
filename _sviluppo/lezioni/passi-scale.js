@@ -82,7 +82,7 @@ PASSI.push(passoCostruisci({
     `Fra MI e FA serve un tono, quindi il FA si <b>alza</b>: ${NA("fa", "#")}. Ora lo schema è giusto. ${ASCOLTA("asc", "▶ Ascolta", "1")}`,
     "Il diesis serve sempre, quindi si scrive una volta sola <b>all'inizio</b>, dopo la chiave: è l'<b>armatura di chiave</b>. Vale per tutti i FA del brano."
   ],
-  quaderno: `<p><b>Sol maggiore</b>: sol la si do re mi <b>fa${A("#")}</b> sol. <b>Armatura di chiave</b>: le alterazioni scritte dopo la chiave, che valgono per tutto il brano.</p>`,
+  quaderno: `<p><b>Sol maggiore</b>: sol la si do re mi <b>fa${A("#")}</b> sol. <b>Armatura di chiave</b>: le alterazioni scritte dopo la chiave, che valgono per tutto il brano (se non cambiano).</p>`,
   cErr: "Manca un tono fra MI e FA", cOk: `MI – ${NA("fa", "#")} = <b>tono</b>: ora è giusto`, cArm: `Armatura: un diesis, ${NA("fa", "#")}`
 }));
 PASSI.push(passoCostruisci({
@@ -101,7 +101,7 @@ const LA_m = daGradi("la", 3, "", MIN);
 PASSI.push({
   cap: 2, breve: "Lo schema", titolo: "La scala minore naturale",
   punti: [
-    `Suoniamo i tasti bianchi partendo dal <b>LA</b>. Le note sono le stesse di DO maggiore, ma il <b>colore</b> è diverso, più malinconico. ${ASCOLTA("su", "▶ Ascolta")}`,
+    `Suoniamo i tasti bianchi partendo dal <b>LA</b>. Le note sono le stesse di DO maggiore, ma l'<b>effetto</b> è diverso: ascolta e confronta. ${ASCOLTA("su", "▶ Ascolta")}`,
     "Lo schema è cambiato: <b>T S T T S T T</b>. È la scala <b>minore naturale</b>.",
     "I <b>semitoni</b> ora sono fra il <b>II e il III</b> grado e fra il <b>V e il VI</b>."
   ],
@@ -124,7 +124,7 @@ PASSI.push({
   crea() { svg(VB, `<g class="scena"></g>`); strumenti([{ gruppo: [["Do maggiore", "M"], ["Do minore", "m"]].map(([t, k]) => ({ t, fn: () => this.asc(k) })), id: "gMm" }, { t: "▶ Solo le terze", fn: () => this.terze() }]); },
   disegna(k) {
     fermaTutto(); this.k = k; scenaScala(k === "M" ? DO_M : DO_m, { semitoni: true }); document.querySelectorAll("#gMm .btn").forEach((b, i) => b.classList.toggle("on", (i === 0) === (k === "M")));
-    cart(k === "M" ? "Do maggiore: suono <b>luminoso</b>" : "Do minore: suono più <b>scuro</b>", false);
+    cart(k === "M" ? "Do maggiore: <b>terza maggiore</b> dalla tonica" : "Do minore: <b>terza minore</b> dalla tonica", false);
   },
   asc(k) { this.disegna(k); suonaScala(k === "M" ? DO_M : DO_m); },
   terze() { fermaTutto(); this.disegna("M"); suona(60, .1, .7); suona(64, .7, 1); suona(60, 1.6, 1.3); suona(64, 1.6, 1.3); cart("DO – MI: <b>terza maggiore</b>", false); dopo(3200, () => { this.k = "m"; scenaScala(DO_m, { semitoni: true }); segna("gMm", document.querySelectorAll("#gMm .btn")[1]); suona(60, .1, .7); suona(63, .7, 1); suona(60, 1.6, 1.3); suona(63, 1.6, 1.3); cart(`DO – ${NA("mi", "b")}: <b>terza minore</b>`, false); }); },
@@ -167,9 +167,9 @@ PASSI.push({
   punti: [
     `<b>Naturale</b>: la conosciamo già. Fra VII e VIII c'è un <b>tono</b>, e la fine sembra poco decisa. ${ASCOLTA("asc", "▶ Ascolta", "0")}`,
     `<b>Armonica</b>: si alza il <b>VII</b> grado (${NA("sol", "#")}), così il VII «tira» verso la tonica. Fra VI e VII nasce un salto di 1 tono e mezzo, che ricorda le melodie mediorientali. ${ASCOLTA("asc", "▶ Ascolta", "1")}`,
-    `<b>Melodica</b>: salendo si alzano il <b>VI</b> e il <b>VII</b> (${NA("fa", "#")}, ${NA("sol", "#")}); scendendo si torna alla <b>naturale</b>. ${ASCOLTA("asc", "▶ Ascolta", "2")}`
+    `<b>Melodica</b>: salendo si alzano il <b>VI</b> e il <b>VII</b> (${NA("fa", "#")}, ${NA("sol", "#")}); scendendo di solito si torna alla <b>naturale</b>. ${ASCOLTA("asc", "▶ Ascolta", "2")}`
   ],
-  quaderno: "<p>Minore <b>naturale</b>: nessun cambiamento. <b>Armonica</b>: VII grado alzato di un semitono. <b>Melodica</b>: VI e VII alzati in salita, naturale in discesa.</p>",
+  quaderno: "<p>Minore <b>naturale</b>: nessun cambiamento. <b>Armonica</b>: VII grado alzato di un semitono. <b>Melodica</b>: VI e VII alzati in salita, di solito naturale in discesa.</p>",
   crea() { svg(VB, `<g class="scena"></g>`); strumenti([{ gruppo: ["naturale", "armonica", "melodica"].map((t, i) => ({ t, fn: () => this.asc(i) })), id: "gTre" }]); },
   disegna(k) { fermaTutto(); scenaScala([LA_m, LA_ARM, LA_MEL][k], { semitoni: true }); document.querySelectorAll("#gTre .btn").forEach((b, i) => b.classList.toggle("on", i === k)); cart(["Minore <b>naturale</b>", `Minore <b>armonica</b>: ${NA("sol", "#")}`, "Minore <b>melodica</b>: in salita"][k], false); },
   asc(k) {
@@ -223,7 +223,7 @@ PASSI.push(passoQuiz({
   },
   ascolta: q => { fermaTutto(); q.risolta ? suonaScala(q.L) : suonaSenza(q.L, 100, 430); },
   giusto: q => `${NA(q.L[0].nome, q.L[0].a)} ${q.k === "M" ? "maggiore: terza maggiore" : "minore: terza minore"} dalla tonica`,
-  sbagliato: () => "Riascolta solo le <b>prime tre note</b>: la terza è luminosa o scura?"
+  sbagliato: () => "Riascolta solo le <b>prime tre note</b>: dalla prima alla terza ci sono 2 toni o 1 e mezzo?"
 }));
 
 /* ---------- 12. Ripasso ---------- */
@@ -232,8 +232,8 @@ PASSI.push(passoRipasso([
   [2, "Diatonica e cromatica", "diatonica: 7 note, 5 toni e 2 semitoni. Cromatica: 12 note, tutte a distanza di semitono."],
   [3, "Scala maggiore", "T T S T T T S. Semitoni fra III-IV e VII-VIII."],
   [6, "Scala minore naturale", "T S T T S T T. Semitoni fra II-III e V-VI."],
-  [4, "Armatura di chiave", "le alterazioni scritte dopo la chiave: valgono per tutto il brano."],
+  [4, "Armatura di chiave", "le alterazioni scritte dopo la chiave: valgono per tutto il brano (se non cambiano)."],
   [7, "Maggiore o minore", "lo decide il III grado: a una terza maggiore o a una terza minore dalla tonica."],
   [8, "Relativa minore", "stessa armatura della maggiore, tonica 1 tono e mezzo più in basso (do maggiore – la minore)."],
-  [9, "Armonica e melodica", "armonica: VII alzato. Melodica: VI e VII alzati in salita, naturale in discesa."]
+  [9, "Armonica e melodica", "armonica: VII alzato. Melodica: VI e VII alzati in salita, di solito naturale in discesa."]
 ], [["ascolta-scala.html", "👂 Ascolta la scala"], ["identifica-tonalita.html", "🎯 Identifica la tonalità"], ["alterazioni.html", "📖 Le alterazioni"]]));

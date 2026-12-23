@@ -1201,9 +1201,9 @@ PASSI.push({
   punti: [
     `In <b>3/4</b> la scatola è più piccola: la somma deve fare <b>3</b>. ${ASCOLTA("asc")}`,
     `In <b>2/4</b> deve fare <b>2</b>. La minima da sola basta! ${ASCOLTA("asc")}`,
-    "Attenzione: la <b>semibreve</b> vale 4, quindi in 2/4 e in 3/4 <b>non ci sta</b>. Per una battuta tutta in silenzio, invece, si usa sempre la <b>pausa di semibreve</b>, in qualsiasi tempo."
+    "Attenzione: la <b>semibreve</b> vale 4, quindi in 2/4 e in 3/4 <b>non ci sta</b>. Per una battuta tutta in silenzio, invece, si usa la <b>pausa di semibreve</b>, anche in 2/4 e in 3/4."
   ],
-  quaderno: "<p>In <b>2/4</b> la somma fa 2, in <b>3/4</b> fa 3, in <b>4/4</b> fa 4. La pausa di semibreve indica una <b>battuta intera</b> di silenzio in qualsiasi tempo.</p>",
+  quaderno: "<p>In <b>2/4</b> la somma fa 2, in <b>3/4</b> fa 3, in <b>4/4</b> fa 4. La pausa di semibreve indica una <b>battuta intera</b> di silenzio, anche in 2/4 e in 3/4.</p>",
   crea() { svg(VB, `<g class="scena"></g>`); strumenti([{ gruppo: [2, 3, 4].map(m => ({ t: m + "/4", fn: () => { this.disegna(m); this.asc(); } })), id: "gT4" }, { t: "🎲 Un altro modo", fn: () => { this.disegna(this.m); this.asc(); } }]); },
   MODI: { 2: [["h"], ["q", "q"], ["8", "8", "q"], ["q", "8", "8"], ["q.", "8"], ["q", "qr"]], 3: [["h", "q"], ["q", "q", "q"], ["h."], ["q", "h"], ["8", "8", "q", "q"], ["q", "8", "8", "q"], ["h", "qr"]], 4: [["h", "h"], ["q", "q", "h"], ["w"], ["h.", "q"], ["q", "8", "8", "h"]] },
   disegna(m, i) {
@@ -1292,7 +1292,7 @@ PASSI.push(passoRipasso([
   [4, "Quanto fa la somma", "in 2/4 fa 2 · in 3/4 fa 3 · in 4/4 fa 4."],
   [2, "Troppo corta o troppo lunga", "se la somma è minore manca una nota o una pausa; se è maggiore c'è una figura di troppo."],
   [3, "Completare", "sommo i valori che ci sono, sottraggo dal totale, scelgo la figura (o la pausa) che vale quanto manca."],
-  [4, "Battuta di silenzio", "una battuta intera di silenzio si scrive con la pausa di semibreve, in qualsiasi tempo."],
+  [4, "Battuta di silenzio", "una battuta intera di silenzio si scrive con la pausa di semibreve, anche in 2/4 e in 3/4."],
   [5, "Le travi", "di solito uniscono le note dello stesso movimento: 2 crome o 4 semicrome."]
 ], [["costruttore-di-battute.html", "🧱 Costruttore di battute"], ["dettato-ritmico.html", "✍️ Dettato ritmico"], ["tempi-semplici.html", "📖 I tempi semplici"]]));
 

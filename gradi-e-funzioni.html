@@ -1405,9 +1405,9 @@ function passoFunz(o) {
 PASSI.push(passoFunz({
   breve: "Casa e tensione", titolo: "Tonica e dominante: casa e tensione",
   punti: [
-    `L'accordo di <b>I</b> è la <b>casa</b>: dà riposo. Un brano comincia e finisce quasi sempre qui. ${ASCOLTA("asc", "▶ Ascolta", "0")}`,
+    `L'accordo di <b>I</b> è la <b>casa</b>: dà riposo. Un brano di solito finisce qui, e spesso comincia anche. ${ASCOLTA("asc", "▶ Ascolta", "0")}`,
     `L'accordo di <b>V</b> crea <b>tensione</b>: dentro c'è la sensibile (SI), che vuole salire al DO. Se ci fermiamo qui restiamo in sospeso. ${ASCOLTA("asc", "▶ I – V", "0,2")}`,
-    `Quando dal V si torna al I la tensione <b>si scioglie</b>. È la fine più usata di tutta la musica: si chiama <b>cadenza perfetta</b>. ${ASCOLTA("asc", "▶ V – I", "2,0")}`
+    `Quando dal V si torna al I la tensione <b>si scioglie</b>. È uno dei modi più usati per finire: si chiama <b>cadenza perfetta</b>. ${ASCOLTA("asc", "▶ V – I", "2,0")}`
   ],
   quaderno: "<p><b>Tonica</b> (I): riposo, è la casa. <b>Dominante</b> (V): tensione, vuole tornare alla tonica. <b>Cadenza perfetta</b>: V – I, il passaggio che chiude un brano.</p>",
   fasi: [[0], [0, 2], [2, 0]], cart: ["Accordo di I: <b>casa</b>", "Dal I al V: <b>tensione</b>", "Dal V al I: <b>si torna a casa</b>"],
@@ -1426,15 +1426,15 @@ PASSI.push(passoFunz({
 }));
 
 /* ---------- 6. Altri giri ---------- */
-const GIRI = [["I – V – VI – IV", [0, 4, 5, 3], "Lo usano tantissime canzoni pop"], ["I – VI – IV – V", [0, 5, 3, 4], "Il «giro di do» delle canzoni anni '50 e '60"], ["VI – IV – I – V", [5, 3, 0, 4], "Comincia dal minore: più malinconico"]];
+const GIRI = [["I – V – VI – IV", [0, 4, 5, 3], "Lo usano tantissime canzoni pop"], ["I – VI – IV – V", [0, 5, 3, 4], "In tante canzoni degli anni '50 e '60"], ["VI – IV – I – V", [5, 3, 0, 4], "Gli stessi accordi, ma comincia dal minore"]];
 PASSI.push({
   cap: 1, breve: "I giri famosi", titolo: "I giri delle canzoni",
   punti: [
     `Aggiungiamo un accordo minore, il <b>VI</b>. Con quattro accordi si fanno i giri di moltissime canzoni pop. ${ASCOLTA("asc", "▶ I V VI IV", "0")}`,
-    `Il «<b>giro di do</b>» era la base di tante canzoni degli anni '50 e '60. ${ASCOLTA("asc", "▶ I VI IV V", "1")}`,
-    `Cambiando l'ordine cambia il carattere. Questo comincia dall'accordo minore. ${ASCOLTA("asc", "▶ VI IV I V", "2")}`
+    `Il giro <b>I – VI – IV – V</b> si sente in tante canzoni degli anni '50 e '60. In do maggiore: do, la minore, fa, sol. ${ASCOLTA("asc", "▶ I VI IV V", "1")}`,
+    `Cambiando l'ordine cambia l'effetto. Questo comincia dall'accordo minore: che differenza senti? ${ASCOLTA("asc", "▶ VI IV I V", "2")}`
   ],
-  quaderno: "<p><b>Giro armonico</b>: una successione di accordi che si ripete. Esempi: I – VI – IV – V («giro di do»); I – V – VI – IV (molto usato nel pop).</p>",
+  quaderno: "<p><b>Giro armonico</b>: una successione di accordi che si ripete. Esempi: I – VI – IV – V (in do maggiore: do, la minore, fa, sol); I – V – VI – IV (molto usato nel pop).</p>",
   crea() { svg(VB, `<g class="scena"></g>`); strumenti([{ gruppo: GIRI.map(([t], i) => ({ t: t.replace(/ – /g, " "), fn: () => this.asc(i) })), id: "gGiri" }]); },
   disegna(i) { fermaTutto(); this.i = +i; const G = GIRI[this.i]; scenaAccordi(G[1].map(k => ({ n: ACG[k], su: ROM[k], giu: ACG[k][0], sotto: SPECIE[SG[k]].nome, fondo: "f" })), { basso: true, yb: 220, x0: 270, x1: 880 }); document.querySelectorAll("#gGiri .btn").forEach((b, k) => b.classList.toggle("on", k === this.i)); cart(`<b>${G[0]}</b> <span class="piccolo">· ${G[2]}</span>`, false); },
   asc(i) {
@@ -1474,8 +1474,8 @@ PASSI.push({
 /* ---------- 8. Quale accordo? ---------- */
 const BATT = { 0: ["q:c4 q:e4 q:g4 q:e4", "q:g4 q:e4 h:c4", "h:e4 q:c4 q:g4", "q:e4 q:c4 q:e4 q:g4"], 3: ["q:f4 q:a4 q:c5 q:a4", "q:c5 q:a4 h:f4", "h:a4 q:f4 q:c5", "q:a4 q:f4 q:a4 q:c5"], 4: ["q:g4 q:b4 q:d5 q:b4", "q:d5 q:b4 h:g4", "h:b4 q:g4 q:d5", "q:b4 q:g4 q:b4 q:d5"] };
 PASSI.push(passoQuiz({
-  cap: 3, breve: "Quale accordo?", titolo: "Quale accordo accompagna la battuta?",
-  punti: ["Siamo in <b>do maggiore</b>. Leggi le note: con quale accordo stanno meglio?", "I = do mi sol · IV = fa la do · V = sol si re."],
+  cap: 3, breve: "Quale accordo?", titolo: "Quale accordo contiene le note della battuta?",
+  punti: ["Siamo in <b>do maggiore</b>. Leggi le note: quale accordo le contiene <b>tutte</b>?", "I = do mi sol · IV = fa la do · V = sol si re."],
   opzioni: [["I", 0], ["IV", 3], ["V", 4]], domanda: "I, IV o V?",
   nuova: q => { q.k = caso([0, 3, 4]); const j = Math.floor(Math.random() * 4); q.ev = BATT[q.k][j]; q.chiave = q.k + "-" + j; return q.k; },
   disegna(q, risolta) {

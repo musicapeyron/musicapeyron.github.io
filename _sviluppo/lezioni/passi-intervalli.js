@@ -157,8 +157,8 @@ PASSI.push(passoQualita({
 PASSI.push(passoQualita({
   breve: "Terze", titolo: "Terze maggiori e terze minori", fasi: [0, 1, 2], da: 60, a: 74,
   punti: [
-    `<b>Terza maggiore</b>: 2 <b>toni</b>, cioè 4 semitoni. Esempio: DO-MI. Ha un suono <b>luminoso</b>. ${ASCOLTA("es", "▶ Ascolta", "0")}`,
-    `<b>Terza minore</b>: 1 <b>tono e mezzo</b>, cioè 3 semitoni. Esempio: RE-FA. Ha un suono più <b>scuro</b>. ${ASCOLTA("es", "▶ Ascolta", "1")}`,
+    `<b>Terza maggiore</b>: 2 <b>toni</b>, cioè 4 semitoni. Esempio: DO-MI. ${ASCOLTA("es", "▶ Ascolta", "0")}`,
+    `<b>Terza minore</b>: 1 <b>tono e mezzo</b>, cioè 3 semitoni. Esempio: RE-FA. Che differenza senti? ${ASCOLTA("es", "▶ Ascolta", "1")}`,
     "Un trucco: se fra le due note passi da <b>MI-FA</b> o da <b>SI-DO</b>, la terza è <b>minore</b>. Con le note naturali le terze maggiori sono solo tre: DO-MI, FA-LA, SOL-SI."
   ],
   quaderno: "<p><b>Terza maggiore</b> = 2 toni (DO-MI, FA-LA, SOL-SI). <b>Terza minore</b> = 1 tono e mezzo (RE-FA, MI-SOL, LA-DO, SI-RE).</p>",
@@ -172,9 +172,9 @@ PASSI.push(passoQualita({
     `Quarte, quinte e ottave non sono né maggiori né minori: si dicono <b>giuste</b> (o <b>perfette</b>). <b>Quarta giusta</b>: 2 toni e ½. ${ASCOLTA("es", "▶ Ascolta", "0")}`,
     `<b>Quinta giusta</b>: 3 toni e ½. ${ASCOLTA("es", "▶ Ascolta", "1")}`,
     `<b>Ottava giusta</b>: 6 toni, cioè 12 semitoni. ${ASCOLTA("es", "▶ Ascolta", "2")}`,
-    `Un'eccezione: <b>FA-SI</b> è una quarta di <b>3 toni</b>, più larga delle altre. Si dice <b>aumentata</b>. Il suo suono è teso. ${ASCOLTA("es", "▶ Ascolta", "3")}`
+    `Due eccezioni di <b>3 toni</b>: FA-SI, quarta <b>aumentata</b>, e SI-FA, quinta <b>diminuita</b>. ${ASCOLTA("es", "▶ Ascolta", "3")}`
   ],
-  quaderno: "<p><b>Quarta giusta</b> = 2 toni e ½ (DO-FA) · <b>quinta giusta</b> = 3 toni e ½ (DO-SOL) · <b>ottava giusta</b> = 6 toni (DO-DO). Eccezione: FA-SI è una quarta <b>aumentata</b> (3 toni).</p>",
+  quaderno: "<p><b>Quarta giusta</b> = 2 toni e ½ (DO-FA) · <b>quinta giusta</b> = 3 toni e ½ (DO-SOL) · <b>ottava giusta</b> = 6 toni (DO-DO). Di 3 toni: FA-SI, quarta <b>aumentata</b>; SI-FA, quinta <b>diminuita</b>.</p>",
   esempi: [[N8("do"), N8("fa"), "quarta <b>giusta</b>", "DO-FA"], [N8("do"), N8("sol"), "quinta <b>giusta</b>", "DO-SOL"], [N8("do"), N8("do", 5), "ottava <b>giusta</b>", "DO-DO"], [N8("fa"), N8("si"), "quarta <b>aumentata</b>", "FA-SI"]]
 }));
 
@@ -254,7 +254,7 @@ PASSI.push(passoRipasso([
   [4, "Riga o spazio", "3ª, 5ª, 7ª: riga-riga o spazio-spazio. 2ª, 4ª, 6ª, 8ª: riga-spazio."],
   [5, "Seconda", "maggiore = 1 tono; minore = 1 semitono (MI-FA e SI-DO)."],
   [6, "Terza", "maggiore = 2 toni (DO-MI); minore = 1 tono e mezzo (RE-FA)."],
-  [7, "Intervalli giusti", "quarta = 2 toni e ½ · quinta = 3 toni e ½ · ottava = 6 toni."],
+  [7, "Intervalli giusti", "quarta = 2 toni e ½ · quinta = 3 toni e ½ · ottava = 6 toni. Eccezioni: FA-SI e SI-FA (3 toni)."],
   [8, "Aumentato e diminuito", "aumentato: 1 semitono in più di giusto o maggiore. Diminuito: 1 semitono in meno di giusto o minore."],
   [8, "Le alterazioni", "cambiano la qualità dell'intervallo, mai il numero."]
 ], [["nomina-intervalli.html", "🎯 Nomina gli intervalli"], ["ascolta-intervalli.html", "👂 Ascolta gli intervalli"], ["alterazioni.html", "📖 Tono e semitono"]]));

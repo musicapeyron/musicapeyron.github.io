@@ -51,13 +51,13 @@ PASSI.push({
   cap: 0, breve: "La frase", titolo: "La frase musicale",
   punti: [
     `Quando parliamo usiamo delle frasi, con una pausa per respirare. Anche la musica! Una <b>frase musicale</b> è un pezzo di melodia che ha un <b>senso compiuto</b>. ${ASCOLTA("asc", "▶ Ascolta", "1")}`,
-    "Di solito dura <b>4 battute</b> e finisce con una nota lunga: lì chi canta o suona uno strumento a fiato può <b>respirare</b>.",
+    "Spesso dura <b>4 battute</b> (o 8) e finisce con una nota lunga: lì chi canta o suona uno strumento a fiato può <b>respirare</b>.",
     `Spesso due frasi si parlano: la prima fa una <b>domanda</b> e resta in sospeso, la seconda dà la <b>risposta</b> e finisce sulla tonica. ${ASCOLTA("asc", "▶ Tutte e due", "2")}`
   ],
-  quaderno: "<p><b>Frase musicale</b>: parte di melodia con un senso compiuto, di solito di 4 battute. <b>Domanda</b>: finisce in sospeso. <b>Risposta</b>: finisce sulla tonica, conclusa.</p>",
+  quaderno: "<p><b>Frase musicale</b>: parte di melodia con un senso compiuto, spesso di 4 battute (o di 8). <b>Domanda</b>: finisce in sospeso. <b>Risposta</b>: finisce sulla tonica, conclusa.</p>",
   crea() { svgGioia(); strumenti([{ t: "▶ La domanda", fn: () => this.asc(1) }, { t: "▶ Domanda e risposta", cls: "forte", fn: () => this.asc(2) }, { suggerimento: "Inno alla gioia, Beethoven" }]); },
   asc(n) { n = +n; dueFrasi(this, n); const sec = .4, t = suonaScena(this.Ba, { sec, senzaColpi: true }); if (n > 1) suonaScena(this.Bb, { sec, senzaColpi: true, insieme: true, da: 16 * sec + .25 }); },
-  fase(f, anim) { dueFrasi(this, f === 2 ? 2 : 1); if (f === 1) { const B = this.Ba; q1(".s1").insertAdjacentHTML("beforeend", `<text class="titoletto" x="${B.x(14) + 60}" y="290" style="font-size:38px;fill:#6D28D9">respiro</text><path class="guida-l" d="M${B.x(14) + 60} 250 V215" style="stroke:#6D28D9;stroke-width:5"/>`); } cart(["Una <b>frase</b>: 4 battute", "Alla fine si <b>respira</b>", "<b>Domanda</b> e <b>risposta</b>"][f], anim); ascoltaNelTesto(this); }
+  fase(f, anim) { dueFrasi(this, f === 2 ? 2 : 1); if (f === 1) { const B = this.Ba; q1(".s1").insertAdjacentHTML("beforeend", `<text class="titoletto" x="${B.x(14) + 60}" y="290" style="font-size:38px;fill:#6D28D9">respiro</text><path class="guida-l" d="M${B.x(14) + 60} 250 V215" style="stroke:#6D28D9;stroke-width:5"/>`); } cart(["Questa <b>frase</b>: 4 battute", "Alla fine si <b>respira</b>", "<b>Domanda</b> e <b>risposta</b>"][f], anim); ascoltaNelTesto(this); }
 });
 
 /* ---------- 2. Uguale, variato, diverso ---------- */
@@ -116,10 +116,10 @@ PASSI.push(passoForma({
   breve: "La canzone", titolo: "Strofa e ritornello: la canzone", L: [["S1", "R", "S2", "R"], ["I", "S1", "R", "S2", "R", "P", "R"]], fasi: [0, 0, 1], tasti: ["la base", "completa"], o: { y: 60, h: 220 }, cart: ["Strofa e ritornello", "Una canzone intera"], extra: [NOTA_F("il ritornello è la parte che resta in testa"), NOTA_F("intro e ponte rendono tutto più vario")],
   punti: [
     `Quasi tutte le canzoni pop alternano <b>strofa</b> e <b>ritornello</b>. ${ASCOLTA("asc", "▶ Ascolta", "0")}`,
-    "Nella <b>strofa</b> la melodia si ripete ma le <b>parole cambiano</b>: racconta la storia. Nel <b>ritornello</b> parole e musica sono <b>sempre uguali</b>: è la parte che si ricorda.",
-    `Spesso ci sono anche un'<b>introduzione</b> strumentale (intro) e un <b>ponte</b> (bridge), una parte nuova prima dell'ultimo ritornello. ${ASCOLTA("asc", "▶ Ascolta", "1")}`
+    "Nella <b>strofa</b> di solito la melodia si ripete ma le <b>parole cambiano</b>. Il <b>ritornello</b> torna più volte, di solito con <b>parole e musica uguali</b>.",
+    `Spesso ci sono anche un'<b>introduzione</b> strumentale (intro) e un <b>ponte</b> (bridge), una parte nuova, spesso prima dell'ultimo ritornello. ${ASCOLTA("asc", "▶ Ascolta", "1")}`
   ],
-  quaderno: "<p><b>Strofa</b>: stessa musica, parole diverse. <b>Ritornello</b>: musica e parole sempre uguali. <b>Intro</b>: inizio strumentale. <b>Ponte</b> (bridge): parte nuova prima dell'ultimo ritornello.</p>"
+  quaderno: "<p><b>Strofa</b>: di solito stessa musica, parole diverse. <b>Ritornello</b>: torna più volte, di solito con musica e parole uguali. <b>Intro</b>: l'inizio, spesso strumentale. <b>Ponte</b> (bridge): parte nuova, spesso prima dell'ultimo ritornello.</p>"
 }));
 
 /* ---------- 7. Uguale, variato o diverso? ---------- */
@@ -148,12 +148,12 @@ PASSI.push(passoQuiz({
 
 /* ---------- 9. Ripasso ---------- */
 PASSI.push(passoRipasso([
-  [1, "Frase musicale", "parte di melodia con un senso compiuto, di solito di 4 battute."],
+  [1, "Frase musicale", "parte di melodia con un senso compiuto, spesso di 4 battute (o di 8)."],
   [1, "Domanda e risposta", "la prima frase resta in sospeso, la seconda finisce sulla tonica."],
   [2, "Ripetizione, variazione, contrasto", "A A · A A' · A B."],
   [3, "Forma", "come sono ordinate le parti di un brano. Binaria: AB. Ternaria: ABA."],
   [4, "Rondò", "ABACA: il ritornello torna sempre, gli episodi cambiano."],
   [5, "Tema con variazioni", "una melodia ripetuta e ogni volta trasformata."],
-  [6, "Strofa e ritornello", "strofa: stessa musica, parole diverse. Ritornello: sempre uguale."],
+  [6, "Strofa e ritornello", "strofa: di solito stessa musica, parole diverse. Ritornello: torna più volte, di solito uguale."],
   [6, "Intro e ponte", "l'inizio strumentale; la parte nuova prima dell'ultimo ritornello."]
 ], [["segni-di-ripetizione.html", "📖 I segni di ripetizione"], ["dettato-melodico.html", "🎼 Dettato melodico"], ["storia-classicismo.html", "🏛️ Il Classicismo"]]));

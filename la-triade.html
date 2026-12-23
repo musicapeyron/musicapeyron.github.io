@@ -1413,7 +1413,7 @@ PASSI.push(passoSpecie({
   es: [[DO_M3, "DO", "do maggiore"], [triade("re", 4, "", "M"), "RE", "re maggiore"], [triade("fa", 4, "", "M"), "FA", "fa maggiore"]],
   punti: [
     `La triade è fatta di <b>due terze</b>, come due mattoni. In DO MI SOL sotto c'è una terza <b>maggiore</b> (2 toni), sopra una <b>minore</b> (1 tono e mezzo). ${ASCOLTA("asc", "▶ Ascolta", "0")}`,
-    "È la <b>triade maggiore</b>: suono <b>luminoso</b>, stabile.",
+    "È la <b>triade maggiore</b>. Ascoltatela bene: fra poco la confrontiamo con la minore.",
     `Partendo da RE serve il ${NA("fa", "#")}: RE ${NA("fa", "#")} LA. Contiamo sempre i toni! ${ASCOLTA("asc", "▶ Ascolta", "1")}`
   ],
   quaderno: `<p><b>Triade maggiore</b>: terza maggiore + terza minore. Do mi sol; re fa${A("#")} la; fa la do.</p>`
@@ -1423,7 +1423,7 @@ PASSI.push(passoSpecie({
   es: [[DO_m3, "DO", "do minore"], [triade("re", 4, "", "m"), "RE", "re minore"], [triade("mi", 4, "", "m"), "MI", "mi minore"]],
   punti: [
     `Scambiamo i mattoni: sotto la terza <b>minore</b>, sopra la <b>maggiore</b>. DO ${NA("mi", "b")} SOL. ${ASCOLTA("asc", "▶ Ascolta", "0")}`,
-    "È la <b>triade minore</b>: suono più <b>scuro</b>, malinconico.",
+    "È la <b>triade minore</b>. Che effetto vi fa, rispetto alla maggiore?",
     `RE FA LA è già minore senza alterazioni. ${ASCOLTA("asc", "▶ Ascolta", "1")}`
   ],
   quaderno: `<p><b>Triade minore</b>: terza minore + terza maggiore. Do mi${A("b")} sol; re fa la; mi sol si.</p>`
@@ -1444,8 +1444,8 @@ PASSI.push(passoSpecie({
   breve: "Diminuita, eccedente", titolo: "La triade diminuita e l'eccedente", fasi: [0, 1, 1],
   es: [[triade("si", 4, "", "dim").map(n => NOTA(n.nome, n.ott - 1, n.a)), "diminuita", "si diminuita"], [DO_e, "eccedente", "do eccedente"]],
   punti: [
-    `Due terze <b>minori</b>: triade <b>diminuita</b>. SI RE FA. La quinta è più stretta del normale e il suono è teso, da film giallo. ${ASCOLTA("asc", "▶ Ascolta", "0")}`,
-    `Due terze <b>maggiori</b>: triade <b>eccedente</b> (o aumentata). DO MI ${NA("sol", "#")}. La quinta è più larga: suono strano, come in un sogno. ${ASCOLTA("asc", "▶ Ascolta", "1")}`,
+    `Due terze <b>minori</b>: triade <b>diminuita</b>. SI RE FA. La quinta è più stretta: 3 toni invece di 3 e mezzo. ${ASCOLTA("asc", "▶ Ascolta", "0")}`,
+    `Due terze <b>maggiori</b>: triade <b>eccedente</b> (o aumentata). DO MI ${NA("sol", "#")}. La quinta è più larga: 4 toni. ${ASCOLTA("asc", "▶ Ascolta", "1")}`,
     "Sono accordi <b>instabili</b>: l'orecchio aspetta che si muovano verso un accordo maggiore o minore."
   ],
   quaderno: `<p><b>Triade diminuita</b>: due terze minori (si re fa). <b>Triade eccedente</b>: due terze maggiori (do mi sol${A("#")}). Sono accordi instabili.</p>`
@@ -1476,7 +1476,7 @@ PASSI.push(passoQuiz({
   },
   ascolta: q => { fermaTutto(); suonaAccordo(q.L, .1, 1.7); suonaAccordo(q.L, 2, 1.7, { arp: true }); },
   giusto: q => `${NA(q.L[0].nome)} ${SPECIE[q.k].nome}: ${nomeT(q.L)}`,
-  sbagliato: () => "Riascolta: il suono è <b>luminoso</b> o <b>scuro</b>?"
+  sbagliato: () => "Riascolta le note una alla volta: fra la <b>prima</b> e la <b>seconda</b> ci sono 2 toni o 1 e mezzo?"
 }));
 
 /* ---------- 9. Che specie è? ---------- */
@@ -1500,10 +1500,10 @@ PASSI.push(passoRipasso([
   [1, "Accordo", "tre o più note diverse suonate insieme."],
   [2, "Triade", "accordo di tre note a distanza di terza: fondamentale, terza e quinta."],
   [2, "Fondamentale", "la nota da cui si parte: dà il nome all'accordo."],
-  [3, "Triade maggiore", "terza maggiore + terza minore (do mi sol): suono luminoso."],
-  [4, "Triade minore", `terza minore + terza maggiore (do mi${A("b")} sol): suono più scuro.`],
-  [6, "Triade diminuita", "due terze minori (si re fa): suono teso."],
-  [6, "Triade eccedente", `due terze maggiori (do mi sol${A("#")}): suono sospeso.`]
+  [3, "Triade maggiore", "terza maggiore + terza minore (do mi sol)."],
+  [4, "Triade minore", `terza minore + terza maggiore (do mi${A("b")} sol).`],
+  [6, "Triade diminuita", "due terze minori (si re fa)."],
+  [6, "Triade eccedente", `due terze maggiori (do mi sol${A("#")}).`]
 ], [["costruisci-triade.html", "🧱 Costruisci la triade"], ["nomina-triade.html", "🎯 Nomina la triade"], ["ascolta-accordi.html", "👂 Ascolta gli accordi"], ["identifica-accordi.html", "🔎 Identifica gli accordi"]]));
 
 /* ================= navigazione ================= */

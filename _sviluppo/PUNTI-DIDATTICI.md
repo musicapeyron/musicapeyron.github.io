@@ -701,6 +701,9 @@ Stesso motore delle altre (`_sviluppo/lezioni/`): si spiega un punto alla volta,
   motore in `schede-motore.js`, stampa in `schede.css`. Le verifiche nascono da un **codice di 4 lettere**: A e B hanno gli stessi punti e la stessa
   difficoltà, ma note, battute e ordine diversi; con lo stesso codice si ristampano domande e soluzioni. Si dice «punteggio», mai «voto».
   Con «Fronte-retro» ogni scheda comincia su un foglio nuovo.
+- **Prova tu** nei riassunti di due facciate (pentagramma, ripetizioni, scale, tonalità): due domande veloci con le soluzioni stampate al contrario, per controllarsi da soli.
+- **Verifiche sempre in una facciata** (tutte le 21 lezioni).
+- **Regola per i testi di schede e lezioni:** dire sempre in che tempo siamo o quale figura vale 1; niente aggettivi soggettivi sui suoni («luminoso», «scuro»): si fa ascoltare e si chiede «che differenza sentite?»; «di solito» e «spesso» dove ci sono eccezioni.
 - **Carte** (`carte-doppio.html`, `carte-memory.html`, motore `carte-giochi.js`): le stesse regole, note e foto dei giochi a schermo. Giocare con le carte vere
   serve quando non ci sono i dispositivi, a gruppi; in Doppio il foglio dei nomi aiuta chi non conosce ancora tutti i segni.
 - **Percorso per classe** (`percorso.html`): segue il programma di Cristiano con qualche spostamento: qualità del suono all'inizio; tempi semplici subito

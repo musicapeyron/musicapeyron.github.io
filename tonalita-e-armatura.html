@@ -1324,11 +1324,11 @@ const POSD = [8, 5, 9, 6], POSB = [4, 7, 3, 6];
 PASSI.push({
   cap: 1, breve: "Dopo la chiave", titolo: "L'armatura di chiave",
   punti: [
-    "Le alterazioni che servono sempre si scrivono una volta sola, <b>subito dopo la chiave</b>: è l'<b>armatura di chiave</b>. Vale per tutto il brano e in tutte le ottave.",
+    "Le alterazioni che servono sempre si scrivono una volta sola, <b>subito dopo la chiave</b>: è l'<b>armatura di chiave</b>. Vale per tutto il brano (se non cambia) e in tutte le ottave.",
     `I <b>diesis</b> compaiono sempre in questo ordine: <b>${NA("fa", "", false)} do sol re la mi si</b>. Se ce n'è uno solo è ${NA("fa", "#")}; se sono due, ${NA("fa", "#")} e ${NA("do", "#")}.`,
     `I <b>bemolli</b> arrivano nell'ordine contrario: <b>si mi la re sol do fa</b>. Uno solo: ${NA("si", "b")}. Due: ${NA("si", "b")} e ${NA("mi", "b")}.`
   ],
-  quaderno: "<p><b>Armatura di chiave</b>: le alterazioni scritte dopo la chiave. Valgono per tutto il brano. Ordine dei diesis: <b>fa do sol re la mi si</b>. Ordine dei bemolli: <b>si mi la re sol do fa</b>.</p>",
+  quaderno: "<p><b>Armatura di chiave</b>: le alterazioni scritte dopo la chiave. Valgono per tutto il brano (se non cambiano). Ordine dei diesis: <b>fa do sol re la mi si</b>. Ordine dei bemolli: <b>si mi la re sol do fa</b>.</p>",
   K: [["2 diesis", "D", "#", ["fa", "do"]], ["7 diesis", "C#", "#", ["fa", "do", "sol", "re", "la", "mi", "si"]], ["7 bemolli", "Cb", "b", ["si", "mi", "la", "re", "sol", "do", "fa"]]],
   crea() { svg(VB, `<g class="scena"></g>`); strumenti([{ gruppo: this.K.map(([t], i) => ({ t, fn: () => this.disegna(i) })), id: "gArm" }, { suggerimento: "Imparate le due file a memoria" }]); },
   disegna(i) {
@@ -1416,7 +1416,7 @@ PASSI.push({
 PASSI.push({
   cap: 2, breve: "Quale delle due?", titolo: "Maggiore o relativa minore?",
   punti: [
-    `L'armatura da sola non basta. Primo indizio: l'<b>ultima nota</b>, che quasi sempre è la tonica. Qui è DO: do maggiore. ${ASCOLTA("asc", "▶ Ascolta", "M")}`,
+    `L'armatura da sola non basta. Primo indizio: l'<b>ultima nota</b>, che di solito è la tonica. Qui è DO: do maggiore. ${ASCOLTA("asc", "▶ Ascolta", "M")}`,
     `Stessa armatura, ma ora finisce su <b>LA</b>: è la minore. ${ASCOLTA("asc", "▶ Ascolta", "m")}`,
     `Secondo indizio: nella minore il <b>VII grado</b> è spesso alzato (${NA("sol", "#")}). Se trovi un'alterazione che <b>non</b> è in chiave, pensa alla minore. Terzo indizio: l'<b>orecchio</b>.`
   ],
@@ -1460,7 +1460,7 @@ PASSI.push(passoQuiz({
 /* ---------- 9. Ripasso ---------- */
 PASSI.push(passoRipasso([
   [1, "Tonalità", "le note di una scala organizzate intorno a una nota principale, la tonica."],
-  [2, "Armatura di chiave", "le alterazioni scritte dopo la chiave: valgono per tutto il brano."],
+  [2, "Armatura di chiave", "le alterazioni scritte dopo la chiave: valgono per tutto il brano (se non cambiano)."],
   [2, "Ordine delle alterazioni", "diesis: fa do sol re la mi si. Bemolli: si mi la re sol do fa."],
   [3, "Con i diesis", "la tonica maggiore è un semitono sopra l'ultimo diesis."],
   [4, "Con i bemolli", "la tonica maggiore è il penultimo bemolle. Con uno solo: fa maggiore."],
