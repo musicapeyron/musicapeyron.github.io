@@ -234,7 +234,7 @@
         <span class="gruppo" title="Ritmo della serie"><button type="button" class="tondo" id="prec" aria-label="Ritmo precedente">◀</button><span class="quale" id="quale">1/8</span><button type="button" class="tondo" id="succ" aria-label="Ritmo successivo">▶</button></span>
         <span class="gradini" id="gradini" role="group" aria-label="Difficoltà"><button type="button" data-g="0">Facile</button><button type="button" data-g="1">Medio</button><button type="button" data-g="2">Difficile</button></span>
         <span class="gruppo" title="Velocità (battiti al minuto)"><button type="button" class="tondo" id="meno" aria-label="Più lento">−</button><span class="bpm" id="bpm"></span><button type="button" class="tondo" id="piu" aria-label="Più veloce">+</button></span>
-        <label class="interr" title="Metronomo durante l'esercizio. Spento: si sente solo il conteggio iniziale"><input type="checkbox" id="clic"> Clic</label>
+        <label class="interr" title="Metronomo durante l'esercizio. Spento: si sente solo il conteggio iniziale"><input type="checkbox" id="clic"> Metronomo</label>
         <label class="interr" title="Acceso: il ritmo scritto si vede anche mentre suona. Spento: si vede solo quando tocca a voi ripeterlo (prima il suono, poi il simbolo)"><input type="checkbox" id="simbolo"> 👁 Ritmo scritto</label>
         <button type="button" class="azione" id="apriOpz">⚙️ Opzioni</button>
         <button type="button" class="azione" id="intero" title="Schermo intero, per la LIM">⛶<span class="et-intero"> Schermo intero</span></button>
@@ -687,7 +687,7 @@
   const OPZIONI = [
     { k: "suono", chiave: "suono2", et: "Suono del ritmo", v: [["rullante", "🥁 Rullante"], ["piano", "🎹 Pianoforte (suono lungo)"]] },
     { k: "pause", chiave: "pause2", et: "Sulle pause", v: [["piede", "Charleston col piede"], ["chiuso", "Charleston chiuso"], ["legno", "Legnetto"], ["no", "Silenzio"]] },
-    { k: "sudd", et: "Il clic batte", v: [["0", "Solo i movimenti"], ["1", "Anche le suddivisioni"]] },
+    { k: "sudd", et: "Il metronomo batte", v: [["0", "Solo i movimenti"], ["1", "Anche le suddivisioni"]] },
     { k: "ripeti", et: "Ogni ritmo", v: [[1, "Una volta"], [2, "Due volte"]] },
     { k: "battute", et: "Battute per ritmo", v: [["tappa", "Come la tappa"], ["1", "1"], ["2", "2"], ["4", "4"]] },
     { k: "quanti", et: "Ritmi per serie", v: [[4, "4"], [8, "8"], [12, "12"]] }

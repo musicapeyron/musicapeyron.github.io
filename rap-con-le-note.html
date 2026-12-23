@@ -454,6 +454,12 @@ body.senza-colori .staff g.vf-stavenote { fill: #111827; stroke: #111827; }
 .btn.stop { border-color: rgba(248,113,113,0.35); background: rgba(127,29,29,0.25); color: #fca5a5; }
 .btn.stop:hover { background: rgba(127,29,29,0.4); }
 
+/* LA BASE DA SOLA: suonarla a oltranza o scaricarla */
+.base-box { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 14px; padding: 9px 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); }
+.base-tit { font-weight: 700; font-size: 0.86rem; color: #cbd5e1; margin-right: auto; }
+.base-box .btn { padding: 9px 14px; font-size: 0.84rem; }
+.base-play.suona { background: #16A34A; border-color: #16A34A; color: #fff; }
+
 /* BARRA STRUMENTI */
 .toolbar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 20px; }
 .volume-control { display: flex; align-items: center; gap: 8px; }
@@ -782,6 +788,7 @@ body.senza-colori .staff g.vf-stavenote { fill: #111827; stroke: #111827; }
     .menu-screen > label.opt-row:nth-of-type(2) { grid-row: 8; }
     .menu-screen > .type-pick { grid-row: 9; }
     .menu-screen > .levels { grid-row: 4 / 10; grid-column: 2; align-self: start; margin-top: 4px; }
+    .menu-screen > .base-box { grid-row: 4 / 10; grid-column: 2; align-self: end; margin: 0 0 58px; }
     .menu-screen > .toolbar { grid-row: 4 / 10; grid-column: 2; align-self: end; }
     .menu-screen > .home-note:not(#modeNote) { grid-row: 10; grid-column: 1 / -1; }
     /* opzioni del pentagramma a coppie, una accanto all'altra */
@@ -849,6 +856,9 @@ body.senza-colori .staff g.vf-stavenote { fill: #111827; stroke: #111827; }
     .level-card b { font-size: 0.9rem; }
     .level-card small { font-size: 0.7rem; }
     .home-note { margin-top: 8px; font-size: 0.72rem; }
+    .base-box { margin-top: 10px; padding: 7px 8px 7px 10px; gap: 6px; flex-wrap: nowrap; }
+    .base-tit { font-size: 0.74rem; }
+    .base-box .btn { padding: 8px 9px; font-size: 0.74rem; white-space: nowrap; }
     /* partita: quattro caselle in riga */
     .stats { grid-template-columns: repeat(4, 1fr); }
     .rotate-hint { margin: 0 0 6px; padding: 5px 10px; font-size: 0.72rem; }
@@ -931,6 +941,12 @@ body.senza-colori .staff g.vf-stavenote { fill: #111827; stroke: #111827; }
             <span class="level-badge">3</span>
             <span><b>Salita e discesa</b><small>la formula intera, andata e ritorno, poi dal re</small></span>
         </button>
+    </div>
+
+    <div class="base-box">
+        <span class="base-tit">🥁 Solo la base</span>
+        <button class="btn base-play" id="basePlay" aria-pressed="false" title="Suona la base senza fermarsi, finché non la fermi tu">🔁 Suona a oltranza</button>
+        <button class="btn" id="baseDownload" title="Scarica la base in MP3">⬇️ Scarica</button>
     </div>
 
     <p class="home-note">Ogni livello si fa tre volte di fila sulla stessa base: una nota per battito, poi due, poi quattro.</p>
@@ -2256,7 +2272,55 @@ document.addEventListener("keydown", e => {
     setType(saved || "scale");
 })();
 
+/* ---------- la base da sola: a oltranza (l'anello non ha stacchi) o da scaricare ---------- */
+let baseSource = null, baseGain = null;
+function mostraBase(on) {
+    $("basePlay").classList.toggle("suona", on);
+    $("basePlay").setAttribute("aria-pressed", on ? "true" : "false");
+    $("basePlay").textContent = on ? "⏹ Ferma la base" : "🔁 Suona a oltranza";
+}
+function fermaBase(sospendi) {
+    if (!baseSource) return;
+    const src = baseSource, g = baseGain, now = audioContext.currentTime;
+    baseSource = baseGain = null;
+    g.gain.setValueAtTime(1, now);
+    g.gain.linearRampToValueAtTime(0.0001, now + 0.15);
+    try { src.stop(now + 0.2); } catch (e) {}
+    mostraBase(false);
+    // risparmio energetico: l'audio riposa quando tace
+    if (sospendi) setTimeout(() => { if (!baseSource && !running && audioContext.state === "running") audioContext.suspend(); }, 400);
+}
+let baseInArrivo = false;
+function suonaBase() {
+    if (baseInArrivo) return;
+    const ctx = getAudioContext();
+    baseInArrivo = true;
+    loadMusic().then(() => {
+        baseInArrivo = false;
+        if (running || homeScreen.style.display === "none") return;
+        baseGain = ctx.createGain(); baseGain.connect(masterGain);
+        baseSource = ctx.createBufferSource();
+        baseSource.buffer = musicBuffer;
+        baseSource.loop = true;
+        baseSource.loopStart = musicOffset;
+        baseSource.loopEnd = Math.min(musicOffset + LOOP_SECONDS, musicBuffer.duration);
+        baseSource.playbackRate.value = rate;
+        baseSource.connect(baseGain);
+        baseSource.start(ctx.currentTime + 0.05, musicOffset);
+        mostraBase(true);
+    }).catch(() => { baseInArrivo = false; });
+}
+$("basePlay").addEventListener("click", () => baseSource ? fermaBase(true) : suonaBase());
+$("baseDownload").addEventListener("click", () => {
+    const href = URL.createObjectURL(new Blob([decodeBase64(BEAT_MP3)], { type: "audio/mpeg" }));
+    const a = document.createElement("a");
+    a.href = href; a.download = "Base rap - musicascuole.it.mp3";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 3000);
+});
+
 function playLevel(i) {
+    fermaBase(false);
     currentLevel = i;
     finished = false;
     finalOverlay.classList.remove("show");
@@ -2316,6 +2380,7 @@ bpmButtons.forEach(btn => {
     btn.addEventListener("click", () => {
         rate = parseFloat(btn.dataset.rate);
         bpm = (60 / PULSE) * rate;
+        if (baseSource) baseSource.playbackRate.value = rate;
         bpmButtons.forEach(b => b.classList.toggle("active", b === btn));
         updateStats();
         if (running) setMessage("La nuova velocità vale dal prossimo avvio");

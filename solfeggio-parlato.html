@@ -162,8 +162,8 @@
     <div class="comandi">
       <button type="button" class="via" id="via">▶ Solfeggia</button>
       <span class="gruppo" title="Velocità (battiti al minuto)"><button type="button" class="tondo" id="meno" aria-label="Più lento">−</button><span class="bpm" id="bpm"></span><button type="button" class="tondo" id="piu" aria-label="Più veloce">+</button></span>
-      <span class="gruppo clic-g"><label class="interr senza" title="Metronomo udibile durante l'esercizio (il conteggio iniziale si sente sempre)"><input type="checkbox" id="clic"> Clic</label>
-        <select id="sudd" aria-label="Suddivisione del clic" title="Suddivisione: oltre ai movimenti, il clic batte anche le parti di ogni movimento (più piano)">
+      <span class="gruppo clic-g"><label class="interr senza" title="Metronomo udibile durante l'esercizio (il conteggio iniziale si sente sempre)"><input type="checkbox" id="clic"> Metronomo</label>
+        <select id="sudd" aria-label="Suddivisione del metronomo" title="Suddivisione: oltre ai movimenti, il metronomo batte anche le parti di ogni movimento (più piano)">
           <option value="1">♩ movimenti</option><option value="2">♪♪ in 2</option><option value="3">♪♪♪ in 3</option><option value="4">♬♬ in 4</option></select></span>
       <label class="interr" title="Scrive il nome sopra ogni nota"><input type="checkbox" id="nomi"> Nomi</label>
       <label class="interr" title="Colora le note"><input type="checkbox" id="colori"> Colori</label>
@@ -431,7 +431,7 @@
     const pos = posA(adesso()), { inizi, tot } = solf;
     if (pos >= tot) { ferma(); return; }
     let m = 0, qIn = 0, conta = 0;
-    if (pos < 0) conta = Math.ceil(-pos / solf.B - 1e-6);
+    if (pos < 0) conta = Math.max(1, Math.floor((pos + solf.lung) / solf.B + 1e-6) + 1);   // si conta in avanti: 1 2 3 4
     else { while (m + 1 < inizi.length && inizi[m + 1] <= pos + 1e-6) m++; qIn = pos - inizi[m]; }
     segna(solf.svg, m, qIn, conta, pos >= 0);
     requestAnimationFrame(avanti);

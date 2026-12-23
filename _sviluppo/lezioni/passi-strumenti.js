@@ -13,7 +13,7 @@ const ST = {
   flauto: ["Flauto traverso", "a", "legni", 295, 187], oboe: ["Oboe", "a", "legni", 294, 190], clarinetto: ["Clarinetto", "a", "legni", 300, 195], fagotto: ["Fagotto", "a", "legni", 370, 239], sassofono: ["Sassofono", "a", "legni", 137, 336],
   tromba: ["Tromba", "a", "ottoni", 297, 107], corno: ["Corno", "a", "ottoni", 319, 212], trombone: ["Trombone", "a", "ottoni", 396, 105], tuba: ["Tuba", "a", "ottoni", 233, 371],
   timpani: ["Timpani", "m", "percussioni", 455, 241], rullante: ["Rullante", "m", "percussioni", 280, 245],
-  xilofono: ["Xilofono", "i", "percussioni", 455, 278], glockenspiel: ["Glockenspiel", "i", "percussioni", 344, 184], triangolo: ["Triangolo", "i", "percussioni", 195, 240], piatti: ["Piatti", "i", "percussioni", 351, 220]
+  xilofono: ["Xilofono", "i", "percussioni", 455, 228], glockenspiel: ["Glockenspiel", "i", "percussioni", 344, 184], triangolo: ["Triangolo", "i", "percussioni", 195, 240], piatti: ["Piatti", "i", "percussioni", 351, 220]
 };
 const CLASSI = { i: ["Idiofoni", "vibra il corpo stesso dello strumento", "#C2410C", "#FFEDD5"], m: ["Membranofoni", "vibra una membrana tesa", "#7C3AED", "#EDE9FE"], c: ["Cordofoni", "vibrano le corde", "#0369A1", "#E0F2FE"], a: ["Aerofoni", "vibra l'aria", "#047857", "#D1FAE5"] };
 

@@ -2,6 +2,7 @@
 """Rigenera le immagini degli schemi in media/schemi/ (pagina schemi-strumenti.html):
 
   schema-accordi-chitarra.png, schema-accordi-ukulele.png, schema-accordi-tastiera.png
+  schema-note-flauto-dolce.png (dal Do centrale al Fa della quinta riga)
   schema-note-tastiera.png (note dal Do centrale al Mi del quarto spazio)
   schema-note-basso.png (dal Mi della quarta corda al Re della prima corda)
   schema-note-violino.png (dal Sol della quarta corda a vuoto al Mi della prima corda; disegnato con i tasti, come la chitarra)
@@ -12,7 +13,7 @@ per aggiungere un accordo si aggiunge lì e in ORDINE_ACCORDI / NOTE_ACCORDI qui
 Uso (dalla cartella del repo):  python3 _sviluppo/schemi/genera_schemi.py
 Richiede Playwright con Chromium.
 """
-import json, pathlib
+import json, pathlib, sys
 from playwright.sync_api import sync_playwright
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -34,6 +35,9 @@ NOTE_TASTIERA = [
     ("c5", "Do"), ("c#5", "Do♯/Re♭"), ("d5", "Re"), ("d#5", "Re♯/Mi♭"), ("e5", "Mi"),
 ]
 
+# note dello schema del flauto dolce (diteggiatura tedesca): posizioni da motore-schemi.js (POSIZIONI.flauto)
+NOTE_FLAUTO = NOTE_TASTIERA + [("f5", "Fa")]
+
 # note dello schema del basso: posizioni da motore-schemi.js (POSIZIONI.basso)
 NOTE_BASSO = [("e2", "Mi"), ("f2", "Fa"), ("g2", "Sol"), ("a2", "La"), ("b2", "Si"), ("c3", "Do"), ("d3", "Re"),
               ("e3", "Mi"), ("f3", "Fa"), ("g3", "Sol"), ("a3", "La"), ("b3", "Si"), ("c4", "Do"), ("d4", "Re")]
@@ -51,6 +55,8 @@ LEGENDE = {
                 "accordatura Sol-Do-Mi-La &nbsp;·&nbsp; corde in numeri, da 1 (La, in alto) a 4 (Sol) &nbsp;·&nbsp; tasti in numeri romani &nbsp;·&nbsp; capotasto a sinistra"],
     "tastiera": ["premi insieme i tasti colorati &nbsp;&nbsp;·&nbsp;&nbsp; la tastiera parte dal Do centrale"],
     "note-tastiera": ["i tasti neri sono i diesis e i bemolli: ogni tasto nero ha due nomi"],
+    "note-flauto-dolce": ["● foro chiuso &nbsp;&nbsp;&nbsp; ○ foro aperto &nbsp;&nbsp;&nbsp; ◒ mezzo foro",
+                          "il foro staccato a sinistra è il pollice, dietro lo strumento"],
     "note-basso": ["● tasto premuto &nbsp;&nbsp;&nbsp; ○ corda a vuoto",
                    "♯ = un tasto più a destra sulla stessa corda &nbsp;·&nbsp; ♭ = un tasto più a sinistra",
                    "corde in numeri, da 1 (Sol, in alto) a 4 (Mi) &nbsp;·&nbsp; tasti in numeri romani &nbsp;·&nbsp; capotasto a sinistra"],
@@ -115,6 +121,16 @@ function cartaNota(chiave, nome) {
   MS.rigoNota(d.querySelector(".rigo"), n);
   return d;
 }
+/* flauto dolce: pentagramma, nome e fori da chiudere (la carta va nella pagina prima di disegnare il pentagramma) */
+function cartaFlauto(chiave, nome, genitore) {
+  const n = MS.analizza(chiave), col = MS.COLORI[n.lettera];
+  const d = document.createElement("div"); d.className = "carta"; d.style.padding = "6px 10px 12px";
+  d.style.setProperty("--col", col); d.style.setProperty("--bordo", scur(col, 0.45));
+  d.innerHTML = `<div class="rigo-basso" style="margin:-42px 0 -9px"></div><div class="nome ${nome.length > 4 ? "lungo" : ""}" style="margin:0 0 4px">${nome}</div>` +
+    `<div style="width:72px;margin:0 auto -20px;position:relative;left:-7px">${MS.schemaNota("flauto", n)}</div>`;
+  genitore.appendChild(d);
+  MS.rigoNota(d.querySelector(".rigo-basso"), n);
+}
 /* basso e violino: pentagramma (chiave di basso o di violino), nome, schema del manico (stessa scala per tutte le carte) */
 function cartaBasso(chiave, nome, strumento, genitore) {
   strumento = strumento || "basso";
@@ -141,17 +157,18 @@ window.disegna = function (cosa, dati) {
   const g = document.createElement("div"); g.className = "griglia"; foglio.appendChild(g);
   g.style.gridTemplateColumns = `repeat(${dati.colonne}, ${dati.larghCarta}px)`;
   if (cosa === "note-tastiera") dati.note.forEach(([k, nome]) => g.appendChild(cartaNota(k, nome)));
+  else if (cosa === "note-flauto-dolce") dati.noteFlauto.forEach(([k, nome]) => cartaFlauto(k, nome, g));
   else if (cosa === "note-basso") dati.noteBasso.forEach(([k, nome]) => g.appendChild(cartaBasso(k, nome)));
   else if (cosa === "note-violino") dati.noteViolino.forEach(([k, nome]) => cartaBasso(k, nome, "violino", g));
   else dati.ordine.forEach(nome => g.appendChild(cartaAccordo(cosa, nome, dati.noteAccordi[nome])));
-  if (cosa === "note-basso" || cosa === "note-violino") stessaFinestra(".rigo-basso");
+  if (cosa === "note-basso" || cosa === "note-violino" || cosa === "note-flauto-dolce") stessaFinestra(".rigo-basso");
   const leg = document.createElement("div"); leg.className = "legenda"; leg.innerHTML = dati.legenda.join("<br>");
   foglio.appendChild(leg);
 };
 </script></body></html>"""
 
 
-def main():
+def main(solo=None):
     pagina = REPO / "_genera_schemi_tmp.html"
     pagina.write_text(PAGINA, encoding="utf-8")
     try:
@@ -166,11 +183,14 @@ def main():
                 ("ukulele", {"colonne": 5, "larghCarta": 240}),
                 ("tastiera", {"colonne": 5, "larghCarta": 240}),
                 ("note-tastiera", {"colonne": 6, "larghCarta": 200}),
+                ("note-flauto-dolce", {"colonne": 6, "larghCarta": 200}),
                 ("note-basso", {"colonne": 5, "larghCarta": 270}),
                 ("note-violino", {"colonne": 5, "larghCarta": 270}),
             ]
             for cosa, dati in lavori:
-                dati.update(ordine=ORDINE_ACCORDI, noteAccordi=NOTE_ACCORDI, note=NOTE_TASTIERA, noteBasso=NOTE_BASSO, noteViolino=NOTE_VIOLINO, legenda=LEGENDE[cosa])
+                if solo and cosa not in solo:
+                    continue
+                dati.update(ordine=ORDINE_ACCORDI, noteAccordi=NOTE_ACCORDI, note=NOTE_TASTIERA, noteFlauto=NOTE_FLAUTO, noteBasso=NOTE_BASSO, noteViolino=NOTE_VIOLINO, legenda=LEGENDE[cosa])
                 pg.evaluate("([c, d]) => disegna(c, d)", [cosa, dati])
                 nome = f"schema-{cosa}.png" if cosa.startswith("note-") else f"schema-accordi-{cosa}.png"
                 pg.locator("#foglio").screenshot(path=str(USCITA / nome))
@@ -183,4 +203,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])   # senza nomi li rifà tutti; es. «note-flauto-dolce» rifà solo quello

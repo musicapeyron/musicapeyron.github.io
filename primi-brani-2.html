@@ -650,7 +650,7 @@
   const SOLF = { attivo: leggi('raccolte.solfeggio', '0') === '1', bpm: +leggi('raccolte.solfBpm', '60') || 60, clic: leggi('raccolte.solfClic', '1') === '1' };
   const comandiSolfeggio = () => `<label class="segui segui-barra" title="Solfeggio: un triangolino indica a tempo la figura da leggere"><input type="checkbox" class="chk-solf" ${SOLF.attivo ? 'checked' : ''}><span>Solfeggio</span></label>` +
     `<span class="solf-ctl"><button type="button" class="solf-meno" aria-label="Più lento">−</button><span class="solf-bpm" title="Battiti al minuto (in 6/8 il battito è la semiminima puntata, in 2/2 la minima)">♩ = ${SOLF.bpm}</span><button type="button" class="solf-piu" aria-label="Più veloce">+</button>` +
-    `<label class="solf-clic" title="Metronomo udibile"><input type="checkbox" class="chk-clic" ${SOLF.clic ? 'checked' : ''}><span>Clic</span></label></span>`;
+    `<label class="solf-clic" title="Metronomo udibile"><input type="checkbox" class="chk-clic" ${SOLF.clic ? 'checked' : ''}><span>Metronomo</span></label></span>`;
   const pulsanteSolfeggia = n => { const on = !!solf && solf.n === n;
     return `<button type="button" class="solf-via${on ? ' in-corso' : ''}" data-solf="${n}">${on ? '■ Ferma' : '▶ Solfeggia'}</button>`; };
 
@@ -1118,7 +1118,7 @@
     festa = null; festaOn = false;
   }
 
-  /* ---------- lo spartito segue la base: battuta illuminata, linea che scorre, conto alla rovescia ---------- */
+  /* ---------- lo spartito segue la base: battuta illuminata, linea che scorre, conteggio ---------- */
   function ordineEsecuzione(battute) {
     const ord = []; let i = 0, inizio = 0, passata = 1, salto = false, giri = 0; const ripetute = new Set();
     const testi = b => b.eventi.flatMap(e => (e.testi || []).concat(e.testiDopo || []));
@@ -1175,11 +1175,11 @@
     if (!segui && !FESTA[sincro.n]) return;
     const { audio, q, lung, durB, ord, entrata, n } = sincro, t = audio.currentTime - SINCRO[n];
     let m = ord[0], qIn = 0, conta = 0, visibile = true;
-    if (t < 0) conta = Math.ceil(-t / q);
+    if (t < 0) conta = Math.max(1, Math.round(lung) + 1 - Math.ceil(-t / q));   // si conta in avanti: 1 2 3 4
     else {
       const k = Math.floor(t / durB);
       if (k >= ord.length) visibile = false;
-      else { m = ord[k]; qIn = (t - k * durB) / q; if (t < entrata && entrata - t <= durB) conta = Math.ceil((entrata - t) / q); }
+      else { m = ord[k]; qIn = (t - k * durB) / q; if (t < entrata && entrata - t <= durB) conta = Math.floor(qIn + 1e-6) + 1; }
     }
     aggiornaFesta(n, sincro.card, m, t < 0 ? 0 : qIn, visibile && t >= 0, svgSeguiti(), segui);
     if (segui) {
@@ -1196,7 +1196,7 @@
       g.innerHTML = '<rect class="sb" rx="8" fill="rgba(249,157,28,0.10)" stroke="none"/><rect class="ev" rx="10" fill="rgba(249,157,28,0.42)" stroke="none"/>';
       svg.insertBefore(g, svg.firstChild);
     }
-    if (!sopra) {   // sopra a tutto: il conto alla rovescia, grande
+    if (!sopra) {   // sopra a tutto: il conteggio, grande
       sopra = document.createElementNS(NS, 'g'); sopra.setAttribute('class', 'sincro-sopra');
       sopra.innerHTML = '<text class="sc" text-anchor="middle" font-family="Fredoka, Manrope, Arial" font-weight="700" font-size="72" fill="#F99D1C" stroke="#fff" stroke-width="9" paint-order="stroke" opacity="0.95"></text>';
       svg.appendChild(sopra);
@@ -1286,7 +1286,7 @@
     }
     if (pos >= tot) { fermaSolf(); return; }
     let m = ord[0], qIn = 0, conta = 0, attivo = pos >= 0;
-    if (!attivo) conta = Math.ceil(-pos / pulsQ - 1e-6);
+    if (!attivo) conta = Math.floor((pos + conteggio) / pulsQ + 1e-6) + 1;   // in avanti: 1 2 3 4
     else { let k = 0; while (k + 1 < inizi.length && inizi[k + 1] <= pos + 1e-6) k++; m = ord[k]; qIn = pos - inizi[k]; }
     const svgs = [solf.card.querySelector('.spartito svg')];
     if (lightbox.classList.contains('open') && limAperta && limAperta.n === n) svgs.push(lightboxInner.querySelector('.lim-spartito svg, .tel-spartito svg'));

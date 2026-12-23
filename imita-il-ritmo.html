@@ -1743,11 +1743,11 @@ function listen(){
     const quarterSec = schedule.quarterSec;
     const startTime = ctx.currentTime + 0.15;
 
-    setStatus('Preparati…', true);
-    let countdown = 4;
+    setStatus('Preparati… 1', true);
+    let conto = 1;   // si conta in avanti: 1 2 3 4
     countdownTimerId = setInterval(() => {
-      countdown--;
-      if(countdown > 0) setStatus('Preparati… ' + countdown, true);
+      conto++;
+      if(conto <= 4) setStatus('Preparati… ' + conto, true);
       else clearInterval(countdownTimerId);
     }, quarterSec*1000);
 
@@ -1808,12 +1808,12 @@ function startRecording(){
     const quarterSec = schedule.quarterSec;
     const startTime = ctx.currentTime + 0.15;
 
-    setStatus('Preparati…', true);
-    let countdown = 4;
+    setStatus('Preparati… 1', true);
+    let conto = 1;   // si conta in avanti: 1 2 3 4
     countdownTimerId = setInterval(() => {
-      countdown--;
-      if(countdown > 0){
-        setStatus('Preparati… ' + countdown, true);
+      conto++;
+      if(conto <= 4){
+        setStatus('Preparati… ' + conto, true);
       } else {
         clearInterval(countdownTimerId);
         hideTapOverlay(); // il conteggio e' finito, l'overlay non deve coprire la lettura

@@ -293,6 +293,20 @@
   @media (max-width: 360px) { .livelli-bar button { font-size: calc(11 * var(--u)); padding: calc(5 * var(--u)) calc(8 * var(--u)); } }
   .livelli-bar button.active { background: #EAF2FF; color: #0f172a; border-color: #EAF2FF; }
 
+  /* filtri per tipo di attività: gli stessi colori delle etichette */
+  .filtri { justify-content: center; margin-bottom: calc(14 * var(--u)); }
+  .filtri button { --tinta: #EAF2FF; }
+  .filtri button::before { content: ""; width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: var(--tinta); }
+  .filtri button[data-f=""]::before { display: none; }
+  .filtri button[data-f="lezione"] { --tinta: #FBBF24; }
+  .filtri button[data-f="ascolto"] { --tinta: #4ADE80; }
+  .filtri button[data-f="teoria"]  { --tinta: #5EC8D8; }
+  .filtri button[data-f="ritmo"]   { --tinta: #FB7185; }
+  .filtri button.active { background: var(--tinta); border-color: var(--tinta); color: #0f172a; }
+  .filtri button.active::before { background: #0f172a; }
+  @media (max-width: 600px) { .filtri { flex-wrap: nowrap; justify-content: space-between; } .filtri button { padding: calc(6 * var(--u)) calc(8 * var(--u)); font-size: calc(11 * var(--u)); } .filtri button::before { width: calc(6 * var(--u)); height: calc(6 * var(--u)); } }
+  @media (max-width: 370px) { .filtri { gap: 3px; } .filtri button { padding-left: 6px; padding-right: 6px; gap: 4px; } }
+
   /* Test d'ingresso: card a parte, larga e di un altro colore */
   #testWrap { margin-bottom: calc(18 * var(--u)); }
   #testWrap .card-test {
@@ -564,6 +578,7 @@
 
   <div class="livelli-bar" id="livelliBar" aria-label="Per chi è"></div>
   <div id="testWrap"></div>
+  <div class="livelli-bar filtri" id="filtri" role="group" aria-label="Mostra solo"></div>
 
   <section class="group group-base">
     <h3 class="group-title">Suono, note e ritmo</h3>
@@ -1042,6 +1057,24 @@
   document.getElementById('testWrap').appendChild(creaCard(percorso, 'card-test card-percorso'));
   fillGrid('grid-base', base, false);
   fillGrid('grid-avanzati', avanzati, true);
+
+  /* ---------- filtri per tipo: mostrano solo le lezioni, l'ascolto, la teoria o il ritmo.
+     Si può condividere con un indirizzo, es. index.html?mostra=ascolto ---------- */
+  (function () {
+    const TIPI = [["", "Tutto"], ["lezione", "Lezioni"], ["ascolto", "Ascolto"], ["teoria", "Teoria"], ["ritmo", "Ritmo"]], fb = document.getElementById('filtri');
+    fb.innerHTML = TIPI.map(([k, n]) => `<button type="button" data-f="${k}">${n}</button>`).join('');
+    function filtra(k, salva) {
+      fb.querySelectorAll('button').forEach(b => { b.classList.toggle('active', b.dataset.f === k); b.setAttribute('aria-pressed', b.dataset.f === k); });
+      document.querySelectorAll('main section.group').forEach(sec => {
+        sec.querySelectorAll('.card').forEach(c => { c.hidden = !!k && !c.querySelector('.label.et-' + k); });
+        sec.hidden = !sec.querySelector('.card:not([hidden])');
+      });
+      if (salva) { const url = new URL(location.href); if (k) url.searchParams.set('mostra', k); else url.searchParams.delete('mostra'); try { history.replaceState(null, '', url); } catch (e) {} }
+    }
+    fb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) filtra(b.dataset.f, true); });
+    const daUrl = new URL(location.href).searchParams.get('mostra');
+    filtra(TIPI.some(t => t[0] === daUrl) ? daUrl : '', false);
+  })();
 
   /* ---------- filtro "Per chi è": si ricorda la scelta e si può condividere
      con un indirizzo, es. index.html?livello=primaria ---------- */

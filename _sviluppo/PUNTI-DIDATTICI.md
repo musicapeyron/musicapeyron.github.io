@@ -695,6 +695,13 @@ Stesso motore delle altre (`_sviluppo/lezioni/`): si spiega un punto alla volta,
 
 ---
 
+## Pagina iniziale, conteggi e base rap (dicembre 2026)
+
+- **Filtri nella home** (lezioni, ascolto, teoria, ritmo): il docente trova subito il tipo di attività che gli serve; si può mandare il link già filtrato, es. `index.html?mostra=ascolto`.
+- **Si conta sempre in avanti, 1 2 3 4**, mai alla rovescia: i numeri sono i movimenti della battuta, quindi con l'anacrusi ci si ferma al movimento giusto (es. 1 2 3 e poi la nota sul 4).
+- **Rappa le note, la base da sola**: a oltranza per improvvisare, inventare rap sulle note o altri testi, fare body percussion; in MP3 per usarla senza internet. Segue la velocità scelta nelle opzioni.
+- Il metronomo si chiama «Metronomo» in tutte le pagine (non «clic»).
+
 ## Schede da stampare e percorso per classe
 
 - **Schede** (`schede.html`): un pulsante per lezione → scheda riassuntiva, verifica A, verifica B, soluzioni. Testi in `schede-testi.js`,
