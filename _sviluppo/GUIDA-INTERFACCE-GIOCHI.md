@@ -163,9 +163,10 @@ Ottobre 2026, dopo il controllo delle lezioni «Gli elementi del pentagramma» e
   (metronomo al massimo, sequenze più lunghe), conta le accensioni in ogni secondo (accensioni insieme = una).
 
 ### 4.7 Le lezioni interattive e VexFlow (ottobre 2026)
-Le lezioni sono 13: `note-sul-pentagramma` (il modello) e `alterazioni` si modificano a mano; le altre 11 si generano con
+Le lezioni sono 21: `note-sul-pentagramma` (il modello) e `alterazioni` si modificano a mano; le altre 19 si generano con
 `python3 _sviluppo/lezioni/costruisci.py [nome]` dai file `passi-*.js` (mai correggere a mano le pagine generate).
-**Per fare una lezione nuova**: si copia un `passi-*.js` di dicembre 2026 e si aggiunge una riga `nuova(...)` in `costruisci.py`.
+**Per fare una lezione nuova**: si copia un `passi-*.js` di dicembre 2026 e si aggiunge una riga `nuova(...)` in `costruisci.py`;
+poi la sua scheda in `schede-testi.js` (e l'icona in `schede.html`), la card in `index.html` e il posto in `percorso.html`.
 In `comuni.js` ci sono i pezzi pronti: `scena` (battute con file di barre, movimenti, accenti), `suonaScena`, `passoEsempi`,
 `passoQuiz` (domande col punteggio), `passoRipasso` (definizioni finali); con `tastiera=True` anche la tastiera e il pianoforte vero.
 Tutte disegnano la musica con

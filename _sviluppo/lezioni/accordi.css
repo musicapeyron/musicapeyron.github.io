@@ -1,0 +1,12 @@
+/* ---------- accordi ---------- */
+
+body.colori .palco .vfr .nota.accordo .vf-notehead.t-do path:not(.glifo-alt) { fill: var(--do); }
+body.colori .palco .vfr .nota.accordo .vf-notehead.t-re path:not(.glifo-alt) { fill: var(--re); }
+body.colori .palco .vfr .nota.accordo .vf-notehead.t-mi path:not(.glifo-alt) { fill: var(--mi); }
+body.colori .palco .vfr .nota.accordo .vf-notehead.t-fa path:not(.glifo-alt) { fill: var(--fa); }
+body.colori .palco .vfr .nota.accordo .vf-notehead.t-sol path:not(.glifo-alt) { fill: var(--sol); }
+body.colori .palco .vfr .nota.accordo .vf-notehead.t-la path:not(.glifo-alt) { fill: var(--la); }
+body.colori .palco .vfr .nota.accordo .vf-notehead.t-si path:not(.glifo-alt) { fill: var(--si); }
+.fondo-acc { fill: #F1F5F9; } .fondo-acc.f-t { fill: #DCFCE7; } .fondo-acc.f-s { fill: #FEF3C7; } .fondo-acc.f-d { fill: #FEE2E2; }
+.mattone { stroke-width: 2.5; } .mattone.magg { fill: #FBCFE8; stroke: #DB2777; } .mattone.min { fill: #BFDBFE; stroke: #2563EB; }
+.t-mattone { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 21px; fill: #1E293B; text-anchor: middle; }

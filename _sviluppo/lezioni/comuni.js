@@ -38,13 +38,14 @@ function scena(passo, ev, o) {
   const r = o.r || RIGO(), ub = o.ub || 1, m = o.m, file = o.file || ["mov"];
   let y = o.y || r.yb + 50; const Y = {};
   file.forEach(f => { Y[f] = y; y += { barre: 44, mov: 62, acc: 96, sud: 92 }[f]; });
-  const B = Battute(r, ev, { x0: o.x0 || 250, x1: o.x1 || 930, num: m * ub, barre: Y.barre || 0, senzaFine: o.senzaFine });
+  const B = Battute(r, ev, { x0: o.x0 || 250, x1: o.x1 || 930, num: m * ub, barre: Y.barre || 0, senzaFine: o.senzaFine, lev: o.lev, fin: o.fin, larga: o.larga });
   if (passo) passo.B = B;
   const V = o.finti ? Battute(r, o.finti, B.o) : B;
   B.m = m; B.ub = ub; B.acc = ACCENTI[m]; B.nMov = B.nb * m; B.i0 = o.i0 || 0; B.b0 = o.b0 || 0; B.dove = o.dove || ".scena";
   B.parti = b => Array.isArray(o.parti) ? o.parti[b % o.parti.length] : (o.parti || 1);
-  let s = (o.senzaRigo ? "" : svgRigo(r, { spazi: true })) + svgBattute(V, { tempo: o.tempo || null, chiave: o.chiave, i0: B.i0, valori: o.valori });
+  let s = (o.senzaRigo ? "" : svgRigo(r, { spazi: true })) + svgBattute(V, { tempo: o.tempo || null, chiave: o.chiave, i0: B.i0, valori: o.valori, curve: o.curve, armatura: o.armatura });
   for (let b = 0; b < B.nMov; b++) {
+    if (B.t0 && b * ub < B.t0 - 1e-6 || o.fin && b * ub > B.tot - 1e-6) continue;       // battute incomplete: solo i movimenti che ci sono
     const t = b * ub, xa = B.x(t) + 2, xb = B.x(t) + ub * B.u - 8, l = B.acc[b % m], n = (b % m) + 1, parti = B.parti(b), bb = b + B.b0;
     if (Y.mov) {
       s += `<g class="mov" data-b="${bb}"><rect x="${xa}" y="${Y.mov}" width="${xb - xa}" height="44" rx="9"/>`;
@@ -72,12 +73,13 @@ function scena(passo, ev, o) {
    note, caselle e cerchi che saltano, barre che si riempiono. o: sec (secondi per movimento), sudd (si sentono anche le suddivisioni), soloColpi, senzaColpi, da (ritardo), fine */
 function suonaScena(B, o = {}) {
   if (!o.insieme) fermaTutto();
-  const mov = o.sec || 60 / 72, sec = mov / B.ub, att = 0.35 + (o.da || 0);
+  const mov = o.sec || 60 / 72, sec = mov / B.ub, t0 = B.t0 || 0, att = 0.35 + (o.da || 0) - t0 * sec;   // con la battuta in levare si parte da lì
   const riempi = i => q1(`${B.dove} .barra[data-i="${i + B.i0}"] .riempi`);
   B.ev.forEach((e, i) => { const x = riempi(i); if (x) { x.style.transition = "none"; x.style.transform = "scaleX(0)"; } });
   void PALCO.getBoundingClientRect();
   for (let b = 0; b < B.nMov; b++) {
     const q = att + b * mov, l = B.acc[b % B.m], np = B.parti(b), bb = b + B.b0;
+    if (b * B.ub < t0 - 1e-6 || b * B.ub > B.tot - 1e-6) continue;
     if (!o.senzaColpi) colpoLivello(l, q);
     if (o.sudd) for (let k = 1; k < np; k++) colpoLivello("s", q + k * mov / np);
     dopo(q * 1000, () => { [`.mov[data-b="${bb}"]`, `.acc[data-b="${bb}"]:not([data-k="1"])`].forEach(s => salta(q1(s))); });
@@ -88,7 +90,7 @@ function suonaScena(B, o = {}) {
     const e = B.ev[i]; let d = e.d, j = i;
     while (B.ev[j].lega && B.ev[j + 1]) { j++; d += B.ev[j].d; }
     const sul = Math.abs(e.t / B.ub - Math.round(e.t / B.ub)) < 1e-6, l = sul ? B.acc[Math.round(e.t / B.ub) % B.m] : "d";
-    if (!e.pausa && !o.soloColpi) suonaTenuto(nota("violino", e.p).midi, att + e.t * sec, d * sec, e.accento || e.evi ? 1.1 : VOL[l]);
+    if (!e.pausa && !o.soloColpi) suonaTenuto(e.midi || nota("violino", e.p).midi, att + e.t * sec, d * sec, e.accento || e.evi ? 1.1 : VOL[l]);
     for (let k = i; k <= j; k++) { const ek = B.ev[k], kk = k;
       dopo((att + ek.t * sec) * 1000, () => {
         if (kk === i && !o.soloColpi) salta(q1(`${B.dove} .ev[data-i="${kk + B.i0}"]`));
@@ -101,6 +103,14 @@ function suonaScena(B, o = {}) {
   return tot;
 }
 
+/* un pentagramma con una melodia scritta in breve, per le lezioni con il pianoforte o senza conteggio */
+const POS_LAT = s => { const m = s.match(/^([a-g])(#|b|n)?(\d)$/), n = { c: "do", d: "re", e: "mi", f: "fa", g: "sol", a: "la", b: "si" }[m[1]]; return { nome: n, a: m[2] || "", ott: +m[3], p: +m[3] * 7 + NOMI.indexOf(n) - 30, m: 12 * (+m[3] + 1) + SEMI[NOMI.indexOf(n)] + ({ "#": 1, b: -1 }[m[2]] || 0) }; };
+/* «q:c4 8:d4t 8:e4 qr h:f#4» → eventi, con il suono vero in .midi (alterazioni in armatura: k = { f: 1 }) */
+const MEL = (testo, k = {}) => testo.trim().split(/\s+/).map(v => {
+  const m = v.match(/^([^:]+)(?::([a-g][#bn]?\d)([t~]*))?$/), nt = m[2], e = EV([[m[1] + (m[3] || ""), 0]])[0]; if (!nt) return e;
+  const n = POS_LAT(nt); e.p = n.p; if (n.a) e.acc = n.a; e.midi = n.m + (n.a ? 0 : (k[nt[0]] || 0)); return e;
+});
+
 /* passo con esempi: ogni punto è una battuta (o più) da ascoltare, contare e copiare. E: [{ testo, ev, o (opzioni della scena), cart, sec }] */
 function passoEsempi(o) {
   return {
@@ -111,7 +121,7 @@ function passoEsempi(o) {
     ascolta() { const E = o.esempi[this.f]; suonaScena(this.B, { sec: E.sec, sudd: E.sudd }); },
     fase(f, anim) {
       fermaTutto(); this.f = f; const E = o.esempi[f];
-      scena(this, EV(E.ev), E.o);
+      scena(this, typeof E.ev === "string" ? MEL(E.ev, E.k) : EV(E.ev), E.o);
       cart(`${E.cart || `<b>${E.o.tempo}</b>`} <span class="piccolo">· esempio ${f + 1} di ${o.esempi.length}</span>`, anim);
       ascoltaNelTesto(this);
     }
@@ -185,7 +195,7 @@ function passoRipasso(D, L) {
         b.innerHTML = `<span class="vai">${n} →</span><b>${t}</b>: ${d}`; b.addEventListener("click", () => vai(p, PASSI[p].punti.length - 1)); box.appendChild(b);
       });
       PALCO.innerHTML = ""; PALCO.appendChild(box);
-      STRUM.innerHTML = `<div class="allenati"><span>Ora allenati:</span>` + L.map(([h, t]) => `<a class="btn" href="${h}">${t}</a>`).join("") + `</div>`;
+      STRUM.innerHTML = `<div class="allenati"><span>Ora allenati:</span>` + L.map(([h, t]) => `<a class="btn" href="${h}">${t}</a>`).join("") + `<a class="btn" href="schede.html#${location.pathname.split("/").pop().replace(".html", "")}">🖨️ Scheda e verifica</a></div>`;
     },
     fase() { cart("📒 Da copiare sul quaderno", false); }
   };

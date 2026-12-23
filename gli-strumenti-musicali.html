@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="comune.css">
 <!-- VexFlow (nel sito, nessun servizio esterno) disegna la musica del palco -->
 <script src="vexflow.js"></script>
-<script src="lezioni-vexflow.js?v=3"></script>
+<script src="lezioni-vexflow.js?v=7"></script>
 <style>
 /* =========================================================
    Gli strumenti musicali — lezione interattiva a passi (stesso motore di note-sul-pentagramma.html;
@@ -775,19 +775,31 @@ function salta(el) { if (!el) return; el.classList.remove("pop"); void el.getBou
    o: { x0, x1, num (movimenti per battuta), barre (y), conta (y) } */
 function Battute(r, eventi, o) {
   const B = { r, ev: [], o };
-  let t = 0, f = 1, nel = 0;                       // f = quanto si stringono le note di un gruppo irregolare (terzina: 2/3)
+  let t = o.lev ? o.num - o.lev : 0, f = 1, nel = 0;                       // f = quanto si stringono le note di un gruppo irregolare (terzina: 2/3)
   eventi.forEach(e => { if (e.grp) { f = e.grp.di / e.grp.n; nel = e.grp.q || e.grp.n; } const k = nel > 0 ? f : 1; nel--;
     const d = valore(e.fig, e.punti || 0) * k; B.ev.push({ ...e, p: e.p === undefined ? 0 : e.p, t, d, k }); t += d; });   // di base il MI (1ª riga)
   B.tot = t; B.nb = Math.ceil(t / o.num - 1e-9);
   B.mw = (o.x1 - o.x0) / B.nb; B.padL = Math.min(46, B.mw * 0.16); B.padR = Math.min(26, B.mw * 0.08);
   B.x = tt => { const m = Math.min(B.nb - 1, Math.floor(tt / o.num + 1e-9)), dt = tt - m * o.num; return o.x0 + m * B.mw + B.padL + dt * (B.mw - B.padL - B.padR) / o.num; };
   B.u = (B.mw - B.padL - B.padR) / o.num;         // larghezza di un movimento
+  // o.larga = [[tempo, tempo al cui posto disegnare], …]: allarga i punti troppo stretti (una croma prima di una minima)
+  if (o.larga) { const x = B.x; B.x = t => { const q = o.larga.find(z => Math.abs(z[0] - t) < 1e-6); return x(q ? q[1] : t); }; }
+  B.fineBattuta = m => o.x0 + m * B.mw;           // dove sta la stanghetta alla fine della battuta m (da 1)
+  // o.lev = movimenti della battuta in levare (la prima, più corta); o.fin = movimenti dell'ultima battuta, se è più corta
+  if (o.lev || o.fin) {
+    const dur = m => m === 0 && o.lev ? o.lev : m === B.nb - 1 && o.fin ? o.fin : o.num, t0 = m => m * o.num + (m === 0 && o.lev ? o.num - o.lev : 0);
+    B.padL = 34; B.padR = 16; let sm = 0; for (let m = 0; m < B.nb; m++) sm += dur(m);
+    B.u = (o.x1 - o.x0 - B.nb * (B.padL + B.padR)) / sm;
+    const X = [o.x0]; for (let m = 0; m < B.nb; m++) X.push(X[m] + B.padL + B.padR + dur(m) * B.u);
+    B.fineBattuta = m => X[m]; B.x = tt => { const m = Math.max(0, Math.min(B.nb - 1, Math.floor(tt / o.num + 1e-9))); return X[m] + B.padL + (tt - t0(m)) * B.u; };
+    B.t0 = t0(0); B.dur = dur;
+  }
   return B;
 }
 function svgBattute(B, opz = {}) {
   const { r, ev, o } = B; let s = `<g class="battute">`;
   for (let m = 1; m <= B.nb; m++) {
-    const x = o.x0 + m * B.mw;
+    const x = B.fineBattuta(m);
     if (m < B.nb) s += `<line class="stanghetta" x1="${x}" x2="${x}" y1="${r.y(8)}" y2="${r.yb}"/>`;
     else if (!o.senzaFine) s += `<line class="stanghetta" x1="${x - 12}" x2="${x - 12}" y1="${r.y(8)}" y2="${r.yb}"/><line class="stanghetta grossa" x1="${x - 1}" x2="${x - 1}" y1="${r.y(8) + 1}" y2="${r.yb - 1}"/>`;
     else s += `<line class="stanghetta" x1="${x}" x2="${x}" y1="${r.y(8)}" y2="${r.yb}"/>`;
@@ -795,7 +807,7 @@ function svgBattute(B, opz = {}) {
   ev.forEach(e => e.xn = B.x(e.t) + 18);
   // chiave e indicazione di tempo (se richieste) + note: tutto VexFlow, sopra le nostre righe
   s += vfRigo({ x0: opz.rx0 !== undefined ? opz.rx0 : r.x0, x1: r.x1, yb: r.yb, chiave: opz.chiave === false ? null : "violino", tempo: opz.tempo || null,
-    ev: ev.map(e => ({ fig: e.fig, punti: e.punti, pausa: e.pausa, p: e.p, lega: e.lega, trave: e.trave, acc: e.acc, grp: e.grp, accento: e.accento, gambo: e.gambo, cls: e.cls, puntoCls: "punto-ev" })), xs: ev.map(e => e.xn), i0: opz.i0 || 0, cls: opz.cls });
+    ev: ev.map(e => ({ fig: e.fig, punti: e.punti, pausa: e.pausa, p: e.p, lega: e.lega, trave: e.trave, acc: e.acc, grp: e.grp, accento: e.accento, gambo: e.gambo, cls: e.cls, pp: e.pp, art: e.art, puntoCls: "punto-ev" })), xs: ev.map(e => e.xn), i0: opz.i0 || 0, cls: opz.cls, curve: opz.curve, armatura: opz.armatura });
   // barre della durata e numeri del conteggio
   if (o.barre) ev.forEach((e, i) => {
     const xa = B.x(e.t), xb = B.x(e.t + e.d) - 5, base = valore(e.fig, 0) * e.k;
@@ -915,13 +927,14 @@ function scena(passo, ev, o) {
   const r = o.r || RIGO(), ub = o.ub || 1, m = o.m, file = o.file || ["mov"];
   let y = o.y || r.yb + 50; const Y = {};
   file.forEach(f => { Y[f] = y; y += { barre: 44, mov: 62, acc: 96, sud: 92 }[f]; });
-  const B = Battute(r, ev, { x0: o.x0 || 250, x1: o.x1 || 930, num: m * ub, barre: Y.barre || 0, senzaFine: o.senzaFine });
+  const B = Battute(r, ev, { x0: o.x0 || 250, x1: o.x1 || 930, num: m * ub, barre: Y.barre || 0, senzaFine: o.senzaFine, lev: o.lev, fin: o.fin, larga: o.larga });
   if (passo) passo.B = B;
   const V = o.finti ? Battute(r, o.finti, B.o) : B;
   B.m = m; B.ub = ub; B.acc = ACCENTI[m]; B.nMov = B.nb * m; B.i0 = o.i0 || 0; B.b0 = o.b0 || 0; B.dove = o.dove || ".scena";
   B.parti = b => Array.isArray(o.parti) ? o.parti[b % o.parti.length] : (o.parti || 1);
-  let s = (o.senzaRigo ? "" : svgRigo(r, { spazi: true })) + svgBattute(V, { tempo: o.tempo || null, chiave: o.chiave, i0: B.i0, valori: o.valori });
+  let s = (o.senzaRigo ? "" : svgRigo(r, { spazi: true })) + svgBattute(V, { tempo: o.tempo || null, chiave: o.chiave, i0: B.i0, valori: o.valori, curve: o.curve, armatura: o.armatura });
   for (let b = 0; b < B.nMov; b++) {
+    if (B.t0 && b * ub < B.t0 - 1e-6 || o.fin && b * ub > B.tot - 1e-6) continue;       // battute incomplete: solo i movimenti che ci sono
     const t = b * ub, xa = B.x(t) + 2, xb = B.x(t) + ub * B.u - 8, l = B.acc[b % m], n = (b % m) + 1, parti = B.parti(b), bb = b + B.b0;
     if (Y.mov) {
       s += `<g class="mov" data-b="${bb}"><rect x="${xa}" y="${Y.mov}" width="${xb - xa}" height="44" rx="9"/>`;
@@ -949,12 +962,13 @@ function scena(passo, ev, o) {
    note, caselle e cerchi che saltano, barre che si riempiono. o: sec (secondi per movimento), sudd (si sentono anche le suddivisioni), soloColpi, senzaColpi, da (ritardo), fine */
 function suonaScena(B, o = {}) {
   if (!o.insieme) fermaTutto();
-  const mov = o.sec || 60 / 72, sec = mov / B.ub, att = 0.35 + (o.da || 0);
+  const mov = o.sec || 60 / 72, sec = mov / B.ub, t0 = B.t0 || 0, att = 0.35 + (o.da || 0) - t0 * sec;   // con la battuta in levare si parte da lì
   const riempi = i => q1(`${B.dove} .barra[data-i="${i + B.i0}"] .riempi`);
   B.ev.forEach((e, i) => { const x = riempi(i); if (x) { x.style.transition = "none"; x.style.transform = "scaleX(0)"; } });
   void PALCO.getBoundingClientRect();
   for (let b = 0; b < B.nMov; b++) {
     const q = att + b * mov, l = B.acc[b % B.m], np = B.parti(b), bb = b + B.b0;
+    if (b * B.ub < t0 - 1e-6 || b * B.ub > B.tot - 1e-6) continue;
     if (!o.senzaColpi) colpoLivello(l, q);
     if (o.sudd) for (let k = 1; k < np; k++) colpoLivello("s", q + k * mov / np);
     dopo(q * 1000, () => { [`.mov[data-b="${bb}"]`, `.acc[data-b="${bb}"]:not([data-k="1"])`].forEach(s => salta(q1(s))); });
@@ -965,7 +979,7 @@ function suonaScena(B, o = {}) {
     const e = B.ev[i]; let d = e.d, j = i;
     while (B.ev[j].lega && B.ev[j + 1]) { j++; d += B.ev[j].d; }
     const sul = Math.abs(e.t / B.ub - Math.round(e.t / B.ub)) < 1e-6, l = sul ? B.acc[Math.round(e.t / B.ub) % B.m] : "d";
-    if (!e.pausa && !o.soloColpi) suonaTenuto(nota("violino", e.p).midi, att + e.t * sec, d * sec, e.accento || e.evi ? 1.1 : VOL[l]);
+    if (!e.pausa && !o.soloColpi) suonaTenuto(e.midi || nota("violino", e.p).midi, att + e.t * sec, d * sec, e.accento || e.evi ? 1.1 : VOL[l]);
     for (let k = i; k <= j; k++) { const ek = B.ev[k], kk = k;
       dopo((att + ek.t * sec) * 1000, () => {
         if (kk === i && !o.soloColpi) salta(q1(`${B.dove} .ev[data-i="${kk + B.i0}"]`));
@@ -978,6 +992,14 @@ function suonaScena(B, o = {}) {
   return tot;
 }
 
+/* un pentagramma con una melodia scritta in breve, per le lezioni con il pianoforte o senza conteggio */
+const POS_LAT = s => { const m = s.match(/^([a-g])(#|b|n)?(\d)$/), n = { c: "do", d: "re", e: "mi", f: "fa", g: "sol", a: "la", b: "si" }[m[1]]; return { nome: n, a: m[2] || "", ott: +m[3], p: +m[3] * 7 + NOMI.indexOf(n) - 30, m: 12 * (+m[3] + 1) + SEMI[NOMI.indexOf(n)] + ({ "#": 1, b: -1 }[m[2]] || 0) }; };
+/* «q:c4 8:d4t 8:e4 qr h:f#4» → eventi, con il suono vero in .midi (alterazioni in armatura: k = { f: 1 }) */
+const MEL = (testo, k = {}) => testo.trim().split(/\s+/).map(v => {
+  const m = v.match(/^([^:]+)(?::([a-g][#bn]?\d)([t~]*))?$/), nt = m[2], e = EV([[m[1] + (m[3] || ""), 0]])[0]; if (!nt) return e;
+  const n = POS_LAT(nt); e.p = n.p; if (n.a) e.acc = n.a; e.midi = n.m + (n.a ? 0 : (k[nt[0]] || 0)); return e;
+});
+
 /* passo con esempi: ogni punto è una battuta (o più) da ascoltare, contare e copiare. E: [{ testo, ev, o (opzioni della scena), cart, sec }] */
 function passoEsempi(o) {
   return {
@@ -988,7 +1010,7 @@ function passoEsempi(o) {
     ascolta() { const E = o.esempi[this.f]; suonaScena(this.B, { sec: E.sec, sudd: E.sudd }); },
     fase(f, anim) {
       fermaTutto(); this.f = f; const E = o.esempi[f];
-      scena(this, EV(E.ev), E.o);
+      scena(this, typeof E.ev === "string" ? MEL(E.ev, E.k) : EV(E.ev), E.o);
       cart(`${E.cart || `<b>${E.o.tempo}</b>`} <span class="piccolo">· esempio ${f + 1} di ${o.esempi.length}</span>`, anim);
       ascoltaNelTesto(this);
     }
@@ -1062,7 +1084,7 @@ function passoRipasso(D, L) {
         b.innerHTML = `<span class="vai">${n} →</span><b>${t}</b>: ${d}`; b.addEventListener("click", () => vai(p, PASSI[p].punti.length - 1)); box.appendChild(b);
       });
       PALCO.innerHTML = ""; PALCO.appendChild(box);
-      STRUM.innerHTML = `<div class="allenati"><span>Ora allenati:</span>` + L.map(([h, t]) => `<a class="btn" href="${h}">${t}</a>`).join("") + `</div>`;
+      STRUM.innerHTML = `<div class="allenati"><span>Ora allenati:</span>` + L.map(([h, t]) => `<a class="btn" href="${h}">${t}</a>`).join("") + `<a class="btn" href="schede.html#${location.pathname.split("/").pop().replace(".html", "")}">🖨️ Scheda e verifica</a></div>`;
     },
     fase() { cart("📒 Da copiare sul quaderno", false); }
   };

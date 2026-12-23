@@ -247,7 +247,7 @@ PASSI.push({
     PALCO.innerHTML = ""; PALCO.appendChild(box);
     STRUM.innerHTML = `<div class="allenati"><span>Ora allenati:</span>
       <a class="btn" href="figure-ritmiche.html">♩ Figure ritmiche</a><a class="btn" href="lettura-ritmica.html">👏 Lettura ritmica</a>
-      <a class="btn" href="imita-il-ritmo.html">🥁 Imita il ritmo</a><a class="btn" href="legatura-di-valore.html">⌣ La legatura di valore</a></div>`;
+      <a class="btn" href="imita-il-ritmo.html">🥁 Imita il ritmo</a><a class="btn" href="legatura-di-valore.html">⌣ La legatura di valore</a><a class="btn" href="schede.html#punto-di-valore">🖨️ Scheda e verifica</a></div>`;
   },
   fase() { cart("📒 Da copiare sul quaderno", false); }
 });

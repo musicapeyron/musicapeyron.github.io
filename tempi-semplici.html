@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="comune.css">
 <!-- VexFlow (nel sito, nessun servizio esterno) disegna la musica del palco -->
 <script src="vexflow.js"></script>
-<script src="lezioni-vexflow.js?v=3"></script>
+<script src="lezioni-vexflow.js?v=7"></script>
 <style>
 /* =========================================================
    I tempi semplici — lezione interattiva a passi (stesso motore di note-sul-pentagramma.html;
@@ -748,19 +748,31 @@ function salta(el) { if (!el) return; el.classList.remove("pop"); void el.getBou
    o: { x0, x1, num (movimenti per battuta), barre (y), conta (y) } */
 function Battute(r, eventi, o) {
   const B = { r, ev: [], o };
-  let t = 0, f = 1, nel = 0;                       // f = quanto si stringono le note di un gruppo irregolare (terzina: 2/3)
+  let t = o.lev ? o.num - o.lev : 0, f = 1, nel = 0;                       // f = quanto si stringono le note di un gruppo irregolare (terzina: 2/3)
   eventi.forEach(e => { if (e.grp) { f = e.grp.di / e.grp.n; nel = e.grp.q || e.grp.n; } const k = nel > 0 ? f : 1; nel--;
     const d = valore(e.fig, e.punti || 0) * k; B.ev.push({ ...e, p: e.p === undefined ? 0 : e.p, t, d, k }); t += d; });   // di base il MI (1ª riga)
   B.tot = t; B.nb = Math.ceil(t / o.num - 1e-9);
   B.mw = (o.x1 - o.x0) / B.nb; B.padL = Math.min(46, B.mw * 0.16); B.padR = Math.min(26, B.mw * 0.08);
   B.x = tt => { const m = Math.min(B.nb - 1, Math.floor(tt / o.num + 1e-9)), dt = tt - m * o.num; return o.x0 + m * B.mw + B.padL + dt * (B.mw - B.padL - B.padR) / o.num; };
   B.u = (B.mw - B.padL - B.padR) / o.num;         // larghezza di un movimento
+  // o.larga = [[tempo, tempo al cui posto disegnare], …]: allarga i punti troppo stretti (una croma prima di una minima)
+  if (o.larga) { const x = B.x; B.x = t => { const q = o.larga.find(z => Math.abs(z[0] - t) < 1e-6); return x(q ? q[1] : t); }; }
+  B.fineBattuta = m => o.x0 + m * B.mw;           // dove sta la stanghetta alla fine della battuta m (da 1)
+  // o.lev = movimenti della battuta in levare (la prima, più corta); o.fin = movimenti dell'ultima battuta, se è più corta
+  if (o.lev || o.fin) {
+    const dur = m => m === 0 && o.lev ? o.lev : m === B.nb - 1 && o.fin ? o.fin : o.num, t0 = m => m * o.num + (m === 0 && o.lev ? o.num - o.lev : 0);
+    B.padL = 34; B.padR = 16; let sm = 0; for (let m = 0; m < B.nb; m++) sm += dur(m);
+    B.u = (o.x1 - o.x0 - B.nb * (B.padL + B.padR)) / sm;
+    const X = [o.x0]; for (let m = 0; m < B.nb; m++) X.push(X[m] + B.padL + B.padR + dur(m) * B.u);
+    B.fineBattuta = m => X[m]; B.x = tt => { const m = Math.max(0, Math.min(B.nb - 1, Math.floor(tt / o.num + 1e-9))); return X[m] + B.padL + (tt - t0(m)) * B.u; };
+    B.t0 = t0(0); B.dur = dur;
+  }
   return B;
 }
 function svgBattute(B, opz = {}) {
   const { r, ev, o } = B; let s = `<g class="battute">`;
   for (let m = 1; m <= B.nb; m++) {
-    const x = o.x0 + m * B.mw;
+    const x = B.fineBattuta(m);
     if (m < B.nb) s += `<line class="stanghetta" x1="${x}" x2="${x}" y1="${r.y(8)}" y2="${r.yb}"/>`;
     else if (!o.senzaFine) s += `<line class="stanghetta" x1="${x - 12}" x2="${x - 12}" y1="${r.y(8)}" y2="${r.yb}"/><line class="stanghetta grossa" x1="${x - 1}" x2="${x - 1}" y1="${r.y(8) + 1}" y2="${r.yb - 1}"/>`;
     else s += `<line class="stanghetta" x1="${x}" x2="${x}" y1="${r.y(8)}" y2="${r.yb}"/>`;
@@ -768,7 +780,7 @@ function svgBattute(B, opz = {}) {
   ev.forEach(e => e.xn = B.x(e.t) + 18);
   // chiave e indicazione di tempo (se richieste) + note: tutto VexFlow, sopra le nostre righe
   s += vfRigo({ x0: opz.rx0 !== undefined ? opz.rx0 : r.x0, x1: r.x1, yb: r.yb, chiave: opz.chiave === false ? null : "violino", tempo: opz.tempo || null,
-    ev: ev.map(e => ({ fig: e.fig, punti: e.punti, pausa: e.pausa, p: e.p, lega: e.lega, trave: e.trave, acc: e.acc, grp: e.grp, accento: e.accento, gambo: e.gambo, cls: e.cls, puntoCls: "punto-ev" })), xs: ev.map(e => e.xn), i0: opz.i0 || 0, cls: opz.cls });
+    ev: ev.map(e => ({ fig: e.fig, punti: e.punti, pausa: e.pausa, p: e.p, lega: e.lega, trave: e.trave, acc: e.acc, grp: e.grp, accento: e.accento, gambo: e.gambo, cls: e.cls, pp: e.pp, art: e.art, puntoCls: "punto-ev" })), xs: ev.map(e => e.xn), i0: opz.i0 || 0, cls: opz.cls, curve: opz.curve, armatura: opz.armatura });
   // barre della durata e numeri del conteggio
   if (o.barre) ev.forEach((e, i) => {
     const xa = B.x(e.t), xb = B.x(e.t + e.d) - 5, base = valore(e.fig, 0) * e.k;
@@ -1194,7 +1206,7 @@ PASSI.push({
     PALCO.innerHTML = ""; PALCO.appendChild(box);
     STRUM.innerHTML = `<div class="allenati"><span>Ora allenati:</span>
       <a class="btn" href="lettura-ritmica.html">👏 Lettura ritmica</a><a class="btn" href="costruttore-di-battute.html">🧱 Costruttore di battute</a>
-      <a class="btn" href="dettato-ritmico.html">✍️ Dettato ritmico</a><a class="btn" href="tempi-composti.html">📖 I tempi composti</a></div>`;
+      <a class="btn" href="dettato-ritmico.html">✍️ Dettato ritmico</a><a class="btn" href="tempi-composti.html">📖 I tempi composti</a><a class="btn" href="schede.html#tempi-semplici">🖨️ Scheda e verifica</a></div>`;
   },
   fase() { cart("📒 Da copiare sul quaderno", false); }
 });

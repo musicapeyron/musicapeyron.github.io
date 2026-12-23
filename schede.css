@@ -1,0 +1,62 @@
+/* fogli da stampare delle lezioni (schede.html) */
+#stampa { display: none; }
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; zoom: 1 !important; min-height: 0 !important; height: auto !important; overflow: visible !important; }
+  body::before, body::after { display: none !important; }
+  body > *:not(#stampa) { display: none !important; }
+  #stampa { display: block !important; }
+}
+#stampa, #stampa * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+#stampa { font: 11pt/1.38 'Inter', 'Segoe UI', Arial, sans-serif; color: #000; text-align: left; }
+#stampa .foglio { break-after: page; } #stampa .foglio:last-child { break-after: auto; }
+#stampa h1 { font: 700 19pt/1.1 'Fredoka', 'Manrope', sans-serif; margin: 0 0 3mm; border-bottom: 1.4pt solid #000; padding-bottom: 1.5mm; }
+#stampa h1 small { font: 700 10.5pt 'Manrope', sans-serif; float: right; padding-top: 2.6mm; }
+#stampa h2 { font: 800 11.5pt/1.25 'Manrope', sans-serif; margin: 0 0 1.4mm; break-after: avoid; }
+#stampa p { margin: 0 0 1.4mm; }
+#stampa section { break-inside: avoid; margin: 0 0 3.4mm; }
+#stampa .riass { font-size: 11.5pt; }
+#stampa .riass h2 { display: inline-block; background: #EDEDED; border-radius: 1.5mm; padding: .7mm 2.6mm; }
+#stampa .riass section.due { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; }
+#stampa .riass .def { border: .9pt solid #000; border-radius: 2mm; padding: 1.8mm 3mm; margin: 0 0 2mm; break-inside: avoid; }
+#stampa .riass .def p:last-child { margin: 0; }
+#stampa .riass ul { margin: 0 0 1.5mm; padding-left: 5mm; } #stampa .riass li { margin-bottom: .8mm; }
+#stampa .riass .trucco { border-left: 2.2pt solid #000; padding: .4mm 0 .4mm 3mm; margin: 0 0 2mm; }
+#stampa .fianco { display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: center; }
+#stampa table { border-collapse: collapse; width: 100%; margin: 0 0 2mm; break-inside: avoid; }
+#stampa td, #stampa th { border: .6pt solid #000; padding: 1.1mm 2mm; text-align: left; vertical-align: middle; } #stampa th { background: #EDEDED; font-weight: 800; }
+#stampa table.c td, #stampa table.c th { text-align: center; }
+#stampa svg.rigo { display: block; margin: 0 auto 1mm; overflow: visible; } #stampa svg.tasti { display: block; margin: 0 auto 1.5mm; overflow: visible; }
+#stampa .rigo .t-n { font: 700 16px 'Manrope', sans-serif; } #stampa .rigo .t-p { font: 700 13px 'Manrope', sans-serif; fill: #333; } #stampa .rigo .t-seg { font: italic 700 17px Georgia, 'Times New Roman', serif; }
+#stampa .rigo .vf-stem path, #stampa .figurina .vf-stem path { stroke: #000; stroke-width: 1.4; fill: none; }
+#stampa .rigo.colorato .vf-notehead path { stroke: #000; stroke-width: .7; }
+#stampa .rigo .vf-notehead path.nero { fill: #000; stroke: none; }
+#stampa .figurina, #stampa .segno { display: inline-block; overflow: visible; margin: 0 .06em; }
+#stampa .din { font: italic 700 1.25em Georgia, 'Times New Roman', serif; }
+#stampa .intesta { display: flex; justify-content: space-between; margin-bottom: 3.5mm; font-size: 10.5pt; }
+#stampa .riga { display: inline-block; border-bottom: .7pt solid #000; height: 4mm; vertical-align: -.6mm; }
+#stampa .quad { display: inline-block; width: 3.4mm; height: 3.4mm; border: .8pt solid #000; vertical-align: -.6mm; margin: 0 1.2mm 0 0; }
+#stampa .verif section { margin-bottom: 4mm; }
+#stampa .pt { font: 600 9pt 'Inter', sans-serif; }
+#stampa .vf-r td { padding: .8mm 2mm; } #stampa .vf-r td:first-child { width: 6mm; text-align: center; } #stampa .vf-r td:nth-child(3), #stampa .vf-r td:nth-child(4) { width: 11mm; white-space: nowrap; }
+#stampa .vf-r .quad { margin: 0; }
+#stampa .banca { border: .8pt dashed #000; padding: 1.3mm 2mm; text-align: center; font-weight: 700; margin-bottom: 1.8mm; } #stampa .banca span { margin: 0 2.6mm; display: inline-block; }
+#stampa ol { margin: 0; padding-left: 6mm; } #stampa ol li { margin-bottom: 1.5mm; }
+#stampa ol.sce { columns: 2; column-gap: 8mm; } #stampa ol.sce li { break-inside: avoid; } #stampa ol.sce span:not(.quad) { display: block; } #stampa ol.sce .quad { display: inline-block; }
+#stampa .col { display: grid; grid-template-columns: 1fr 1.75fr; gap: .9mm 5mm; }
+#stampa .gr { display: grid; gap: 2.4mm 5mm; } #stampa .ctr { text-align: center; }
+#stampa .fig-r { display: flex; align-items: center; gap: 1.5mm; min-height: 9mm; } #stampa .fg { width: 12mm; text-align: center; font-size: 17pt; line-height: 1; }
+#stampa .som { font-size: 14pt; white-space: nowrap; } #stampa .som .lg { font-size: 12pt; font-weight: 700; }
+#stampa .tmp { display: flex; align-items: center; gap: 1mm; } #stampa .tmp .cas { white-space: nowrap; font-weight: 700; } #stampa .tmp svg { margin: 0 !important; } #stampa .ris { margin: 1mm 0 0 3mm; }
+#stampa .sot { margin: 1mm 0 0; }
+#stampa .mappa-r { margin-bottom: 2.5mm; break-inside: avoid; } #stampa .mappa-r svg { margin: 0 !important; display: inline-block !important; vertical-align: middle; }
+#stampa .linea { border-bottom: .6pt solid #000; height: 7.5mm; }
+#stampa .punteggio { text-align: right; font: 800 12.5pt 'Manrope', sans-serif; margin-top: 2mm; }
+#stampa .piede { font-size: 8pt; color: #444; text-align: right; margin-top: 2mm; }
+#stampa .fine-v { display: flex; justify-content: space-between; align-items: flex-end; break-inside: avoid; } #stampa .fine-v > * { margin: 0; }
+#stampa .solu { font-size: 10pt; } #stampa .solu section { margin-bottom: 1.8mm; } #stampa .solu .vers { background: #EDEDED; padding: 1mm 3mm; border-radius: 1.5mm; margin: 3mm 0 2mm; } #stampa .solu svg.rigo { margin: 0; }
+#stampa .dec { width: auto; } #stampa .dec td, #stampa .dec th { text-align: center; } #stampa .nota { font-size: 8.5pt; }
+#stampa .blk { display: flex; gap: 1.5mm; margin: 0 0 2mm; } #stampa .blk span { flex: 1; border: .9pt solid #000; border-radius: 1.5mm; text-align: center; font: 700 13pt 'Fredoka', sans-serif; padding: 2.2mm 1mm; }
+#stampa .blk .a { background: #fff; } #stampa .blk .b { background: #D9D9D9; } #stampa .blk .c { background: repeating-linear-gradient(45deg, #fff 0 1.2mm, #E5E5E5 1.2mm 2.4mm); }
+#stampa .fotine { display: flex; gap: 3mm; margin: 0 0 1.5mm; } #stampa .fotine figure { margin: 0; flex: 1; text-align: center; font-size: 8.5pt; } #stampa .fotine img { height: 21mm; max-width: 100%; object-fit: contain; }
+#stampa .bianca { height: 10mm; color: transparent; }
+@media print { dialog { display: none !important; } }

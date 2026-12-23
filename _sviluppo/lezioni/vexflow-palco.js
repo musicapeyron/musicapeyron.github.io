@@ -9,6 +9,8 @@ const VF = Vex.Flow;
 const VFSPEC = {};
 let VFN = 0;
 const LETTERA = { do: "c", re: "d", mi: "e", fa: "f", sol: "g", la: "a", si: "b" };
+/* i nomi delle chiavi in VexFlow (quelle di do e le altre servono alla lezione sulle voci) */
+const CHIAVE_VF = { violino: "treble", basso: "bass", contralto: "alto", tenore: "tenor", soprano: "soprano", mezzosoprano: "mezzo-soprano", baritono: "baritone-f" };
 /* chiave VexFlow di una posizione (0 = 1ª riga) in chiave di violino o di basso */
 function vfKey(p, chiave = "violino") { const n = nota(chiave, p); return LETTERA[n.nome] + "/" + Math.floor(n.d / 7); }
 
@@ -25,12 +27,18 @@ function vfRiempi(radice = PALCO) {
 function vfNota(e, chiave) {
   const pausa = !!e.pausa;
   const key = pausa ? (e.fig === "w" ? "d/5" : "b/4") : vfKey(e.p === undefined ? 2 : e.p, chiave);
-  const opz = { keys: [key], duration: e.fig + (pausa ? "r" : ""), clef: chiave === "basso" ? "bass" : "treble" };
+  // accordi: e.pp = altre posizioni sopra p, ciascuna un numero o [posizione, alterazione]
+  const altre = pausa ? [] : (e.pp || []).map(x => Array.isArray(x) ? x : [x, ""]);
+  const opz = { keys: [key, ...altre.map(([q]) => vfKey(q, chiave))], duration: e.fig + (pausa ? "r" : ""), clef: CHIAVE_VF[chiave] || "treble" };
+  if (pausa && opz.clef !== "treble") opz.clef = "treble";
   if (!pausa) { opz.auto_stem = false; opz.stem_direction = (e.p === undefined ? 2 : e.p) >= 4 ? -1 : 1; }
   if (e.gambo) opz.stem_direction = e.gambo;
   const n = new VF.StaveNote(opz);
   if (e.acc) n.addModifier(new VF.Accidental(e.acc), 0);
   for (let i = 0; i < (e.punti || 0); i++) VF.Dot.buildAndAttach([n], { all: true });
+  altre.forEach(([, a], i) => { if (a) n.addModifier(new VF.Accidental(a), i + 1); });
+  // articolazioni: a. staccato, a- tenuto, a> accento (dalla parte della testa), a@a corona (sopra)
+  (e.art || []).forEach(a => n.addModifier(new VF.Articulation(a).setPosition(a === "a@a" || opz.stem_direction === -1 ? VF.Modifier.Position.ABOVE : VF.Modifier.Position.BELOW), 0));
   if (e.accento) n.addModifier(new VF.Articulation("a>").setPosition(VF.Modifier.Position.ABOVE), 0);
   return n;
 }
@@ -47,7 +55,7 @@ function vfDisegna(g, spec) {
   st.setConfigForLines([0, 1, 2, 3, 4].map(() => ({ visible: false })));
   st.setBegBarType(VF.Barline.type.NONE); st.setEndBarType(VF.Barline.type.NONE);
   const chiave = spec.chiave === undefined ? (spec.tipo === "fig" ? null : "violino") : spec.chiave;
-  if (chiave) st.addClef(chiave === "basso" ? "bass" : "treble");
+  if (chiave) st.addClef(CHIAVE_VF[chiave] || "treble");
   if (spec.armatura) st.addKeySignature(spec.armatura);
   if (spec.tempo) st.addTimeSignature(spec.tempo);
   st.setContext(ctx).draw();
@@ -111,7 +119,12 @@ function vfDisegna(g, spec) {
     [...testa.querySelectorAll("path")].filter(pa => { const b = pa.getBBox(); return b.width < 6 && b.height < 6; })
       .forEach((pa, j) => { pa.classList.add("punto"); pa.dataset.i = j; if (e.puntoCls) e.puntoCls.split(" ").forEach(c => pa.classList.add(c)); });
     // accenti e alterazioni: non prendono il colore della nota
-    if (e.accento || e.acc) [...testa.querySelectorAll("path")].filter(pa => !pa.classList.contains("punto")).slice(1).forEach(pa => pa.classList.add("glifo-alt"));
+    if (e.accento || e.acc || e.art || e.pp) [...testa.querySelectorAll("path")].filter(pa => !pa.classList.contains("punto")).slice(1 + (e.pp ? e.pp.length : 0)).forEach(pa => pa.classList.add("glifo-alt"));
+    // puntini dello staccato: neri, e non sono punti di valore
+    if (e.art) { const h = testa.querySelector("path"), hb = h && h.getBBox(); if (hb) el.querySelectorAll(".punto").forEach(pa => { const b = pa.getBBox(); if (b.x < hb.x + hb.width) pa.setAttribute("class", "glifo-alt"); }); }
+    // accordi: ogni testa ha il colore della sua nota
+    if (e.pp) { const nn = [e.p, ...e.pp.map(x => Array.isArray(x) ? x[0] : x)]; el.classList.add("accordo"); el.querySelectorAll(".vf-notehead").forEach((h, j) => { if (nn[j] !== undefined) h.classList.add("t-" + nota(chiave || "violino", nn[j]).nome); });
+      el.querySelectorAll("path").forEach(pa => { if (pa.closest(".vf-stem, .vf-flag")) return; const b = pa.getBBox(); pa.classList.toggle("glifo-alt", b.height > 14); }); }
     o.x = tx + k * o.x;
   });
   dentro.querySelectorAll(".vf-stavetie").forEach(x => x.classList.add("legatura-vf"));
@@ -136,13 +149,13 @@ function vfSingolo(g, spec) {
   const st = new VF.Stave(0, 0, 300, { space_above_staff_ln: 4 });
   st.setConfigForLines([0, 1, 2, 3, 4].map(() => ({ visible: false })));
   st.setBegBarType(VF.Barline.type.NONE); st.setEndBarType(VF.Barline.type.NONE);
-  const chiave = spec.chiave === "basso" ? "bass" : "treble";
+  const chiave = CHIAVE_VF[spec.chiave] || "treble";
   if (spec.tipo === "chiave") st.addClef(chiave);
   if (spec.tipo === "tempo") st.addTimeSignature(spec.su + "/" + spec.giu);
   st.setContext(ctx).draw();
   let xRif = 0;                                   // il punto del disegno (in unità VexFlow) che va messo in spec.x
   if (spec.tipo === "nota") {
-    const p = spec.p, opz = { keys: [vfKey(p, spec.chiave === "basso" ? "basso" : "violino")], duration: DUR_FORMA[spec.forma || "nera"], clef: chiave, auto_stem: false };
+    const p = spec.p, opz = { keys: [vfKey(p, CHIAVE_VF[spec.chiave] ? spec.chiave : "violino")], duration: DUR_FORMA[spec.forma || "nera"], clef: chiave, auto_stem: false };
     opz.stem_direction = spec.gambo === undefined ? (p >= 4 ? -1 : 1) : (spec.gambo || 1);
     const n = new VF.StaveNote(opz);
     if (spec.acc) n.addModifier(new VF.Accidental(spec.acc), 0);

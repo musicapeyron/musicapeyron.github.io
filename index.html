@@ -308,6 +308,11 @@
   #testWrap .card-test h2 { grid-column: 2; margin: 0; font-size: calc(15.5 * var(--u)); }
   #testWrap .card-test p { grid-column: 2; margin: calc(2 * var(--u)) 0 0; }
   #testWrap .card-test .livelli { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+  #testWrap { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); }
+  @media (max-width: 700px) { #testWrap { grid-template-columns: 1fr; } }
+  #testWrap .card-percorso { background: linear-gradient(135deg, rgba(52,211,153,0.16), rgba(94,200,216,0.10)); border-color: rgba(52,211,153,0.45); }
+  #testWrap .card-percorso:hover { border-color: rgba(52,211,153,0.75); }
+  #testWrap .card-percorso .icon { background: rgba(52,211,153,0.18); }
   [hidden] { display: none !important; }
 
   .divider {
@@ -330,7 +335,12 @@
   .group-base      { --accent: #5EC8D8; }
   .group-avanzati  { --accent: #a78bfa; }
   .group .card, .group .card:hover { border-top: 2px solid var(--accent); }
-  .group .card .label { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  /* un colore per ogni tipo di attività (lo stesso nel percorso per classe) */
+  .group .card .label { --tinta: var(--accent); color: var(--tinta); background: color-mix(in srgb, var(--tinta) 17%, transparent); }
+  .group .card .label.et-lezione { --tinta: #FBBF24; }
+  .group .card .label.et-teoria  { --tinta: #5EC8D8; }
+  .group .card .label.et-ritmo   { --tinta: #FB7185; }
+  .group .card .label.et-ascolto { --tinta: #4ADE80; }
   .group-giochi .card { background: linear-gradient(180deg, rgba(249,157,28,0.08), rgba(255,255,255,0.03)); }
 
   .card {
@@ -530,7 +540,7 @@
       <div class="icon"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-schede"/></svg></div>
       <div class="featured-text">
         <h2>Schede</h2>
-        <p>Materiali da stampare, pronti da ritagliare.</p>
+        <p>Riassunti, verifiche e carte da gioco da stampare.</p>
       </div>
       <span class="arrow">→</span>
     </a>
@@ -587,6 +597,17 @@
       desc: "Una versione breve di quattro giochi didattici, per testare le conoscenze di partenza.",
       livelli: ["P", "M"],
       url: "test-ingresso.html"
+  };
+
+  /* il percorso per classe: le lezioni e le app in ordine, dalla prima alla terza */
+  const percorso =
+  {
+      title: "Percorso per Classe",
+      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-percorso"/></svg>',
+      label: "Percorso",
+      desc: "Prima, seconda e terza: lezioni, esercizi, giochi e storia messi in ordine, un passo alla volta.",
+      livelli: ["P", "M"],
+      url: "percorso.html"
   };
 
   const base = [
@@ -727,6 +748,30 @@
       url: "tempi-composti.html"
     },
     {
+      title: "Ritmi Iniziali e Finali",
+      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-ritmi-iniziali"/></svg>',
+      label: "Lezione",
+      desc: "Come comincia e come finisce una melodia: tetico, anacrusico, acefalo; tronco e piano.",
+      livelli: ["M", "L"],
+      url: "ritmi-iniziali-e-finali.html"
+    },
+    {
+      title: "L'Espressione",
+      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-espressione"/></svg>',
+      label: "Lezione",
+      desc: "Piano e forte, crescendo, Adagio e Allegro, legato e staccato: come si suonano le note.",
+      livelli: ["P", "M"],
+      url: "espressione.html"
+    },
+    {
+      title: "I Segni di Ripetizione",
+      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-ripetizioni"/></svg>',
+      label: "Lezione",
+      desc: "Ritornello, prima e seconda volta, da capo, segno e coda: la mappa dello spartito.",
+      livelli: ["P", "M"],
+      url: "segni-di-ripetizione.html"
+    },
+    {
       title: "Dettato Ritmico",
       icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-dettato-ritmico"/></svg>',
       label: "Ritmo",
@@ -765,6 +810,14 @@
       desc: "Riconosci gli strumenti dell'orchestra dal suono o dalla foto, con sezioni e classificazione.",
       livelli: ["P", "M"],
       url: "riconosci-lo-strumento.html"
+    },
+    {
+      title: "Le Voci e le Chiavi",
+      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-voci-lezione"/></svg>',
+      label: "Lezione",
+      desc: "Come nasce la voce, dal soprano al basso, il coro, la chiave di do e il setticlavio.",
+      livelli: ["M", "L"],
+      url: "voci-e-chiavi.html"
     }
   ];
 
@@ -818,6 +871,14 @@
       url: "ascolta-scala.html"
     },
     {
+      title: "La Tonalità e le Relative",
+      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-tonalita-lezione"/></svg>',
+      label: "Lezione",
+      desc: "L'armatura di chiave, come trovare la tonalità maggiore e la sua relativa minore.",
+      livelli: ["M", "L"],
+      url: "tonalita-e-armatura.html"
+    },
+    {
       title: "Identifica la Tonalità",
       icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-tonalita"/></svg>',
       label: "Teoria",
@@ -826,12 +887,28 @@
       url: "identifica-tonalita.html"
     },
     {
+      title: "La Triade",
+      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-triade-lezione"/></svg>',
+      label: "Lezione",
+      desc: "L'accordo di tre note e le sue quattro specie: maggiore, minore, diminuita, eccedente.",
+      livelli: ["M", "L"],
+      url: "la-triade.html"
+    },
+    {
       title: "Nomina la Triade",
       icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-nomina-triade"/></svg>',
       label: "Teoria",
       desc: "Riconosci e nomina le triadi, con armature fino a due alterazioni.",
       livelli: ["L"],
       url: "nomina-triade.html"
+    },
+    {
+      title: "I Gradi e gli Accordi",
+      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-gradi-lezione"/></svg>',
+      label: "Lezione",
+      desc: "Un accordo su ogni grado: tonica, sottodominante, dominante e i giri delle canzoni.",
+      livelli: ["M", "L"],
+      url: "gradi-e-funzioni.html"
     },
     {
       title: "Triadi in Contesto Tonale",
@@ -864,6 +941,14 @@
       desc: "Riconosci a orecchio la qualità degli accordi, anche nei loro rivolti.",
       livelli: ["L"],
       url: "ascolta-accordi.html"
+    },
+    {
+      title: "La Frase e la Forma",
+      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-forma"/></svg>',
+      label: "Lezione",
+      desc: "Domanda e risposta, AB, ABA, rondò, strofa e ritornello: come è costruito un brano.",
+      livelli: ["M", "L"],
+      url: "frase-e-forma.html"
     }
   ];
 
@@ -934,7 +1019,7 @@
     card.innerHTML = `
       <div class="top-row">
         <div class="icon">${t.icon}</div>
-        <span class="label">${t.label}</span>
+        <span class="label et-${t.label.toLowerCase()}">${t.label}</span>
       </div>
       <h2>${t.title}</h2>
       <p>${t.desc}</p>
@@ -954,6 +1039,7 @@
     }
   }
   document.getElementById('testWrap').appendChild(creaCard(test, 'card-test'));
+  document.getElementById('testWrap').appendChild(creaCard(percorso, 'card-test card-percorso'));
   fillGrid('grid-base', base, false);
   fillGrid('grid-avanzati', avanzati, true);
 

@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Schede da stampare per la classe: carte da gioco, esercizi e materiali pronti da scaricare in PDF.">
+<meta name="description" content="Schede di musica da stampare per la scuola media: riassunti, verifiche A e B con le soluzioni per ogni lezione, carte da gioco di Scarta la nota, Doppio e Memory.">
 
 <!--
   ============================================================
@@ -364,15 +364,38 @@
   .card:active, .featured-card:active, .site-home-button:active, .casetta:active { transform: scale(0.98); transition-duration: 0.1s; }
   .card.empty:active, .card.presto:active { transform: none; }
   @media (prefers-reduced-motion: reduce) { .card:active, .featured-card:active { transform: none; } }
+  /* ---------- un pulsante per lezione, tre colonne: prima, seconda, terza ---------- */
+  .classi { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(14 * var(--u)); align-items: start; }
+  .classe { --accent: #34D399; } .classe.c2 { --accent: #FBBF24; } .classe.c3 { --accent: #F87171; }
+  .classe h2, .carte h2 { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: calc(12 * var(--u)); letter-spacing: .08em; text-transform: uppercase; color: #cbd5e1; margin: 0 0 calc(8 * var(--u)); padding-left: calc(10 * var(--u)); border-left: 3px solid var(--accent, #5EC8D8); }
+  .bott { display: flex; align-items: center; gap: calc(10 * var(--u)); width: 100%; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: calc(13 * var(--u)); color: #EAF2FF; text-align: left; text-decoration: none; cursor: pointer; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); border-left: 3px solid var(--accent, #5EC8D8); border-radius: calc(10 * var(--u)); padding: calc(5 * var(--u)) calc(10 * var(--u)); margin-bottom: calc(6 * var(--u)); }
+  .bott:hover { background: rgba(255,255,255,0.09); } .bott:active { background: rgba(255,255,255,0.14); } .bott:focus-visible { outline: 2px solid #5EC8D8; outline-offset: 2px; }
+  .bott .ico { width: calc(26 * var(--u)); height: calc(26 * var(--u)); flex-shrink: 0; }
+  .carte { margin-top: calc(10 * var(--u)); } .carte > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 calc(14 * var(--u)); } .carte .bott { padding: calc(8 * var(--u)) calc(10 * var(--u)); } .carte small { display: block; font: 500 calc(10.5 * var(--u))/1.35 'Inter', sans-serif; color: #9FB3CE; }
+  main { max-width: calc(1000 * var(--u)); }
+  /* ---------- finestra di stampa ---------- */
+  dialog#pannello { width: min(520px, calc(100vw - 24px)); border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; background: #172036; color: #EAF2FF; padding: 20px 22px; font-family: 'Inter', sans-serif; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  dialog#pannello::backdrop { background: rgba(8,12,24,.72); }
+  #pannello h2 { font: 800 21px/1.2 'Manrope', sans-serif; margin: 0 36px 4px 0; } #pannello .chiudi { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); color: #EAF2FF; font-size: 18px; cursor: pointer; }
+  #pannello p { margin: 0 0 10px; font-size: 14px; color: #9FB3CE; line-height: 1.45; } #pannello p a { color: #7FD8E4; }
+  .sc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .spunta { display: flex; align-items: center; gap: 10px; font: 700 15px 'Manrope', sans-serif; color: #EAF2FF; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 12px; cursor: pointer; text-align: left; }
+  .spunta::before { content: ""; width: 20px; height: 20px; border-radius: 6px; border: 2px solid #64748B; flex-shrink: 0; box-sizing: border-box; font: 900 14px/16px Arial, sans-serif; text-align: center; }
+  .spunta[aria-pressed="true"] { border-color: #5EC8D8; background: rgba(94,200,216,.16); } .spunta[aria-pressed="true"]::before { content: "✓"; background: #5EC8D8; border-color: #5EC8D8; color: #06262b; }
+  .spunta.piccola { font-size: 13.5px; padding: 9px 12px; background: none; }
+  .cod { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #cbd5e1; margin: 4px 0 6px; } .cod[hidden] { display: none; } .cod input { width: 84px; font: 800 17px 'Manrope', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-align: center; color: #EAF2FF; background: #0f172a; border: 1px solid #475569; border-radius: 9px; padding: 7px; } .cod button { font: 700 14px 'Manrope', sans-serif; color: #EAF2FF; background: rgba(255,255,255,.1); border: 0; border-radius: 9px; padding: 10px 12px; cursor: pointer; }
+  .pulsantone { display: block; width: 100%; font: 800 17px 'Manrope', sans-serif; color: #06262b; background: linear-gradient(180deg, #7fdce8, #34b6c9); border: 0; border-radius: 14px; padding: 14px; cursor: pointer; margin-top: 12px; } .pulsantone[disabled] { filter: grayscale(.6) brightness(.8); cursor: default; } .pulsantone:hover { filter: brightness(1.07); }
+  @media (max-width: 700px) { .classi, .carte > div { grid-template-columns: 1fr; } .carte { margin-top: calc(16 * var(--u)); } .bott { padding: calc(7 * var(--u)) calc(10 * var(--u)); } .staff { display: none; } }
 </style>
+<link rel="stylesheet" href="schede.css?v=1">
 <!-- per i motori di ricerca e la condivisione -->
-<link rel="canonical" href="https://musicascuole.it/schemi.html">
+<link rel="canonical" href="https://musicascuole.it/schede.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="musicascuole.it">
 <meta property="og:locale" content="it_IT">
-<meta property="og:url" content="https://musicascuole.it/schemi.html">
-<meta property="og:title" content="Schemi — musicascuole.it">
-<meta property="og:description" content="Schemi per le note musicali, gli accordi e gli strumenti: flauto dolce, chitarra, ukulele, tastiera e basso elettrico.">
+<meta property="og:url" content="https://musicascuole.it/schede.html">
+<meta property="og:title" content="Schede da stampare — musicascuole.it">
+<meta property="og:description" content="Schede di musica da stampare per la scuola media: riassunti, verifiche A e B con le soluzioni per ogni lezione, carte da gioco di Scarta la nota, Doppio e Memory.">
 <meta property="og:image" content="https://musicascuole.it/media/condivisione.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -401,12 +424,42 @@
 </header>
 
 <main>
-  <section class="group group-schede">
-    <div class="grid" id="grid"></div>
+  <div class="classi" id="classi"></div>
+  <section class="carte">
+    <h2>Carte da gioco da ritagliare</h2>
+    <div>
+      <a class="bott" href="carte-scarta-la-nota.html"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-scarta-la-nota"/></svg><span>Scarta la nota<small>Il mazzo in PDF: chiavi, nomi, quante carte</small></span></a>
+      <a class="bott" href="carte-doppio.html"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-doppio"/></svg><span>Doppio<small>Da 3 a 8 simboli per carta, a colori o no</small></span></a>
+      <a class="bott" href="carte-memory.html"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-memory-note"/></svg><span>Memory<small>Note o strumenti, da 7 a 21 coppie</small></span></a>
+    </div>
   </section>
 </main>
 
+<dialog id="pannello" aria-labelledby="pTit">
+  <button type="button" class="chiudi" id="pChiudi" aria-label="Chiudi">✕</button>
+  <h2 id="pTit"></h2>
+  <p>Scegli che cosa stampare. <a id="pLez" href="#">Apri la lezione</a></p>
+  <div class="sc" id="pCosa">
+    <button type="button" class="spunta" data-v="r" aria-pressed="true">Scheda riassuntiva</button>
+    <button type="button" class="spunta" data-v="s" aria-pressed="false">Soluzioni</button>
+    <button type="button" class="spunta" data-v="A" aria-pressed="false">Verifica A</button>
+    <button type="button" class="spunta" data-v="B" aria-pressed="false">Verifica B</button>
+  </div>
+  <div class="cod" id="pCod">Codice della verifica <input id="pCodice" maxlength="4" autocomplete="off" spellcheck="false" aria-label="Codice della verifica"> <button type="button" id="pNuova">↻ Nuova</button></div>
+  <p id="pNota" class="nota-c"></p>
+  <div class="sc" style="margin-top:4px">
+    <button type="button" class="spunta piccola" id="pColori" aria-pressed="true">Riassunto a colori</button>
+    <button type="button" class="spunta piccola" id="pFR" aria-pressed="true">Fronte-retro</button>
+  </div>
+  <button type="button" class="pulsantone" id="pStampa">🖨️ Stampa</button>
+</dialog>
 
+
+
+
+<script src="vexflow.js"></script>
+<script src="schede-motore.js?v=1"></script>
+<script src="schede-testi.js?v=1"></script>
 
 <script>
   /* Titolo su una sola riga: se non ci sta, riduce la dimensione del testo
@@ -425,33 +478,35 @@
   window.addEventListener('resize', fitTitle);
 
   /* ============================================================
-     ELENCO — per aggiungerne uno, copia un blocco { ... }
+     LE SCHEDE DELLE LEZIONI — i testi sono in schede-testi.js, il motore in schede-motore.js
+     Si può arrivare a una scheda con il suo indirizzo: schede.html#la-triade
      ============================================================ */
-  const elenco = [
-    {
-      title: "Scarta la nota — carte da stampare",
-      icon: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-scarta-la-nota"/></svg>',
-      desc: "Le carte del gioco in PDF, da ritagliare e usare in classe: si sceglie la chiave, se scrivere il nome delle note e se colorarlo.",
-      url: "carte-scarta-la-nota.html"
-    }
-  ];
-
-  const grid = document.getElementById('grid');
-  elenco.forEach(t => {
-    const card = document.createElement('a');
-    card.className = 'card';
-    card.href = t.url;
-    if (t.immagine) card.dataset.immagine = t.url;
-    card.innerHTML = `
-      <div class="top-row">
-        <div class="icon">${t.icon}</div>
-        ${t.label ? `<span class="label">${t.label}</span>` : ''}
-      </div>
-      <h2>${t.title}</h2>
-      ${t.desc ? `<p>${t.desc}</p>` : ''}
-    `;
-    grid.appendChild(card);
+  const $ = id => document.getElementById(id), NOMI_CLASSE = { 1: "Classe prima", 2: "Classe seconda", 3: "Classe terza" };
+  const ICONE = { "note-sul-pentagramma": "lezione-pentagramma", "figure-e-pause": "figure-pause", "tempi-semplici": "tempi-semplici", "costruire-una-battuta": "costruire-battuta", "punto-di-valore": "punto-valore", "legatura-di-valore": "legatura-valore", "alterazioni": "alterazioni", "gli-strumenti-musicali": "strumenti-lezione", "espressione": "espressione", "segni-di-ripetizione": "ripetizioni", "sincope-e-contrattempo": "sincope", "gruppi-irregolari": "gruppi-irregolari", "tempi-composti": "tempi-composti", "gli-intervalli": "intervalli", "scala-maggiore-e-minore": "scala-lezione", "ritmi-iniziali-e-finali": "ritmi-iniziali", "tonalita-e-armatura": "tonalita-lezione", "la-triade": "triade-lezione", "gradi-e-funzioni": "gradi-lezione", "frase-e-forma": "forma", "voci-e-chiavi": "voci-lezione" };
+  $("classi").innerHTML = [1, 2, 3].map(c => `<section class="classe c${c}"><h2>${NOMI_CLASSE[c]}</h2>` + Schede.LEZIONI.filter(l => l.classe === c).map(l => `<button type="button" class="bott" data-id="${l.id}"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="icone.svg#ic-${ICONE[l.id]}"/></svg>${l.t}</button>`).join("") + `</section>`).join("");
+  let lezione = null;
+  const premuto = b => b.getAttribute("aria-pressed") === "true", cosa = () => ["r", "A", "B", "s"].filter(v => premuto(document.querySelector(`#pCosa [data-v="${v}"]`)));
+  function aggiorna() {
+    const c = cosa(), ver = c.some(v => v !== "r"); $("pCod").hidden = !ver; $("pColori").hidden = !c.includes("r"); $("pFR").hidden = !c.length; $("pStampa").disabled = !c.length || (ver && !/^[A-Z]{4}$/.test($("pCodice").value));
+    $("pNota").textContent = ver ? "A e B hanno la stessa difficoltà ma esercizi e ordine diversi. Il codice è scritto in fondo al foglio: con lo stesso codice escono le stesse domande e le loro soluzioni." : "";
+  }
+  function apri(id) { lezione = Schede.LEZIONI.find(l => l.id === id); if (!lezione) return; $("pTit").textContent = lezione.t; $("pLez").href = id + ".html"; $("pCodice").value = Schede.codice(); aggiorna(); if (!$("pannello").open) $("pannello").showModal(); }
+  document.querySelectorAll("#classi .bott").forEach(b => b.addEventListener("click", () => apri(b.dataset.id)));
+  document.querySelectorAll(".spunta").forEach(b => b.addEventListener("click", () => { b.setAttribute("aria-pressed", premuto(b) ? "false" : "true"); aggiorna(); }));
+  $("pChiudi").addEventListener("click", () => $("pannello").close());
+  $("pannello").addEventListener("click", e => { if (e.target === $("pannello")) $("pannello").close(); });
+  $("pNuova").addEventListener("click", () => { $("pCodice").value = Schede.codice(); aggiorna(); });
+  $("pCodice").addEventListener("input", e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ""); aggiorna(); });
+  $("pStampa").addEventListener("click", async () => {
+    const b = $("pStampa"); b.disabled = true; b.textContent = "Preparo i fogli…"; await new Promise(r => setTimeout(r, 40));
+    try {
+    const c = cosa(), k = $("pCodice").value; Schede.colori(premuto($("pColori")));
+    const fogli = c.map(v => v === "r" ? Schede.riassunto(lezione) : v === "s" ? Schede.soluzioni(lezione, k) : Schede.verifica(lezione, k, v));
+    await Schede.stampa(fogli, { fronteRetro: premuto($("pFR")), nome: `${lezione.t} - ${c.map(v => ({ r: "scheda", A: "verifica A", B: "verifica B", s: "soluzioni" }[v])).join(", ")}${c.some(v => v !== "r") ? " - " + k : ""}` });
+    } finally { b.disabled = false; b.textContent = "🖨️ Stampa"; }
   });
+  const daIndirizzo = () => { const h = location.hash.slice(1); if (h) apri(h); };
+  window.addEventListener("hashchange", daIndirizzo); daIndirizzo();
 </script>
 
 <script>
@@ -473,5 +528,6 @@
   aggiorna();
 })();
 </script>
+<script src="adatta-schermo.js" data-schermate="main"></script>
 </body>
 </html>

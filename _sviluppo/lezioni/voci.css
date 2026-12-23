@@ -1,0 +1,7 @@
+/* ---------- voci e chiavi ---------- */
+.org path, .org rect { fill: #E2E8F0; stroke: #94A3B8; stroke-width: 2.5; transition: fill .4s, stroke .4s; } .org .lin { fill: none; stroke-width: 5; }
+.org.acceso path, .org.acceso rect { fill: #FBCFE8; stroke: #DB2777; } .org.acceso .lin { fill: none; }
+.reg, .cor, .ch { transition: opacity .4s; }
+.t-voce { font-family: 'Fredoka', 'Manrope', sans-serif; font-weight: 600; font-size: 23px; fill: #FFFFFF; text-anchor: middle; pointer-events: none; }
+.t-est { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 17px; fill: #FFFFFF; pointer-events: none; }
+@media (max-width: 620px) and (orientation: portrait) { .strumenti .segmenti { flex-wrap: wrap; justify-content: center; } }

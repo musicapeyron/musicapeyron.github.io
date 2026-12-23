@@ -6,11 +6,11 @@ function preparaPiano() { const ac = audio(); if (!ac) return; PIANO.forEach(c =
 document.addEventListener("pointerdown", preparaPiano, { once: true });
 document.addEventListener("keydown", preparaPiano, { once: true });
 const suonaSintetico = suona;
-suona = function (midi, quando = 0, dur = 1.1) {
+suona = function (midi, quando = 0, dur = 1.1, vol = 1) {
   const c = PIANO.reduce((a, b) => Math.abs(b.m - midi) < Math.abs(a.m - midi) ? b : a);
   if (!c.buf) { preparaPiano(); return suonaSintetico(midi, quando, dur); }
   const ac = audio(), t = ac.currentTime + 0.03 + quando, s = ac.createBufferSource(), g = ac.createGain();
   s.buffer = c.buf; s.playbackRate.value = Math.pow(2, (midi - c.m) / 12);
-  g.gain.setValueAtTime(1.15, t); g.gain.setValueAtTime(1.15, t + dur * 0.85); g.gain.setTargetAtTime(0.0001, t + dur * 0.85, 0.12);
+  g.gain.setValueAtTime(1.15 * vol, t); g.gain.setValueAtTime(1.15 * vol, t + dur * 0.85); g.gain.setTargetAtTime(0.0001, t + dur * 0.85, 0.12);
   s.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.6); VOCI.push({ g, os: [s] }); riposo(quando + dur + 0.6);
 };

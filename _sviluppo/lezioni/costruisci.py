@@ -1,5 +1,5 @@
 # Rigenera tutte le lezioni interattive tranne note-sul-pentagramma.html (il modello) e alterazioni.html (fatta a mano):
-# punto, legatura, tempi (ottobre 2026) e figure, battuta, sincope, gruppi, composti, intervalli, scale, strumenti (dicembre 2026).
+# punto, legatura, tempi (ottobre 2026) e figure, battuta, sincope, gruppi, composti, intervalli, scale, strumenti, iniziali, tonalita, triade, gradi, voci, espressione, ripetizioni, forma (dicembre 2026).
 # Le lezioni di dicembre usano anche comuni.js / comuni.css (scene, ascolto, domande, ripasso) e, se serve, la tastiera (tastiera-motore.js, tastiera.css, pianoforte.js).
 # Copia anche vexflow-palco.js in lezioni-vexflow.js: se è cambiato, aggiornare VERSIONE_VF qui sotto e il ?v= in note-sul-pentagramma.html e alterazioni.html.
 # Le pagine sono fatte con il motore di note-sul-pentagramma.html (stile, indice, passi, suono)
@@ -68,6 +68,22 @@ nuova('battuta', 'costruire-una-battuta.html', 'Costruire una battuta',
 nuova('intervalli', 'gli-intervalli.html', 'Gli intervalli',
   "Lezione interattiva per la LIM: che cos'è un intervallo, come si conta, seconde e terze maggiori e minori, quarte, quinte e ottave giuste, con pentagramma e tastiera.", tastiera=True)
 nuova('scale', 'scala-maggiore-e-minore.html', 'La scala maggiore e minore',
-  "Lezione interattiva per la LIM: che cos'è una scala, toni e semitoni, costruire le scale maggiori e minori, l'armatura di chiave, le relative, la minore armonica e melodica.", tastiera=True, extra_css=['scale.css'])
+  "Lezione interattiva per la LIM: che cos'è una scala, toni e semitoni, costruire le scale maggiori e minori, l'armatura di chiave, le relative, la minore armonica e melodica.", tastiera=True, extra_js=['scale-motore.js'], extra_css=['scale.css'])
 nuova('strumenti', 'gli-strumenti-musicali.html', 'Gli strumenti musicali',
   "Lezione interattiva per la LIM: la classificazione Hornbostel-Sachs (idiofoni, membranofoni, cordofoni, aerofoni, elettrofoni) e le sezioni dell'orchestra, con foto e ascolti.")
+nuova('iniziali', 'ritmi-iniziali-e-finali.html', 'Ritmi iniziali e finali',
+  "Lezione interattiva per la LIM: come comincia e come finisce una melodia. Inizio tetico, anacrusico e acefalo, finale tronco e piano, con melodie famose.")
+nuova('tonalita', 'tonalita-e-armatura.html', 'La tonalità e le relative',
+  "Lezione interattiva per la LIM: che cos'è la tonalità, l'armatura di chiave, come si riconosce la tonalità maggiore e la sua relativa minore, fino a due alterazioni.", tastiera=True, extra_js=['scale-motore.js'], extra_css=['scale.css'])
+nuova('triade', 'la-triade.html', 'La triade',
+  "Lezione interattiva per la LIM: che cos'è un accordo, la triade (fondamentale, terza e quinta), le quattro specie: maggiore, minore, diminuita, eccedente.", tastiera=True, extra_js=['scale-motore.js', 'accordi-motore.js'], extra_css=['scale.css', 'accordi.css'])
+nuova('gradi', 'gradi-e-funzioni.html', 'I gradi e gli accordi',
+  "Lezione interattiva per la LIM: gli accordi sui gradi della scala e le loro funzioni. Tonica, sottodominante e dominante: casa, partenza e tensione.", tastiera=True, extra_js=['scale-motore.js', 'accordi-motore.js'], extra_css=['scale.css', 'accordi.css'])
+nuova('voci', 'voci-e-chiavi.html', 'Le voci e le chiavi',
+  "Lezione interattiva per la LIM: come nasce la voce, i registri (soprano, mezzosoprano, contralto, tenore, baritono, basso), il coro, le chiavi di do e il setticlavio.", tastiera=True, extra_css=['voci.css'])
+nuova('espressione', 'espressione.html', "L'espressione",
+  "Lezione interattiva per la LIM: la dinamica (dal pianissimo al fortissimo), il crescendo e il diminuendo, l'andamento, il legato e lo staccato, gli accenti. Con ascolti e domande.", extra_css=['espressione.css'])
+nuova('ripetizioni', 'segni-di-ripetizione.html', 'I segni di ripetizione',
+  "Lezione interattiva per la LIM: il ritornello, la prima e la seconda volta, il da capo, il segno, la coda e la parola fine. La mappa della partitura, da seguire e ascoltare.", extra_js=['forma-motore.js'], extra_css=['espressione.css'])
+nuova('forma', 'frase-e-forma.html', 'La frase e la forma',
+  "Lezione interattiva per la LIM: la frase musicale, domanda e risposta, ripetizione, variazione e contrasto, le forme AB, ABA, il rondò, strofa e ritornello.", tastiera=True, extra_js=['forma-motore.js'], extra_css=['espressione.css'])

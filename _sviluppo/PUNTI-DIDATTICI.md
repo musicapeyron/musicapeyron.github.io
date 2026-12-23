@@ -655,6 +655,60 @@ l'errore nelle domande dà un **indizio**, non la risposta; tutto in una scherma
 
 ---
 
+## Le otto lezioni del 23 dicembre 2026 (seconda serie)
+
+Stesso motore delle altre (`_sviluppo/lezioni/`): si spiega un punto alla volta, si ascolta, si copia; alla fine domande con il punteggio e ripasso.
+
+### Ritmi iniziali e finali (`ritmi-iniziali-e-finali.html`)
+- **Concetti**: inizio tetico, anacrusico, acefalo; anacrusi e battuta incompleta; finale tronco e piano.
+- **Punti di forza**: la cornice viola segna sempre il primo tempo forte, così si vede se la nota cade prima, sopra o dopo; esempi noti
+  (Fra Martino, Tanti auguri, Quinta di Beethoven); la stessa melodia con tre inizi; paragone con le parole italiane (città / casa).
+- **In classe**: battere il piede sul forte e dire «prima», «sopra» o «dopo».
+
+### La tonalità e le relative (`tonalita-e-armatura.html`)
+- **Concetti**: tonica come «casa», tonalità, armatura, ordine di diesis e bemolli, trovare la maggiore, relativa minore, VII grado alzato.
+- **Punti di forza**: la melodia fermata una nota prima della fine fa sentire la tonica (la cantano i ragazzi); trucchi mostrati sul rigo, con il perché.
+
+### La triade (`la-triade.html`)
+- **Concetti**: accordo, melodia/armonia, fondamentale-terza-quinta, quattro specie.
+- **Punti di forza**: le due terze sono **mattoni** (rosa = maggiore, blu = minore) insieme a pentagramma, tastiera e suono; cambia una nota sola.
+
+### I gradi e gli accordi (`gradi-e-funzioni.html`)
+- **Concetti**: triadi sui gradi, nomi dei gradi, tonica/sottodominante/dominante, cadenza perfetta, giri armonici, scegliere l'accordo per una melodia.
+- **Punti di forza**: casa (verde), partenza (giallo), tensione (rosso); «Inno alla gioia»: stessa melodia, una frase finisce in sospeso e una a casa.
+
+### Le voci e le chiavi (`voci-e-chiavi.html`)
+- **Concetti**: come nasce la voce, registri, estensione, coro, chiave di do, setticlavio e a che cosa serve.
+- **Punti di forza**: le sei voci sono barre sopra la tastiera, si toccano e si sentono; lo stesso DO centrale in tutte le chiavi.
+
+### L'espressione (`espressione.html`)
+- **Concetti**: dinamica, crescendo e diminuendo, andamento e bpm, rallentando/accelerando/corona, legato/staccato/accento.
+- **Punti di forza**: la melodia è sempre la stessa, cambia solo il segno; «Dirigi tu» combina dinamica, andamento e articolazione; puntino dello staccato e punto di valore a confronto.
+
+### I segni di ripetizione (`segni-di-ripetizione.html`)
+- **Concetti**: ritornello, prima e seconda volta, D.C. al Fine, D.S. al Fine, coda.
+- **Punti di forza**: la battuta che suona si illumina e sotto si scrive l'ordine; domanda «E adesso dove si va?».
+
+### La frase e la forma (`frase-e-forma.html`)
+- **Concetti**: frase, domanda e risposta, ripetizione/variazione/contrasto, AB, ABA, rondò, tema con variazioni, strofa e ritornello.
+- **Punti di forza**: blocchi colorati con dentro il profilo della melodia (i puntini salgono e scendono); si riconosce la forma a orecchio.
+
+---
+
+## Schede da stampare e percorso per classe
+
+- **Schede** (`schede.html`): un pulsante per lezione → scheda riassuntiva, verifica A, verifica B, soluzioni. Testi in `schede-testi.js`,
+  motore in `schede-motore.js`, stampa in `schede.css`. Le verifiche nascono da un **codice di 4 lettere**: A e B hanno gli stessi punti e la stessa
+  difficoltà, ma note, battute e ordine diversi; con lo stesso codice si ristampano domande e soluzioni. Si dice «punteggio», mai «voto».
+  Con «Fronte-retro» ogni scheda comincia su un foglio nuovo.
+- **Carte** (`carte-doppio.html`, `carte-memory.html`, motore `carte-giochi.js`): le stesse regole, note e foto dei giochi a schermo. Giocare con le carte vere
+  serve quando non ci sono i dispositivi, a gruppi; in Doppio il foglio dei nomi aiuta chi non conosce ancora tutti i segni.
+- **Percorso per classe** (`percorso.html`): segue il programma di Cristiano con qualche spostamento: qualità del suono all'inizio; tempi semplici subito
+  dopo le figure (la pulsazione prima del punto e della legatura); alterazioni dopo il ritmo, vicino alla tastiera; terzina prima del 6/8;
+  storia agganciata alla teoria (Barocco–tonalità, Classicismo–forma, Romanticismo–voce). Ogni tappa dice il **perché**.
+
+---
+
 ## Memory – note e Memory – strumenti
 
 **Dove:** Giochi → Memory – note (`memory-note.html`) e Memory – strumenti (`memory-strumenti.html`).

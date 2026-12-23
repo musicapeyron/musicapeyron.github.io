@@ -1,0 +1,15 @@
+/* ---------- espressione, ripetizioni, forma ---------- */
+.din { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; font-size: 46px; fill: #111827; text-anchor: middle; }
+.and { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 30px; fill: #111827; }
+.forcina { fill: none; stroke: #111827; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.tasto-p { cursor: pointer; } .tasto-p rect { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 2; transition: fill .3s; } .tasto-p:hover rect { fill: #E2E8F0; }
+.tasto-p.on rect { fill: #FDE68A; stroke: #D97706; stroke-width: 3; }
+.tasto-p text { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 21px; fill: #1E293B; text-anchor: middle; } .tasto-p .din { font-family: Georgia, 'Times New Roman', serif; font-size: 36px; }
+.tasto-p .pic { font-size: 16px; font-weight: 700; fill: #475569; }
+.velo-b { fill: #E0F2FE; opacity: 0; transition: opacity .35s; } .velo-b.on { opacity: 1; }
+.seg-r { fill: #111827; } .seg-r.evi, .seg-t.evi { fill: #DB2777; } .seg-t { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; font-size: 46px; fill: #111827; }
+.volta { fill: none; stroke: #111827; stroke-width: 4; }
+.ord { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 2; } .ord.on { fill: #FDE68A; stroke: #D97706; } .t-ord { font-family: 'Fredoka', 'Manrope', sans-serif; font-weight: 600; font-size: 30px; fill: #1E293B; text-anchor: middle; }
+.blocco { cursor: pointer; } .blocco rect { stroke: #1E293B; stroke-width: 2; } .blocco .lett { font-family: 'Fredoka', 'Manrope', sans-serif; font-weight: 600; font-size: 56px; fill: #0F172A; text-anchor: middle; } .blocco circle { fill: #0F172A; opacity: .55; }
+.blocco .nomb { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 19px; fill: #0F172A; text-anchor: middle; }
+.testina { fill: #1E293B; }
