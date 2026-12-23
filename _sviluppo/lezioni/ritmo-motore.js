@@ -5,6 +5,9 @@ const NOME_PAUSA = { w: "pausa di semibreve", h: "pausa di minima", q: "pausa di
 const valore = (fig, punti = 0) => BASE_VAL[fig] * [1, 1.5, 1.75][punti];
 /* numeri con le frazioni: 1.5 → «1½», 0.75 → «¾» */
 function num(v) {
+  // terzi e sesti (gruppi irregolari): ⅓, ⅔, ⅙
+  const T = Math.round(v * 6), Ti = Math.floor(T / 6), Tr = T % 6;
+  if (Math.abs(v * 6 - T) < 1e-6 && [1, 2, 4, 5].includes(Tr)) return (Ti || "") + { 1: "⅙", 2: "⅓", 4: "⅔", 5: "⅚" }[Tr];
   const i = Math.floor(v + 1e-9), r = Math.round((v - i) * 16);
   const F = { 0: "", 2: "⅛", 4: "¼", 6: "⅜", 8: "½", 10: "⅝", 12: "¾", 14: "⅞" };
   const f = F[r] !== undefined ? F[r] : ` ${r}/16`;      // solo testo: il numero va anche dentro i disegni (SVG)
@@ -79,7 +82,9 @@ function salta(el) { if (!el) return; el.classList.remove("pop"); void el.getBou
    o: { x0, x1, num (movimenti per battuta), barre (y), conta (y) } */
 function Battute(r, eventi, o) {
   const B = { r, ev: [], o };
-  let t = 0; eventi.forEach(e => { const d = valore(e.fig, e.punti || 0); B.ev.push({ ...e, p: e.p === undefined ? 0 : e.p, t, d }); t += d; });   // di base il MI (1ª riga)
+  let t = 0, f = 1, nel = 0;                       // f = quanto si stringono le note di un gruppo irregolare (terzina: 2/3)
+  eventi.forEach(e => { if (e.grp) { f = e.grp.di / e.grp.n; nel = e.grp.q || e.grp.n; } const k = nel > 0 ? f : 1; nel--;
+    const d = valore(e.fig, e.punti || 0) * k; B.ev.push({ ...e, p: e.p === undefined ? 0 : e.p, t, d, k }); t += d; });   // di base il MI (1ª riga)
   B.tot = t; B.nb = Math.ceil(t / o.num - 1e-9);
   B.mw = (o.x1 - o.x0) / B.nb; B.padL = Math.min(46, B.mw * 0.16); B.padR = Math.min(26, B.mw * 0.08);
   B.x = tt => { const m = Math.min(B.nb - 1, Math.floor(tt / o.num + 1e-9)), dt = tt - m * o.num; return o.x0 + m * B.mw + B.padL + dt * (B.mw - B.padL - B.padR) / o.num; };
@@ -97,13 +102,13 @@ function svgBattute(B, opz = {}) {
   ev.forEach(e => e.xn = B.x(e.t) + 18);
   // chiave e indicazione di tempo (se richieste) + note: tutto VexFlow, sopra le nostre righe
   s += vfRigo({ x0: opz.rx0 !== undefined ? opz.rx0 : r.x0, x1: r.x1, yb: r.yb, chiave: opz.chiave === false ? null : "violino", tempo: opz.tempo || null,
-    ev: ev.map(e => ({ fig: e.fig, punti: e.punti, pausa: e.pausa, p: e.p, lega: e.lega, trave: e.trave, acc: e.acc, puntoCls: "punto-ev" })), xs: ev.map(e => e.xn), i0: opz.i0 || 0, cls: opz.cls });
+    ev: ev.map(e => ({ fig: e.fig, punti: e.punti, pausa: e.pausa, p: e.p, lega: e.lega, trave: e.trave, acc: e.acc, grp: e.grp, accento: e.accento, gambo: e.gambo, cls: e.cls, puntoCls: "punto-ev" })), xs: ev.map(e => e.xn), i0: opz.i0 || 0, cls: opz.cls });
   // barre della durata e numeri del conteggio
   if (o.barre) ev.forEach((e, i) => {
-    const xa = B.x(e.t), xb = B.x(e.t + e.d) - 5, base = valore(e.fig, 0);
+    const xa = B.x(e.t), xb = B.x(e.t + e.d) - 5, base = valore(e.fig, 0) * e.k;
     let parti = [base]; for (let k = 1; k <= (e.punti || 0); k++) parti.push(parti[k - 1] / 2);
     let tt = e.t;
-    s += `<g class="barra${e.pausa ? " silenzio" : ""}" data-i="${(opz.i0 || 0) + i}">`;
+    s += `<g class="barra${e.pausa ? " silenzio" : ""}${e.evi ? " evi" : ""}" data-i="${(opz.i0 || 0) + i}">`;
     parti.forEach((v, k) => { const a = B.x(tt), b = Math.min(B.x(tt + v) - (k === parti.length - 1 ? 5 : 1), xb);
       s += `<rect class="pezzo pz${k}" x="${a}" y="${o.barre}" width="${Math.max(4, b - a)}" height="26" rx="6"/>`; tt += v; });
     s += `<rect class="riempi" x="${xa}" y="${o.barre}" width="${Math.max(4, xb - xa)}" height="26" rx="6"/>`;

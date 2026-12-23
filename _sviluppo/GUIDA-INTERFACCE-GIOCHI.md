@@ -163,7 +163,12 @@ Ottobre 2026, dopo il controllo delle lezioni «Gli elementi del pentagramma» e
   (metronomo al massimo, sequenze più lunghe), conta le accensioni in ogni secondo (accensioni insieme = una).
 
 ### 4.7 Le lezioni interattive e VexFlow (ottobre 2026)
-Le quattro lezioni (`note-sul-pentagramma`, `alterazioni`, `punto-di-valore`, `legatura-di-valore`) disegnano la musica con
+Le lezioni sono 13: `note-sul-pentagramma` (il modello) e `alterazioni` si modificano a mano; le altre 11 si generano con
+`python3 _sviluppo/lezioni/costruisci.py [nome]` dai file `passi-*.js` (mai correggere a mano le pagine generate).
+**Per fare una lezione nuova**: si copia un `passi-*.js` di dicembre 2026 e si aggiunge una riga `nuova(...)` in `costruisci.py`.
+In `comuni.js` ci sono i pezzi pronti: `scena` (battute con file di barre, movimenti, accenti), `suonaScena`, `passoEsempi`,
+`passoQuiz` (domande col punteggio), `passoRipasso` (definizioni finali); con `tastiera=True` anche la tastiera e il pianoforte vero.
+Tutte disegnano la musica con
 **VexFlow** attraverso `lezioni-vexflow.js` (sorgente in `_sviluppo/lezioni/vexflow-palco.js`; dopo una modifica si ricopia
 e si cambia il `?v=` nelle quattro pagine). Regole:
 - **Le righe del pentagramma restano della pagina** (`svgRigo`): VexFlow disegna con le righe invisibili esattamente sopra,
@@ -182,6 +187,7 @@ e si cambia il `?v=` nelle quattro pagine). Regole:
   Se una battuta ha crome, meglio **una battuta larga** che due strette (nel «Quale tempo?» e nel 6/8 ne basta una).
 - **Gambi dei gruppi con la trave tutti dalla stessa parte**: la direzione la decide VexFlow per tutto il gruppo
   (`new VF.Beam(note, true)`); la regola del SI (gambo giù dal SI in su) vale per le note sole.
+- Prove pronte: `_sviluppo/prove/lezioni.py` (preme tutto, a ogni misura) e `lezioni-domande.py` (risposte dei quiz).
 - Prove: oltre a `stati.py`, script che toccano ogni pulsante e controllano il risultato (suoni, valori, legature):
   le sole schermate non bastano.
 

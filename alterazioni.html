@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="comune.css">
 <!-- VexFlow (nel sito, nessun servizio esterno) disegna la musica del palco -->
 <script src="vexflow.js"></script>
-<script src="lezioni-vexflow.js?v=2"></script>
+<script src="lezioni-vexflow.js?v=3"></script>
 <style>
 /* =========================================================
    Le alterazioni — lezione interattiva a passi (stesso motore di note-sul-pentagramma.html).
@@ -177,9 +177,10 @@ svg { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-
 .mano .pallino, .mano .puntino { fill: #EAF2FF; }
 .passino circle { fill: #FBBF24; } .passino text { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 17px; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
 .chiave { transition: opacity .5s; }
-.etic { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 19px; fill: #CBD5E1; letter-spacing: .04em;
+.etic { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: .04em;
   paint-order: stroke; stroke: #172036; stroke-width: 7px; stroke-linejoin: round; }
 .etic.grande { font-size: 24px; }
+.etic:not([fill]) { fill: #CBD5E1; }
 .num-cerchio circle { fill: rgba(15,23,42,0.85); stroke: var(--luce, #EAF2FF); stroke-width: 2.5; }
 .num-cerchio text { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 18px; fill: #EAF2FF; text-anchor: middle; dominant-baseline: central; }
 .num-cerchio { transition: opacity .3s; }
@@ -300,8 +301,10 @@ body.colori .palco .nota[class*="c-"] .vf-notehead path:not(.glifo-alt) { stroke
 body.colori .palco .nome.c-do { fill: #D0103A; } body.colori .palco .nome.c-re { fill: #D97706; } body.colori .palco .nome.c-mi { fill: #A88A00; }
 body.colori .palco .nome.c-fa { fill: #4D7C0F; } body.colori .palco .nome.c-sol { fill: #00807A; } body.colori .palco .nome.c-la { fill: #5E50A1; } body.colori .palco .nome.c-si { fill: #B8327F; }
 /* scritte, frecce e numeri del disegno */
-.palco .etic { fill: #334155; stroke: #FFFFFF; }
-.palco .etic[fill], .palco text[fill], .palco .freccia, .palco .esito { filter: saturate(1.4) brightness(.78); }
+.palco .etic { stroke: #FFFFFF; } .palco .etic:not([fill]) { fill: #334155; }
+/* le scritte colorate: tinte più scure (qui sotto), così sul bianco si leggono bene */
+.palco text[fill]:not(.etic), .palco .freccia, .palco .esito { filter: saturate(1.5) brightness(.66); }
+.palco .etic[fill="#FDE047"] { fill: #A16207; } .palco .etic[fill="#FBBF24"] { fill: #A16207; } .palco .etic[fill="#F87171"] { fill: #B91C1C; } .palco .etic[fill="#34D399"] { fill: #047857; } .palco .etic[fill="#38BDF8"] { fill: #0369A1; } .palco .etic[fill="#F472B6"] { fill: #BE185D; } .palco .etic[fill="#A78BFA"] { fill: #6D28D9; } .palco .etic[fill="#2DD4BF"] { fill: #00807A; } .palco .etic[fill="#BED958"] { fill: #4D7C0F; } .palco .etic[fill="#FFF428"] { fill: #A88A00; } .palco .etic[fill="#F99D1C"] { fill: #B45309; } .palco .etic[fill="#A79BE8"] { fill: #5E50A1; } .palco .etic[fill="#E879B9"] { fill: #B8327F; }
 .palco [fill="#EAF2FF"] { fill: #111827; }
 .palco [stroke="rgba(255,255,255,0.25)"] { stroke: rgba(15,23,42,0.3); }
 .palco .cursore { stroke: #111827; }
@@ -679,7 +682,7 @@ function bottone(b) {
   const el = document.createElement("button");
   el.className = "btn" + (b.cls ? " " + b.cls : ""); el.innerHTML = b.t; if (b.id) el.id = b.id;
   if (b.title) el.title = b.title;
-  el.addEventListener("click", () => b.fn(el)); return el;
+  if (b.fn) el.addEventListener("click", () => b.fn(el)); return el;
 }
 function segna(gruppoId, el) { document.querySelectorAll("#" + gruppoId + " .btn").forEach(b => b.classList.toggle("on", b === el)); }
 
@@ -728,9 +731,10 @@ function nomeTastoHTML(m) { return nomiTasto(m).map(n => `<b style="color:${colo
 
 /* nota con alterazione sul pentagramma */
 function svgNotaA(r, x, p, a, o = {}) { return svgNota(r, x, p, Object.assign({}, o, { acc: a || undefined })); }   // l'alterazione la mette VexFlow
+const LARGO_LETTERA = { D: .74, O: .8, R: .67, E: .6, M: .92, I: .3, F: .57, A: .74, S: .64, L: .55 };   // larghezza delle lettere (Manrope 800), per mettere il segno subito dopo il nome
 // versione semplice e affidabile: tutto il nome come testo + il simbolo disegnato subito dopo
 function svgEtichetta(x, y, nome, a, cls = "", attr = "", px = 25) {
-  const k = px / 25, wt = MAIU(nome).length * px * 0.66, wa = a ? ALT_LARGO[a] * 1.5 * k + 3 : 0, x0 = x - (wt + wa) / 2;
+  const k = px / 25, wt = [...MAIU(nome)].reduce((s, c) => s + (LARGO_LETTERA[c] || .66), 0) * px, wa = a ? ALT_LARGO[a] * 1.5 * k + 3 : 0, x0 = x - (wt + wa) / 2;
   let s = `<g class="etichetta-n ${cls}"${attr}><text class="nome c-${nome}" x="${x0}" y="${y}" style="text-anchor:start;font-size:${px}px">${MAIU(nome)}</text>`;
   if (a) s += `<path class="glifo-alt c-${nome}" d="${GLIFI.alt[a]}" transform="translate(${x0 + wt + 3} ${y - px * 0.36}) scale(${1.5 * k})"/>`;
   return s + "</g>";
@@ -854,11 +858,11 @@ PASSI.push({
 PASSI.push({
   cap: 0, breve: "Il semitono", titolo: "Il semitono",
   punti: [
-    "Il <b>semitono</b> è la distanza <b>più piccola</b> fra due suoni: da un tasto a quello <b>subito vicino</b>, bianco o nero.",
+    "Il <b>semitono</b> è la distanza <b>più piccola</b> fra due note della nostra musica: da un tasto a quello <b>subito vicino</b>, bianco o nero.",
     "Di solito fra due tasti bianchi c'è un tasto nero… ma fra <b>MI e FA</b> e fra <b>SI e DO</b> no: lì due tasti bianchi sono già a un <b>semitono</b>.",
     "Prova tu: tocca un tasto e guarda i suoi vicini a un semitono, sotto e sopra."
   ],
-  quaderno: "<p><b>Semitono</b>: la distanza più piccola fra due suoni (due tasti vicini del pianoforte).</p>",
+  quaderno: "<p><b>Semitono</b>: la distanza più piccola fra due note della nostra musica (due tasti vicini del pianoforte).</p>",
   crea() {
     const T = this.T = Tastiera(40, 120, 920, 270, 60, 79);
     svg(VB, svgTastiera(T));
@@ -1141,7 +1145,7 @@ PASSI.push({
   ],
   quaderno: "",
   crea() {
-    const r = this.r = R(60, 940, 190, "violino"), T = this.T = Tastiera(40, 300, 920, 210, 60, 83);
+    const r = this.r = R(60, 940, 212, "violino"), T = this.T = Tastiera(40, 304, 920, 208, 60, 83);
     svg("0 0 1000 520", svgRigo(r) + svgChiave(r, 74) + `<g class="note-alt"></g>` + svgTastiera(T));
     tastiInterattivi(m => this.tocca(m));
     this.nomiOn = false;
@@ -1367,14 +1371,14 @@ PASSI.push({
   punti: ["Le definizioni da copiare sul quaderno. Tocca una riga per tornare al passo."],
   crea() {
     const box = document.createElement("div"); box.className = "tabella-alt";
-    box.innerHTML = `<button class="def-alt" data-p="1"><span class="sim">½</span><b>Semitono</b><span>La distanza più piccola fra due suoni: due tasti vicini</span></button>` +
+    box.innerHTML = `<button class="def-alt" data-p="1"><span class="sim">½</span><b>Semitono</b><span>La distanza più piccola fra due note: due tasti vicini</span></button>` +
       `<button class="def-alt" data-p="2"><span class="sim">1</span><b>Tono</b><span>La distanza di due semitoni</span></button>` +
       TABELLA.map(([a, n, d, p]) => `<button class="def-alt" data-p="${p}"><span class="sim">${A(a, "1.9em")}</span><b>${n}</b><span>${d}</span></button>`).join("");
     box.querySelectorAll(".def-alt").forEach(b => b.addEventListener("click", () => vai(+b.dataset.p, PASSI[+b.dataset.p].punti.length - 1)));
     PALCO.innerHTML = ""; PALCO.appendChild(box);
     STRUM.innerHTML = `<div class="allenati"><span>Ora allenati:</span>
       <a class="btn" href="tastierapianoforte.html">🎹 Le note sul pianoforte</a><a class="btn" href="leggi-la-nota.html">🎼 Leggi la nota</a>
-      <a class="btn" href="note-sul-pentagramma.html">📖 Gli elementi del pentagramma</a></div>`;
+      <a class="btn" href="gli-intervalli.html">📖 Gli intervalli</a><a class="btn" href="scala-maggiore-e-minore.html">📖 La scala maggiore e minore</a></div>`;
   },
   fase() { cart("📒 Da copiare sul quaderno", false); }
 });

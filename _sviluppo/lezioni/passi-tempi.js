@@ -297,7 +297,7 @@ PASSI.push({
   punti: [
     `Nei tempi <b>semplici</b> ogni movimento si divide in <b>due</b>. ${ASCOLTA("semplice", "▶ Ascolta il 2/4")}`,
     `Nei tempi <b>composti</b> ogni movimento si divide in <b>tre</b>: vale una <b>semiminima col punto</b>, cioè tre crome. Esempio: <b>6/8</b>. ${ASCOLTA("composto", "▶ Ascolta il 6/8")}`,
-    "Il 6/8 ha <b>2</b> movimenti, come il 2/4: cambia solo come si dividono. I tempi composti li studieremo più avanti!"
+    "Il 6/8 ha <b>2</b> movimenti, come il 2/4: cambia solo come si dividono. Ai tempi composti è dedicata una <b>lezione</b> tutta per loro."
   ],
   quaderno: "<p><b>Tempo composto</b>: ogni movimento si divide in <b>tre</b> parti uguali. Esempio: 6/8 (2 movimenti da semiminima col punto).</p>",
   crea() {
@@ -344,7 +344,7 @@ PASSI.push({
     PALCO.innerHTML = ""; PALCO.appendChild(box);
     STRUM.innerHTML = `<div class="allenati"><span>Ora allenati:</span>
       <a class="btn" href="lettura-ritmica.html">👏 Lettura ritmica</a><a class="btn" href="costruttore-di-battute.html">🧱 Costruttore di battute</a>
-      <a class="btn" href="dettato-ritmico.html">✍️ Dettato ritmico</a></div>`;
+      <a class="btn" href="dettato-ritmico.html">✍️ Dettato ritmico</a><a class="btn" href="tempi-composti.html">📖 I tempi composti</a></div>`;
   },
   fase() { cart("📒 Da copiare sul quaderno", false); }
 });

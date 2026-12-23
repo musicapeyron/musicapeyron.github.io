@@ -12,15 +12,15 @@ const PASSI = [];
 PASSI.push({
   cap: 0, breve: "Le figure", titolo: "Le figure e i loro valori",
   punti: [
-    "Ogni figura ha un <b>valore</b>: quanti <b>movimenti</b> dura. La <b>semiminima</b> vale <b>1</b> movimento.",
+    "Ogni figura ha un <b>valore</b>: quanti <b>movimenti</b> dura. In 2/4, 3/4 e 4/4 la <b>semiminima</b> vale <b>1</b> movimento.",
     "Ogni figura vale la <b>metà</b> di quella sopra: 4, 2, 1, ½, ¼.",
     "Tocca una figura: la senti durare quanto vale, mentre la sua barra si riempie."
   ],
-  quaderno: "<p>Semibreve <b>4</b> · minima <b>2</b> · semiminima <b>1</b> · croma <b>½</b> · semicroma <b>¼</b></p>",
+  quaderno: "<p><b>Movimenti</b> (con il 4 sotto): semibreve <b>4</b> · minima <b>2</b> · semiminima <b>1</b> · croma <b>½</b> · semicroma <b>¼</b></p>",
   crea() {
     let s = "";
     const Y = i => 52 + i * 82;
-    ["w", "h", "q", "8", "16"].forEach((f, i) => s += svgRigaValore(Y(i), f, 0, { U: 100, xn: 150, xb: 430 }));
+    ["w", "h", "q", "8", "16"].forEach((f, i) => s += svgRigaValore(Y(i), f, 0, { U: 100, xn: 150, xb: 430, k: 1.65 }));
     s += `<g class="vela nascosto meta">` + [0, 1, 2, 3].map(i => `<text class="etic" x="930" y="${Y(i) + 48}" text-anchor="middle" fill="#FBBF24">metà ↓</text>`).join("") + `</g>`;
     // ogni pausa sul suo pezzetto di pentagramma: senza righe la pausa di semibreve (appesa alla 4ª riga)
     // e quella di minima (appoggiata sulla 3ª) sembrerebbero uguali
@@ -156,7 +156,7 @@ PASSI.push({
     "Il <b>secondo punto</b> vale la <b>metà del primo</b>: minima col doppio punto = 2 + 1 + ½ = <b>3½</b>.",
     `Semiminima col doppio punto: 1 + ½ + ¼ = <b>1¾</b>. ${ASCOLTA("semiminima", "▶ Ascolta")}`
   ],
-  quaderno: "<p>Ulteriori punti aggiunti al primo valgono la <b>metà</b> dei punti che li precedono.</p>",
+  quaderno: "<p><b>Doppio punto</b>: il secondo punto vale la <b>metà del primo</b> (ogni punto vale la metà di quello che lo precede).</p>",
   crea() { this.fig = "h"; svg(VB, palcoPunto("h", 2, 120)); strumenti([{ suggerimento: "Ogni punto vale la metà di quello prima" }]); },
   semiminima() {
     fermaTutto(); svg(VB, palcoPunto("q", 2, 200)); mostraPunti(2); mostra(q1(".uguale"));
@@ -183,8 +183,8 @@ PASSI.push({
     this.fig = this.fig || "q"; this.np = this.np === undefined ? 1 : this.np;
     strumenti([
       { gruppo: ["w", "h", "q", "8", "16"].map(f => ({ t: NOME_FIG[f], cls: f === this.fig ? "on" : "", fn: el => { segna("gFig", el); this.fig = f; this.disegna(); } })), id: "gFig" },
-      { gruppo: [0, 1, 2].map(p => ({ t: ["senza punto", "1 punto", "2 punti"][p], cls: p === this.np ? "on" : "", fn: el => { segna("gPunti", el); this.np = p; this.disegna(); } })), id: "gPunti" },
-      { t: "▶ Ascolta", cls: "forte", fn: () => this.ascolta() }
+      { gruppo: [0, 1, 2].map(p => ({ t: ["senza", "1 punto", "2 punti"][p], cls: p === this.np ? "on" : "", fn: el => { segna("gPunti", el); this.np = p; this.disegna(); } })), id: "gPunti" },
+      { t: "▶", title: "Ascolta", cls: "forte", fn: () => this.ascolta() }
     ]);
     this.disegna();
   },
@@ -230,7 +230,7 @@ PASSI.push({
 /* ---------- 8. Ripasso ---------- */
 const DEF_PUNTO = [
   [1, "Punto di valore", "un punto posto dopo una nota (o una pausa) aumenta il valore della nota di metà del valore della nota stessa."],
-  [4, "Doppio punto", "ulteriori punti aggiunti al primo valgono la metà dei punti che li precedono."],
+  [4, "Doppio punto", "il secondo punto vale la metà del primo (ogni punto vale la metà di quello che lo precede)."],
   [2, "Figure col punto", "semibreve 4 + 2 = 6 · minima 2 + 1 = 3 · semiminima 1 + ½ = 1½ · croma ½ + ¼ = ¾."],
   [3, "Pause col punto", "valgono come le note: pausa di minima col punto = 3 movimenti di silenzio."],
   [0, "Figure", "semibreve 4 · minima 2 · semiminima 1 · croma ½ · semicroma ¼."]

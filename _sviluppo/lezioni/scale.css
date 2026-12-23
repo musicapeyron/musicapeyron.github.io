@@ -1,0 +1,8 @@
+.grado { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 24px; fill: #475569; text-anchor: middle; transition: opacity .3s; }
+.grado.s { fill: #BE185D; }
+.dist path { fill: none; stroke-width: 3; } .dist circle { stroke-width: 2; } .dist text { font-family: 'Fredoka', 'Manrope', sans-serif; font-weight: 600; font-size: 22px; text-anchor: middle; }
+.dist { transition: opacity .3s; }
+.dist.to path { stroke: #059669; } .dist.to circle { fill: #D1FAE5; stroke: #059669; } .dist.to text { fill: #065F46; }
+.dist.se path { stroke: #DB2777; } .dist.se circle { fill: #FCE7F3; stroke: #DB2777; } .dist.se text { fill: #9D174D; }
+.dist.al path { stroke: #7C3AED; } .dist.al circle { fill: #EDE9FE; stroke: #7C3AED; } .dist.al text { fill: #5B21B6; }
+.dist.err path { stroke: #DC2626; stroke-dasharray: 6 5; } .dist.err circle { fill: #FFFFFF; stroke: #DC2626; stroke-width: 4; } .dist.err text { fill: #B91C1C; }

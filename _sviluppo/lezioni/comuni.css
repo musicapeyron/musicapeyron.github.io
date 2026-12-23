@@ -1,0 +1,47 @@
+/* ===== pezzi comuni delle lezioni di dicembre 2026 (accenti, movimenti, domande) ===== */
+.acc circle { stroke: #1E293B; stroke-width: 1.6; }
+.acc-F circle { fill: #F59E0B; }
+.acc-mf circle { fill: #FCD34D; }
+.acc-d circle { fill: #BAE6FD; }
+.acc text { font-family: 'Fredoka', 'Manrope', sans-serif; font-weight: 600; font-size: 24px; fill: #1E293B; text-anchor: middle; }
+.acc-d text { font-size: 19px; }
+.acc-l { font-family: 'Manrope', sans-serif; font-style: italic; font-weight: 800; font-size: 23px; fill: #475569; text-anchor: middle; }
+.mov rect { fill: #E0F2FE; stroke: #38BDF8; stroke-width: 2; }
+.mov line { stroke: #0284C7; stroke-width: 2.5; stroke-dasharray: 5 4; }
+.mov text { font-family: 'Fredoka', 'Manrope', sans-serif; font-weight: 600; font-size: 24px; fill: #0F172A; text-anchor: middle; }
+.mov text.pic { font-size: 34px; fill: #0369A1; }
+.traccia { fill: none; stroke: #94A3B8; stroke-width: 4; stroke-dasharray: 10 8; stroke-linecap: round; }
+.punta { fill: #64748B; stroke: none; }
+.bacchetta { fill: #7C3AED; stroke: #FFFFFF; stroke-width: 3; }
+.buco rect { fill: #FEF3C7; stroke: #D97706; stroke-width: 2.5; stroke-dasharray: 7 5; }
+.buco text { font-family: 'Fredoka', 'Manrope', sans-serif; font-weight: 600; font-size: 50px; fill: #B45309; text-anchor: middle; }
+.somma { font-family: 'Fredoka', 'Manrope', sans-serif; font-weight: 600; font-size: 28px; fill: #1E293B; }
+.btn.giusto { background: #34D399; color: #052E16; border-color: #34D399; }
+.btn.sbagliato { background: #FDA4AF; color: #4C0519; border-color: #FDA4AF; }
+.palco .barra.evi .pezzo { fill: #FB923C; }
+.palco .barra .val-barra { font-size: 16px; }
+.palco .barra .pezzo { cursor: default; }
+.palco .legatura-vf path { fill: #111827; }
+.vfr .vf-gruppo-irr path, .vfr .vf-gruppo-irr rect { fill: #C2410C; }
+.palco .vfr .vf-gruppo-irr path, .palco .vfr .vf-gruppo-irr rect { fill: #C2410C; }
+.titoletto { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 24px; fill: #1E293B; text-anchor: middle; }
+.titoletto.sx { text-anchor: start; }
+.notina { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 19px; fill: #475569; text-anchor: middle; }
+.notina.sx { text-anchor: start; }
+.numerone { font-family: 'Fredoka', 'Manrope', sans-serif; font-weight: 600; font-size: 54px; fill: #1E293B; text-anchor: middle; }
+.scelta-q { fill: transparent; stroke: #CBD5E1; stroke-width: 2.5; cursor: pointer; }
+.scelta-q:hover { fill: rgba(15,23,42,0.04); }
+.scelta-q.si { stroke: #059669; stroke-width: 5; fill: rgba(52,211,153,0.12); }
+.scelta-q.no { stroke: #E11D48; stroke-width: 5; fill: rgba(253,164,175,0.14); }
+.ripasso-grande.fitto .def { font-size: 15.5px; padding: 7px 14px; }
+.strumenti .btn .mini-alt { height: 1em !important; }
+@media (max-width: 620px) and (orientation: portrait) { .ripasso-grande.fitto .def { font-size: 11.5px; padding: 5px 8px; } }
+.mini-fig { display: inline-block; vertical-align: middle; overflow: visible; }
+.palco .barra .val-barra { font-size: 18px; }
+.manca { fill: #FEF3C7; stroke: #D97706; stroke-width: 2.5; stroke-dasharray: 7 5; }
+.troppo { fill: rgba(253,164,175,0.35); stroke: #E11D48; stroke-width: 2.5; stroke-dasharray: 7 5; }
+.t-manca { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 19px; fill: #B45309; text-anchor: middle; }
+.t-troppo { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 19px; fill: #BE123C; text-anchor: middle; }
+.guida-l { stroke: #64748B; stroke-width: 2.5; fill: none; }
+.tab-r { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1.5; }
+body.colori .palco .vfr .nota .vf-notehead path.glifo-alt { fill: #111827; stroke: none; }

@@ -31,6 +31,7 @@ function vfNota(e, chiave) {
   const n = new VF.StaveNote(opz);
   if (e.acc) n.addModifier(new VF.Accidental(e.acc), 0);
   for (let i = 0; i < (e.punti || 0); i++) VF.Dot.buildAndAttach([n], { all: true });
+  if (e.accento) n.addModifier(new VF.Articulation("a>").setPosition(VF.Modifier.Position.ABOVE), 0);
   return n;
 }
 function centroNota(n) { return (n.getNoteHeadBeginX() + n.getNoteHeadEndX()) / 2; }
@@ -47,6 +48,7 @@ function vfDisegna(g, spec) {
   st.setBegBarType(VF.Barline.type.NONE); st.setEndBarType(VF.Barline.type.NONE);
   const chiave = spec.chiave === undefined ? (spec.tipo === "fig" ? null : "violino") : spec.chiave;
   if (chiave) st.addClef(chiave === "basso" ? "bass" : "treble");
+  if (spec.armatura) st.addKeySignature(spec.armatura);
   if (spec.tempo) st.addTimeSignature(spec.tempo);
   st.setContext(ctx).draw();
   const eventi = spec.tipo === "fig" ? [Object.assign({ p: spec.pausa ? undefined : 2 }, spec, { cls: "" })] : (spec.ev || []);
@@ -55,6 +57,11 @@ function vfDisegna(g, spec) {
   if (note.length) {
     const travi = [];
     eventi.forEach((e, i) => { if (e.trave && note[i + 1] && (i === 0 || !eventi[i - 1].trave)) { let j = i; while (eventi[j].trave && note[j + 1]) j++; travi.push(new VF.Beam(note.slice(i, j + 1), true)); } });   // true: tutto il gruppo con i gambi dalla stessa parte
+    // gruppi irregolari: grp = { n: quante note, di: al posto di quante, q: quanti segni nel gruppo (di base n) }; il numero sta sopra
+    const gruppi = [];
+    eventi.forEach((e, i) => { if (!e.grp) return; const q = e.grp.q || e.grp.n, dentro = eventi.slice(i, i + q);
+      const conTrave = dentro.slice(0, -1).every(x => x.trave);
+      gruppi.push(new VF.Tuplet(note.slice(i, i + q), { num_notes: e.grp.n, notes_occupied: e.grp.di, ratioed: false, location: 1, bracketed: !conTrave, y_offset: conTrave ? 9 : 4 })); });
     const voce = new VF.Voice({ num_beats: 4, beat_value: 4 }).setMode(VF.Voice.Mode.SOFT); voce.addTickables(note);
     new VF.Formatter().joinVoices([voce]).format([voce], Math.max(40, larg - st.getNoteStartX() - 20));
     note.forEach(n => n.setStave(st));
@@ -63,6 +70,7 @@ function vfDisegna(g, spec) {
     if (spec.xs) note.forEach((n, i) => { if (spec.xs[i] === undefined) return; const voluto = (spec.xs[i] - tx) / k, tc = n.getTickContext(); tc.setX(tc.getX() + voluto - centroNota(n)); });
     voce.draw(ctx, st);
     travi.forEach(b => b.setContext(ctx).draw());
+    gruppi.forEach(b => { ctx.openGroup("gruppo-irr", null); b.setContext(ctx).draw(); ctx.closeGroup(); });
     eventi.forEach((e, i) => { if (e.lega && note[i + 1]) new VF.StaveTie({ first_note: note[i], last_note: note[i + 1], first_indices: [0], last_indices: [0] }).setContext(ctx).draw(); });
     // legature di portamento: mezzaluna sotto le teste (la Curve di VexFlow fra note vicine viene storta)
     (spec.curve || []).forEach(([a, b]) => {
@@ -102,6 +110,8 @@ function vfDisegna(g, spec) {
     const testa = el.querySelector(".vf-notehead") || el;
     [...testa.querySelectorAll("path")].filter(pa => { const b = pa.getBBox(); return b.width < 6 && b.height < 6; })
       .forEach((pa, j) => { pa.classList.add("punto"); pa.dataset.i = j; if (e.puntoCls) e.puntoCls.split(" ").forEach(c => pa.classList.add(c)); });
+    // accenti e alterazioni: non prendono il colore della nota
+    if (e.accento || e.acc) [...testa.querySelectorAll("path")].filter(pa => !pa.classList.contains("punto")).slice(1).forEach(pa => pa.classList.add("glifo-alt"));
     o.x = tx + k * o.x;
   });
   dentro.querySelectorAll(".vf-stavetie").forEach(x => x.classList.add("legatura-vf"));

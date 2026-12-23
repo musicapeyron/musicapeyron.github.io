@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Le note sul pentagramma — musicascuole.it</title>
+<title>Gli elementi del pentagramma — musicascuole.it</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,10 +12,10 @@
 <link rel="stylesheet" href="comune.css">
 <!-- VexFlow (nel sito, nessun servizio esterno) disegna la musica del palco -->
 <script src="vexflow.js"></script>
-<script src="lezioni-vexflow.js?v=2"></script>
+<script src="lezioni-vexflow.js?v=3"></script>
 <style>
 /* =========================================================
-   Le note sul pentagramma — lezione interattiva a passi.
+   Gli elementi del pentagramma — lezione interattiva a passi.
    Ogni passo ha delle "fasi": Avanti mostra la fase successiva, poi il passo successivo.
    I simboli (chiavi, teste, numeri del tempo) sono tracciati di VexFlow salvati qui sotto
    nella costante GLIFI: la pagina non carica la libreria.
@@ -177,9 +177,10 @@ svg { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-
 .mano .pallino, .mano .puntino { fill: #EAF2FF; }
 .passino circle { fill: #FBBF24; } .passino text { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 17px; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
 .chiave { transition: opacity .5s; }
-.etic { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 19px; fill: #CBD5E1; letter-spacing: .04em;
+.etic { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: .04em;
   paint-order: stroke; stroke: #172036; stroke-width: 7px; stroke-linejoin: round; }
 .etic.grande { font-size: 24px; }
+.etic:not([fill]) { fill: #CBD5E1; }
 .num-cerchio circle { fill: rgba(15,23,42,0.85); stroke: var(--luce, #EAF2FF); stroke-width: 2.5; }
 .num-cerchio text { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 18px; fill: #EAF2FF; text-anchor: middle; dominant-baseline: central; }
 .num-cerchio { transition: opacity .3s; }
@@ -249,8 +250,10 @@ body.colori .palco .nota[class*="c-"] .vf-notehead path:not(.glifo-alt) { stroke
 body.colori .palco .nome.c-do { fill: #D0103A; } body.colori .palco .nome.c-re { fill: #D97706; } body.colori .palco .nome.c-mi { fill: #A88A00; }
 body.colori .palco .nome.c-fa { fill: #4D7C0F; } body.colori .palco .nome.c-sol { fill: #00807A; } body.colori .palco .nome.c-la { fill: #5E50A1; } body.colori .palco .nome.c-si { fill: #B8327F; }
 /* scritte, frecce e numeri del disegno */
-.palco .etic { fill: #334155; stroke: #FFFFFF; }
-.palco .etic[fill], .palco text[fill], .palco .freccia, .palco .esito { filter: saturate(1.4) brightness(.78); }
+.palco .etic { stroke: #FFFFFF; } .palco .etic:not([fill]) { fill: #334155; }
+/* le scritte colorate: tinte più scure (qui sotto), così sul bianco si leggono bene */
+.palco text[fill]:not(.etic), .palco .freccia, .palco .esito { filter: saturate(1.5) brightness(.66); }
+.palco .etic[fill="#FDE047"] { fill: #A16207; } .palco .etic[fill="#FBBF24"] { fill: #A16207; } .palco .etic[fill="#F87171"] { fill: #B91C1C; } .palco .etic[fill="#34D399"] { fill: #047857; } .palco .etic[fill="#38BDF8"] { fill: #0369A1; } .palco .etic[fill="#F472B6"] { fill: #BE185D; } .palco .etic[fill="#A78BFA"] { fill: #6D28D9; } .palco .etic[fill="#2DD4BF"] { fill: #00807A; } .palco .etic[fill="#BED958"] { fill: #4D7C0F; } .palco .etic[fill="#FFF428"] { fill: #A88A00; } .palco .etic[fill="#F99D1C"] { fill: #B45309; } .palco .etic[fill="#A79BE8"] { fill: #5E50A1; } .palco .etic[fill="#E879B9"] { fill: #B8327F; }
 .palco [fill="#EAF2FF"] { fill: #111827; }
 .palco [stroke="rgba(255,255,255,0.25)"] { stroke: rgba(15,23,42,0.3); }
 .palco .cursore { stroke: #111827; }
@@ -342,7 +345,7 @@ body.colori .palco .nome.c-fa { fill: #4D7C0F; } body.colori .palco .nome.c-sol 
     <div class="riga-titolo">
       <div>
         <div class="sopra">Lezione interattiva</div>
-        <h1>Le note sul pentagramma</h1>
+        <h1>Gli elementi del pentagramma</h1>
       </div>
       <div class="spazio-vuoto"></div>
       <span class="contatore" id="contatore"></span>
@@ -633,7 +636,7 @@ function bottone(b) {
   const el = document.createElement("button");
   el.className = "btn" + (b.cls ? " " + b.cls : ""); el.innerHTML = b.t; if (b.id) el.id = b.id;
   if (b.title) el.title = b.title;
-  el.addEventListener("click", () => b.fn(el)); return el;
+  if (b.fn) el.addEventListener("click", () => b.fn(el)); return el;
 }
 function segna(gruppoId, el) { document.querySelectorAll("#" + gruppoId + " .btn").forEach(b => b.classList.toggle("on", b === el)); }
 
@@ -1162,7 +1165,7 @@ PASSI.push({
   ],
   quaderno: "<p><b>Linea di battuta</b> (o stanghetta): linea verticale che suddivide il brano in sezioni di uguale durata, chiamate battute o misure.</p>" +
     "<p><b>Battuta</b>: lo spazio compreso tra due stanghette; organizza il ritmo e le note in parti uguali.</p>" +
-    "<p><b>Doppia stanghetta conclusiva</b>: indica la fine di un brano o una netta transizione formale.</p>",
+    "<p><b>Doppia stanghetta conclusiva</b>: una stanghetta sottile e una grossa; indica la <b>fine</b> del brano.</p>",
   crea() {
     const r = this.r = R(60, 950, 250, "violino");
     const X = { b1: 380, b2: 570, b3: 760, fine: 940 };
@@ -1217,13 +1220,13 @@ PASSI.push({
 
 /* ---------- 11. Ritmo, pulsazione e metro ---------- */
 PASSI.push({
-  cap: 2, breve: "Pulsazione e metro", titolo: "Ritmo, pulsazione e metro",
+  cap: 2, breve: "Pulsazione e metro", titolo: "Pulsazione, ritmo e metro",
   punti: [
-    "Il <b>ritmo</b> è fatto di eventi che si ripetono con <b>cadenza regolare</b> nel tempo.",
-    "La <b>pulsazione</b> (o movimento) è il battito regolare, come quello del cuore: è l'unità che compone la battuta.",
+    "La <b>pulsazione</b> (o movimento) è il battito <b>regolare</b> della musica, come quello del cuore: sempre uguale. Premi ▶ e batti le mani.",
+    "Il <b>ritmo</b> è fatto di suoni e silenzi di <b>durata diversa</b>, lunghi e brevi, che si appoggiano sulla pulsazione. Premi ▶ e ascolta.",
     "Il <b>metro</b> è come si raggruppano le pulsazioni: a <b>2</b>, a <b>3</b> o a <b>4</b>. La prima di ogni gruppo è più <b>forte</b>."
   ],
-  quaderno: "<p><b>Ritmo</b>: successione di eventi con cadenza regolare che si ripete nel tempo.</p><p><b>Pulsazione</b>: unità ritmica primaria che compone la battuta.</p><p><b>Metro</b>: come sono organizzate le pulsazioni.</p>",
+  quaderno: "<p><b>Pulsazione</b> (o movimento): il battito regolare della musica; è l'unità che compone la battuta.</p><p><b>Ritmo</b>: il modo in cui suoni e silenzi, di durata uguale o diversa, si succedono nel tempo.</p><p><b>Metro</b>: come sono organizzate le pulsazioni.</p>",
   crea() {
     this.n = this.n || 4;
     this.disegna();
@@ -1246,6 +1249,11 @@ PASSI.push({
     s += `<text class="etic vela nascosto e-forte" x="${80 + larg / n / 2}" y="140" text-anchor="middle" fill="#FBBF24">FORTE</text>`;
     s += `<text class="etic vela nascosto e-batt" x="${80 + larg * 1.5}" y="370" text-anchor="middle" fill="#34D399">UNA BATTUTA</text>`;
     s += `<path class="freccia vela nascosto e-batt2" style="--luce:#34D399" d="M${80 + larg + 8} 330 V344 H${80 + 2 * larg - 8} V330"/>`;
+    // il ritmo: suoni lunghi e brevi sopra la pulsazione regolare (si vede nel secondo punto)
+    s += `<g class="vela nascosto e-ritmo"><text class="etic" x="80" y="322">RITMO</text><text class="etic" x="80" y="160">PULSAZIONE</text>`;
+    this.ritmo = []; let t = 0; const passoX = larg / n;
+    while (t < 4 * n) [1, 1, 2, 1, 0.5, 0.5, 2].forEach(d => { if (t + d <= 4 * n) { this.ritmo.push([t, d]); s += `<rect class="r-nota" data-j="${this.ritmo.length - 1}" x="${80 + t * passoX + 4}" y="336" width="${d * passoX - 8}" height="34" rx="9" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/>`; t += d; } });
+    s += `</g>`;
     svg(VB, s);
     qa(".palla").forEach(p => p.addEventListener("click", () => { p.classList.add("batte"); clic(this.f >= 2 && p.classList.contains("primo") ? 2 : 1); dopo(160, () => p.classList.remove("batte")); }));
   },
@@ -1259,6 +1267,8 @@ PASSI.push({
       palle.forEach(p => p.classList.remove("batte")); conte.forEach(c => c.classList.remove("batte"));
       palle[i].classList.add("batte"); if (this.f >= 2) conte[i].classList.add("batte");
       if (this.f >= 2) cart(`<span style="font-size:30px">${(i % this.n) + 1}</span> <span class="piccolo">metro a ${this.n}</span>`, false);
+      if (this.f === 1) this.ritmo.forEach(([t, d], j) => { if (Math.floor(t) !== i) return; const u = 60 / metro.bpm, q = (t - i) * u; suona(67, q, d * u * 0.95);
+        dopo(q * 1000, () => { const r = q1(`.r-nota[data-j="${j}"]`); if (r) { r.classList.remove("pop"); void r.getBBox(); r.classList.add("pop"); } }); });
       return null;
     });
   },
@@ -1268,8 +1278,9 @@ PASSI.push({
     qa(".palla").forEach(p => { const primo = p.classList.contains("primo"); p.setAttribute("r", g && primo ? 30 : 24); p.classList.toggle("forte", g && primo); p.style.setProperty("--luce", g && primo ? "#FBBF24" : "#7DD3FC"); });
     qa(".conta").forEach(c => mostra(c, g)); qa(".sbarra").forEach(c => mostra(c, g));
     [".e-forte", ".e-batt", ".e-batt2"].forEach(c => mostra(q1(c), g));
+    mostra(q1(".e-ritmo"), f === 1);
     const gm = $("#gMetro"); if (gm) gm.style.display = g ? "" : "none";
-    cart(["Ritmo: eventi regolari nel tempo <span class=\"piccolo\">· premi ▶</span>", "Pulsazione: il battito regolare", `Metro: pulsazioni a gruppi di ${this.n}`][f], anim);
+    cart(["Pulsazione: il battito regolare <span class=\"piccolo\">· premi ▶</span>", "Ritmo: suoni lunghi e brevi", `Metro: pulsazioni a gruppi di ${this.n}`][f], anim);
   }
 });
 
@@ -1279,12 +1290,12 @@ PASSI.push({
   cap: 2, breve: "Il tempo (4/4)", titolo: "L'indicazione di tempo",
   punti: [
     "All'inizio del brano si scrive l'<b>indicazione di tempo</b>, come una <b>frazione</b> (ma senza la linea).",
-    "Il numero <b>sopra</b> (unità di misura) dice <b>quanti movimenti</b> ci sono in ogni battuta.",
-    "Il numero <b>sotto</b> (unità di tempo) dice <b>quale figura</b> vale un movimento: 4 = semiminima.",
+    "Il numero <b>sopra</b> dice <b>quanti movimenti</b> ci sono in ogni battuta.",
+    "Il numero <b>sotto</b> dice <b>quale figura</b> vale un movimento (l'<b>unità di tempo</b>): 4 = semiminima.",
     "Ogni movimento si può dividere in parti più brevi: è l'<b>unità di suddivisione</b> (di solito la metà: due crome)."
   ],
-  quaderno: "<p><b>Numeratore</b> (sopra): quanti movimenti ci sono in ogni misura (2, 3 o 4). <b>Denominatore</b> (sotto): la figura che fa da unità di tempo (4 = semiminima, 8 = croma).</p>" +
-    "<p><b>Unità di suddivisione</b>: l'ulteriore frazionamento del movimento in parti più brevi, di solito la metà nei tempi semplici.</p>",
+  quaderno: "<p>Nei tempi <b>semplici</b>: <b>numeratore</b> (sopra) = quanti movimenti in ogni misura (2, 3 o 4); <b>denominatore</b> (sotto) = la figura che vale un movimento (4 = semiminima).</p>" +
+    "<p><b>Unità di misura</b>: la figura che riempie da sola la battuta (in 4/4 la semibreve). <b>Unità di tempo</b>: la figura che vale un movimento (semiminima). <b>Unità di suddivisione</b>: la metà del movimento (croma).</p>",
   crea() {
     this.n = this.n || 4; this.sudd = false;
     this.disegna();
@@ -1319,9 +1330,9 @@ PASSI.push({
     });
     // richiami: unità di misura (sopra) e unità di tempo (sotto)
     s += `<g class="vela nascosto r-su"><path class="freccia" style="--luce:#F87171" d="M201 ${r.y(8) - 8} C201 ${r.y(8) - 62}, 240 ${r.y(8) - 76}, 270 ${r.y(8) - 76}"/>` +
-      `<text class="etic" x="280" y="${r.y(8) - 69}" fill="#F87171">UNITÀ DI MISURA → quanti movimenti in ogni battuta</text></g>`;
+      `<text class="etic" x="280" y="${r.y(8) - 69}" fill="#F87171">SOPRA → quanti movimenti in ogni battuta</text></g>`;
     s += `<g class="vela nascosto r-giu"><path class="freccia" style="--luce:#F87171" d="M201 ${r.yb + 8} C201 ${r.yb + 72}, 240 ${r.yb + 104}, 270 ${r.yb + 104}"/>` +
-      `<text class="etic" x="280" y="${r.yb + 111}" fill="#F87171">UNITÀ DI TEMPO → quale figura vale un movimento</text></g>`;
+      `<text class="etic" x="280" y="${r.yb + 111}" fill="#F87171">SOTTO → quale figura vale un movimento</text></g>`;
     s += `<rect class="colpo" data-c="su" x="170" y="${r.y(8)}" width="62" height="${2 * S}"/><rect class="colpo" data-c="giu" x="170" y="${r.y(4)}" width="62" height="${2 * S}"/>`;
     svg(VB, s);
     qa(".colpo").forEach(c => c.addEventListener("click", () => this.cifra(c.dataset.c)));
@@ -1373,10 +1384,10 @@ const DEFINIZIONI = [
   [8, "Do centrale", "il ponte fra le due chiavi: 1° taglio sotto il violino, 1° taglio sopra il basso."],
   [9, "Linea di battuta (o stanghetta)", "linea verticale che divide il brano in battute (o misure) di uguale durata."],
   [9, "Battuta (o misura)", "lo spazio compreso tra due stanghette; organizza il ritmo e le note in parti uguali."],
-  [9, "Doppia stanghetta conclusiva", "indica la fine di un brano o una netta transizione formale."],
-  [10, "Ritmo · Pulsazione · Metro", "eventi regolari nel tempo · l'unità della battuta · come si raggruppano le pulsazioni."],
-  [11, "Indicazione di tempo", "sopra: quanti movimenti per misura; sotto: la figura di un movimento (4 = semiminima)."],
-  [11, "Unità di suddivisione", "il movimento diviso in parti più brevi, di solito la metà nei tempi semplici."]
+  [9, "Doppia stanghetta conclusiva", "una stanghetta sottile e una grossa: indica la fine del brano."],
+  [10, "Pulsazione · Ritmo · Metro", "il battito regolare · suoni e silenzi nel tempo · le pulsazioni a gruppi."],
+  [11, "Indicazione di tempo", "sopra: quanti movimenti; sotto: la figura di un movimento (4 = semiminima)."],
+  [11, "Unità di misura, tempo, suddivisione", "in 4/4: semibreve (battuta intera), semiminima, croma."]
 ];
 PASSI.push({
   cap: 3, breve: "Sul quaderno", titolo: "Ricapitoliamo", soloTesto: true,
@@ -1393,7 +1404,7 @@ PASSI.push({
     PALCO.innerHTML = ""; PALCO.appendChild(box);
     STRUM.innerHTML = `<div class="allenati"><span>Ora allenati:</span>
       <a class="btn" href="leggi-la-nota.html">🎼 Leggi la nota</a><a class="btn" href="recita-le-note.html">🗣️ Recita le note</a>
-      <a class="btn" href="figure-ritmiche.html">♩ Figure ritmiche</a><a class="btn" href="costruttore-di-battute.html">🧱 Costruttore di battute</a></div>`;
+      <a class="btn" href="figure-e-pause.html">📖 Figure, pause e valori</a><a class="btn" href="costruire-una-battuta.html">📖 Costruire una battuta</a></div>`;
   },
   fase() { cart("📒 Da copiare sul quaderno", false); }
 });

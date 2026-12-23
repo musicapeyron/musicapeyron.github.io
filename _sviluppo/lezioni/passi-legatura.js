@@ -125,7 +125,7 @@ PASSI.push({
     this.B2 = Battute(r, [{ fig: "h", punti: 1 }], { x0: 620, x1: 930, num: 3, barre: 270, conta: 350 });
     // ogni lato ha le sue note, barre e numeri dentro un gruppo, così si può far suonare da solo
     q1(".scena").innerHTML = svgRigo(r, { spazi: true }) + `<g class="lato1">${svgBattute(this.B1, { tempo: "3/4" })}</g><g class="lato2">${svgBattute(this.B2, { chiave: false })}</g>` +
-      `<text class="uguale" x="590" y="${r.y(8) - 40}" text-anchor="middle">=</text>` +
+      `<text class="uguale" x="590" y="${r.y(8) - 20}" text-anchor="middle">=</text>` +
       `<text class="etic" x="405" y="${r.y(8) - 50}" text-anchor="middle">CON LA LEGATURA</text><text class="etic" x="775" y="${r.y(8) - 50}" text-anchor="middle">COL PUNTO</text>`;
     vfRiempi();
   },
@@ -140,8 +140,8 @@ PASSI.push({
     let t = 0; B.ev.forEach((e, i) => { const ri = g.querySelectorAll(".barra .riempi")[i]; dopo((a + e.t * sec) * 1000, () => { ri.style.transition = `transform ${e.d * sec}s linear`; ri.style.transform = "scaleX(1)"; }); });
     dopo((a + 3 * sec + 0.5) * 1000, () => g.querySelectorAll(".barra .riempi").forEach(x => { x.style.transition = "transform .4s"; x.style.transform = "scaleX(0)"; }));
   },
-  prima() { this.suonaLato(this.B1, q1(".lato1")); cart("Con la legatura: <b>3 movimenti</b>", false); },
-  seconda() { this.suonaLato(this.B2, q1(".lato2")); cart("Col punto: <b>3 movimenti</b> · stesso suono", false); },
+  prima() { if (!q1(".lato1")) this.disegna(); this.suonaLato(this.B1, q1(".lato1")); cart("Con la legatura: <b>3 movimenti</b>", false); },
+  seconda() { if (!q1(".lato2")) this.disegna(); this.suonaLato(this.B2, q1(".lato2")); cart("Col punto: <b>3 movimenti</b> · stesso suono", false); },
   fase(f, anim) {
     fermaTutto();
     if (f === 0) { this.disegna(); if (anim) disegnaLegature(true); }
@@ -194,7 +194,7 @@ PASSI.push({
   fase(f, anim) {
     fermaTutto();
     if (f === 0) this.disegna([{ p: [2, 2], valore: true, etichetta: "VALORE" }, { p: [-2, -1, 0], valore: false, etichetta: "PORTAMENTO" }]);
-    else this.disegna([{ p: [4, 5, 6], valore: false }, { p: [3, 3], valore: true }, { p: [1, 0], valore: false }, { p: [5, 5], valore: true }]);
+    else this.disegna([{ p: [3, 4, 5], valore: false }, { p: [3, 3], valore: true }, { p: [1, 0], valore: false }, { p: [5, 5], valore: true }]);
     if (anim) disegnaLegature(true);
     cart(["Note uguali o note diverse?", "Tocca una curva"][f], anim);
     ascoltaNelTesto(this);

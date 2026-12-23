@@ -354,9 +354,10 @@ indicazione di tempo) che prima si spiegavano e si facevano ricopiare sul quader
 - I tagli addizionali; il Do centrale come ponte fra le due chiavi (1° taglio sotto il violino e insieme 1° taglio sopra il basso);
   cenno al setticlavio. Scale di do con i tagli (violino: do centrale → do due tagli sopra; basso: do due tagli sotto → do centrale).
 - Elementi del pentagramma: chiave, indicazione di tempo, linea di battuta, battuta (misura), doppia stanghetta conclusiva.
-- Ritmo, pulsazione (movimento), metro (pulsazioni a gruppi di 2, 3, 4 con accento sulla prima).
-- Indicazione di tempo: numeratore = unità di misura (quanti movimenti per battuta), denominatore = unità di tempo
-  (quale figura vale un movimento: 2 minima, 4 semiminima, 8 croma); unità di suddivisione (la metà nei tempi semplici).
+- Pulsazione (battito regolare), ritmo (suoni e silenzi di durata diversa sopra la pulsazione), metro (pulsazioni a gruppi di 2, 3, 4 con accento sulla prima).
+- Indicazione di tempo: numeratore = quanti movimenti per battuta (nei tempi semplici), denominatore = quale figura vale un movimento.
+  Unità di misura = figura che riempie la battuta (4/4: semibreve), unità di tempo = figura di un movimento, unità di suddivisione = la sua metà.
+  (Dicembre 2026: corrette le definizioni di ritmo e di unità di misura, che nel programma indicavano la cadenza regolare e il numeratore.)
 
 ### Punti di forza
 - **Il docente guida, la pagina mostra.** 13 passi in 4 capitoli (Il pentagramma · Le chiavi e le note · Battute e tempo ·
@@ -546,13 +547,111 @@ Punto 19 del programma. Ottobre 2026. Sorgenti in `_sviluppo/lezioni/` (`passi-t
 ### Come usarlo in classe
 - Passi 1–4 alla LIM, battendo le mani con il legnetto (forte sul primo movimento); il passo 5 in piedi, tutti dirigono.
 - «Quale tempo?» a squadre o a turno alla lavagna, chiedendo di dire il conto a voce prima di toccare.
-- Il passo sui tempi composti è solo un'anticipazione: la lezione vera arriverà più avanti.
+- Il passo sui tempi composti è solo un'anticipazione: poi c'è la lezione «I tempi composti».
 
 ### Scelte fatte (e perché)
 - Nel programma (punto 19) le definizioni di semplice e composto sono **scambiate** («diviso in due → composto»);
   la lezione usa quella corretta (due → semplice, tre → composto), come al punto 7 del programma di seconda.
 - Gli accenti sono scritti F, d, mf sotto i cerchi (le parole intere non ci stanno sotto ogni movimento); nel testo sono per esteso.
 - Le melodie di esempio sono inventate e brevissime, tutte sulle note fra MI e DO del rigo.
+
+---
+
+## Le otto lezioni di dicembre 2026: come sono fatte
+
+Figure, pause e valori · Costruire una battuta · Sincope e contrattempo · I gruppi irregolari · I tempi composti ·
+Gli intervalli · La scala maggiore e minore · Gli strumenti musicali. Chieste da Cristiano perché le app coprivano già la teoria,
+ma mancavano i momenti in cui **la LIM proietta, si spiega e si copia sul quaderno**. Seguono i punti del programma di prima e seconda.
+
+**Struttura uguale per tutte:** spiegazione graduale (una novità per punto, ognuna con il suo «▶ Ascolta») → un passo «prova tu» →
+una domanda a sorpresa con il punteggio al primo colpo → battute o esempi da copiare → ripasso con tutte le definizioni
+e i collegamenti ai giochi per allenarsi. In ogni passo il riquadro «📒 Sul quaderno» compare solo alla fine, quando il concetto è chiaro.
+
+**Valgono per tutte:** niente microfono e nessun dato raccolto; ciò che va a tempo «salta» invece di accendersi; colori delle note del sito;
+l'errore nelle domande dà un **indizio**, non la risposta; tutto in una schermata su LIM, PC e telefono.
+
+## Figure, pause e valori (lezione interattiva)
+
+**Dove:** home → Suono, note e ritmo, prima di «Figure ritmiche» (`figure-e-pause.html`). Programma: prima, punto 7.
+
+- **Concetti:** testa, gambo, codetta; le cinque figure e le loro pause; ogni figura vale la metà della precedente; valore in movimenti
+  e come frazione della semibreve; la trave non cambia la durata.
+- **Punti di forza:** l'**albero dei valori** si tocca e si sente (16 semicrome riempiono lo stesso tempo di una semibreve); la barra è lunga quanto
+  il suono; ogni pausa si ascolta **fra due note**, così il silenzio si misura; pausa di semibreve «appesa» e di minima «appoggiata» viste sul rigo.
+- **In classe:** passi 1–5 in una lezione, pause ed esempi nella successiva; poi il gioco «Figure ritmiche».
+- **Scelte:** la frazione arriva dopo i movimenti e spiega perché sotto c'è 4; si dice sempre «quando il movimento è una semiminima».
+
+## Costruire una battuta (lezione interattiva)
+
+**Dove:** home, prima di «Costruttore di battute» (`costruire-una-battuta.html`). Programma: prima, punto 20.
+
+- **Concetti:** la somma dei valori deve fare quanto dice il tempo; battuta corta, giusta, lunga; completare con nota o pausa;
+  la semibreve non sta in 2/4 e 3/4; la pausa di semibreve per la battuta vuota; le travi mostrano i movimenti.
+- **Punti di forza:** la **scatola** si vede: ciò che manca è un pezzo tratteggiato, ciò che avanza esce in rosso; il metodo ha tre mosse
+  (sommo, sottraggo, scelgo la figura) e collega musica e frazioni; «Costruisci tu» rifiuta una figura troppo lunga spiegando perché.
+- **In classe:** «Il conto torna?» a squadre, dicendo la somma a voce prima di toccare; poi l'aula informatica con il Costruttore.
+
+## Sincope e contrattempo (lezione interattiva)
+
+**Dove:** home, dopo «I tempi semplici» (`sincope-e-contrattempo.html`). Programma: seconda, punto 4.
+
+- **Concetti:** forte e debole fra i movimenti e dentro il movimento (battere e levare); sincope fra suddivisioni, fra movimenti,
+  per legatura oltre la stanghetta; contrattempo con crome e con semiminime.
+- **Punti di forza:** la sincope **nasce** davanti alla classe: quattro crome → due legate → croma–semiminima–croma. La nota sincopata è arancione
+  e sotto si vede che copre il tempo forte. La domanda chiave è una sola: **«che cosa succede sul forte?»** (suono che continua o silenzio).
+- **In classe:** il piede batte i movimenti, le mani le note; metà classe fa il forte e metà il contrattempo («un-pà»).
+- **Scelte:** niente «semplice/composta, regolare/irregolare»: alle medie basta riconoscerla e saperla eseguire.
+
+## I gruppi irregolari (lezione interattiva)
+
+**Dove:** home, dopo «Sincope e contrattempo» (`gruppi-irregolari.html`). Programma: seconda, punto 5.
+
+- **Concetti:** divisione regolare in 2 e 4; tre parti uguali: nessuna figura dura ⅓; terzina (3 al posto di 2), sestina (6 al posto di 4),
+  terzina con pausa, con semiminima e croma, di semiminime.
+- **Punti di forza:** si parte da un **problema** (3 crome sono troppe, 3 semicrome poche) e il numero 3 arriva come soluzione;
+  le parole **pera, fragola, cioccolata** fanno sentire 2, 3 e 4 suoni nello stesso tempo; la domanda finale è solo d'orecchio.
+- **In classe:** leggere ad alta voce le caselle di «Pera, fragola…» cambiandole dal vivo; poi Lettura ritmica, tappa 12.
+- **Scelte:** la duina è nella lezione sui tempi composti, dove serve. Sestina: gli accenti (1-3-5) non sono trattati.
+
+## I tempi composti (lezione interattiva)
+
+**Dove:** home, dopo «I gruppi irregolari» (`tempi-composti.html`). Programma: seconda, punto 7.
+
+- **Concetti:** il movimento si divide in tre e vale una figura col punto; 6/8 = 2 movimenti; 9/8 e 12/8; dal semplice al composto (× 3 sopra, × 2 sotto);
+  le figure nel 6/8; la duina.
+- **Punti di forza:** smonta l'errore tipico («6/8 = 6 movimenti»); **3/4 e 6/8 a confronto** con le stesse sei crome alla stessa velocità:
+  cambiano solo travi e accenti; tarantella e ninna nanna fanno sentire lo stesso tempo veloce e lento.
+- **In classe:** piede sui movimenti, mani sulle crome; quiz misto «vedi / ascolti».
+
+## Gli intervalli (lezione interattiva)
+
+**Dove:** home → Intervalli, scale e accordi, prima di «Nomina gli intervalli» (`gli-intervalli.html`). Programma: seconda, punto 13; terza, punti 5, 9, 13.
+
+- **Concetti:** melodico e armonico; il numero (si conta anche la nota di partenza); dispari = riga-riga, pari = riga-spazio;
+  seconde e terze maggiori e minori, quarte quinte ottave giuste, FA-SI aumentata; le alterazioni cambiano la qualità, mai il numero.
+- **Punti di forza:** prima il **numero**, poi la **qualità**, come nel gioco; pentagramma e tastiera insieme, con i semitoni contati ad archi;
+  il suono è un pianoforte vero, prima una nota dopo l'altra e poi insieme.
+- **Scelte:** «giuste (o perfette)»: il gioco dice «perfette», molti libri «giuste». I casi particolari restano ai tutorial del gioco.
+
+## La scala maggiore e minore (lezione interattiva)
+
+**Dove:** home → Intervalli, scale e accordi, prima di «Ascolta la scala» (`scala-maggiore-e-minore.html`). Programma: seconda, punto 15; terza, punto 17.
+
+- **Concetti:** gradi e tonica; diatonica e cromatica; T T S T T T S; sol e fa maggiore, armatura di chiave; minore naturale;
+  il III grado decide il modo; relative; armonica e melodica.
+- **Punti di forza:** le alterazioni **nascono da un errore**: si parte dalle note naturali, le distanze sbagliate diventano rosse e la classe capisce
+  perché serve il FA♯. In «Costruisci tu» si toccano le note finché tutte le distanze tornano (10 scale, fino a 2 alterazioni).
+- **In classe:** la classe detta «tono, tono, semitono…» mentre un ragazzo costruisce alla LIM; quiz d'orecchio sulle prime tre note.
+
+## Gli strumenti musicali (lezione interattiva)
+
+**Dove:** home, prima di «Riconosci lo strumento» (`gli-strumenti-musicali.html`). Programma: prima, punto 32; seconda, punto 29; terza, punto 29.
+
+- **Concetti:** che cosa vibra; classificazione Hornbostel-Sachs con i modi di suonare (corde sfregate, pizzicate, percosse; bordo, ancia, bocchino);
+  elettrofoni; sezioni dell'orchestra; sezioni e classi a confronto.
+- **Punti di forza:** una sola domanda per tutto («che cosa vibra?»); ogni foto **suona**, con passaggi diversi; «Attenti agli inganni»
+  (pianoforte, sassofono, flauto) prima di svelare la risposta; pianta dell'orchestra da toccare. Theremin e Clara Rockmore.
+- **In classe:** chiedere sempre il perché della classificazione prima di toccare; poi Riconosci lo strumento e Memory con le domande accese.
 
 ---
 

@@ -1,0 +1,31 @@
+/* ---------- tastiera, chitarra, archi, simboli ---------- */
+.mini-alt { display: inline-block; vertical-align: -0.28em; margin-left: 1px; }
+.mini-alt path { fill: currentColor; }
+.glifo-alt { fill: #EAF2FF; transition: fill .3s, filter .3s; }
+.tasto { cursor: pointer; transition: fill .12s; }
+.tasto.bianco { fill: #F1F5F9; stroke: #0f172a; stroke-width: 2; }
+.tasto.bianco.premuto { fill: var(--luce, #FDE047); }
+.tasto.nero { fill: #0b1020; stroke: #64748B; stroke-width: 2; }
+.tasto.nero.premuto { fill: var(--luce, #FDE68A); stroke: #fff; }
+.nome-tasto { font-family: 'Manrope', sans-serif; font-weight: 800; fill: #1e293b; text-anchor: middle; pointer-events: none; }
+.striscia { fill: #94A3B8; pointer-events: none; }
+body.colori .striscia.c-do { fill: var(--do); } body.colori .striscia.c-re { fill: var(--re); } body.colori .striscia.c-mi { fill: #EAB308; }
+body.colori .striscia.c-fa { fill: #84CC16; } body.colori .striscia.c-sol { fill: var(--sol); } body.colori .striscia.c-la { fill: var(--la); } body.colori .striscia.c-si { fill: var(--si); }
+.nomi-neri { pointer-events: none; }
+.nomi-neri .nome { stroke-width: 4px; }
+.arco path { fill: none; stroke: #7DD3FC; stroke-width: 3.5; stroke-linecap: round; }
+.arco text { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 22px; fill: #7DD3FC; text-anchor: middle; paint-order: stroke; stroke: #172036; stroke-width: 6px; }
+.arco.piccolo-arco text { font-size: 17px; }
+.arco.tono path { stroke: #34D399; } .arco.tono text { fill: #34D399; font-size: 24px; }
+.arco.rosa path { stroke: #F472B6; } .arco.rosa text { fill: #F472B6; }
+.etichetta-n .glifo-alt { fill: #EAF2FF; }
+body.colori .etichetta-n .glifo-alt.c-do { fill: var(--do); } body.colori .etichetta-n .glifo-alt.c-re { fill: var(--re); } body.colori .etichetta-n .glifo-alt.c-mi { fill: var(--mi); }
+body.colori .etichetta-n .glifo-alt.c-fa { fill: var(--fa); } body.colori .etichetta-n .glifo-alt.c-sol { fill: #2DD4BF; } body.colori .etichetta-n .glifo-alt.c-la { fill: #A79BE8; } body.colori .etichetta-n .glifo-alt.c-si { fill: #E879B9; }
+/* foglio: tastiera, archi, chitarra e violino */
+.palco .tasto.bianco { stroke: #1F2937; }
+.palco .arco path { stroke: #0284C7; } .palco .arco text { fill: #0369A1; stroke: #FFFFFF; }
+.palco .arco.tono path { stroke: #059669; } .palco .arco.tono text { fill: #047857; }
+.palco .arco.rosa path { stroke: #DB2777; } .palco .arco.rosa text { fill: #BE185D; }
+.palco .etichetta-n .glifo-alt { fill: #111827; }
+body.colori .palco .etichetta-n .glifo-alt.c-do { fill: #D0103A; } body.colori .palco .etichetta-n .glifo-alt.c-re { fill: #D97706; } body.colori .palco .etichetta-n .glifo-alt.c-mi { fill: #A88A00; }
+body.colori .palco .etichetta-n .glifo-alt.c-fa { fill: #4D7C0F; } body.colori .palco .etichetta-n .glifo-alt.c-sol { fill: #00807A; } body.colori .palco .etichetta-n .glifo-alt.c-la { fill: #5E50A1; } body.colori .palco .etichetta-n .glifo-alt.c-si { fill: #B8327F; }
