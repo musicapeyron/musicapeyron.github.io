@@ -21,6 +21,8 @@
 #stampa .riass .def p:last-child { margin: 0; }
 #stampa .riass ul { margin: 0 0 1.5mm; padding-left: 5mm; } #stampa .riass li { margin-bottom: .8mm; }
 #stampa .riass .trucco { border-left: 2.2pt solid #000; padding: .4mm 0 .4mm 3mm; margin: 0 0 2mm; }
+#stampa .affianca { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6mm; align-items: end; } #stampa .affianca > div { min-width: 0; }
+#stampa .provatu { border: .9pt dashed #000; border-radius: 2mm; padding: 2mm 3mm; } #stampa .capovolto { transform: rotate(180deg); font-size: 8.5pt; color: #333; margin-top: 2mm; }
 #stampa .fianco { display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: center; }
 #stampa table { border-collapse: collapse; width: 100%; margin: 0 0 2mm; break-inside: avoid; }
 #stampa td, #stampa th { border: .6pt solid #000; padding: 1.1mm 2mm; text-align: left; vertical-align: middle; } #stampa th { background: #EDEDED; font-weight: 800; }
