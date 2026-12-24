@@ -86,4 +86,4 @@ nuova('espressione', 'espressione.html', "L'espressione",
 nuova('ripetizioni', 'segni-di-ripetizione.html', 'I segni di ripetizione',
   "Lezione interattiva per la LIM: il ritornello, la prima e la seconda volta, il da capo, il segno, la coda e la parola fine. La mappa della partitura, da seguire e ascoltare.", extra_js=['forma-motore.js'], extra_css=['espressione.css'])
 nuova('forma', 'frase-e-forma.html', 'La frase e la forma',
-  "Lezione interattiva per la LIM: la frase musicale, domanda e risposta, ripetizione, variazione e contrasto, le forme AB, ABA, il rondò, strofa e ritornello.", tastiera=True, extra_js=['forma-motore.js'], extra_css=['espressione.css'])
+  "Lezione interattiva per la LIM: la frase musicale, domanda e risposta, ripetizione, variazione e contrasto, le forme AB, ABA, il rondò, il tema con variazioni, strofa e ritornello, con brani veri da ascoltare.", tastiera=True, extra_js=['forma-motore.js'], extra_css=['espressione.css', 'forma.css'])

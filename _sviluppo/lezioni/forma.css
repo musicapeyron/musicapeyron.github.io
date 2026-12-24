@@ -1,0 +1,26 @@
+/* ---------- lezione «La frase e la forma»: il brano vero (video) e la mappa delle sue parti ---------- */
+.brano-forma { position: absolute; inset: 0; padding: 14px; display: grid; grid-template-columns: 1.42fr 1fr; gap: 14px; align-items: center; }
+.bf-video { position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 12px; overflow: hidden; background: #0f172a; }
+.bf-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.bf-cop { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #0f172a; color: #F8FAFC; text-align: left; }
+.bf-cop.senza { background: linear-gradient(135deg, #312E81, #831843); }
+.bf-cop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; }
+.bf-tit { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 10px; font: 600 14px/1.25 'Inter', sans-serif; background: linear-gradient(transparent, rgba(2,6,23,.88)); }
+.bf-tit b { display: block; font: 800 20px/1.15 'Manrope', sans-serif; }
+.bf-play { position: absolute; left: 50%; top: 44%; translate: -50% -50%; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; padding-left: 5px; font-size: 27px; color: #0f172a; background: var(--cap, #F472B6); box-shadow: 0 4px 16px rgba(0,0,0,.45); }
+.bf-mappa { display: grid; gap: 7px; }
+.bf-p { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; text-align: left; padding: 5px 9px 5px 5px; border-radius: 12px; border: 2px solid #E2E8F0; background: #fff; color: #1F2937; cursor: pointer; font: 600 15px/1.22 'Inter', sans-serif; }
+.bf-l { min-width: 42px; height: 38px; padding: 0 9px; border-radius: 9px; display: grid; place-items: center; font: 800 23px/1 'Manrope', sans-serif; color: #0f172a; }
+.bf-l.parola { min-width: 84px; font-size: 14.5px; }
+.bf-p:hover { border-color: #94A3B8; }
+.bf-p.ora { border-color: #0f172a; background: #FEF9C3; }
+.bf-p.coperta .bf-l { font-size: 0; background: #E2E8F0 !important; } .bf-p.coperta .bf-l::after { content: "?"; font-size: 23px; color: #64748B; } .bf-p.coperta .bf-t { visibility: hidden; }
+.bf-mappa.lunga { gap: 3px; } .bf-mappa.lunga .bf-p { padding: 1px 8px 1px 2px; font-size: 14px; border-width: 1.5px; } .bf-mappa.lunga .bf-l { height: 25px; }
+.bf-chiedi { text-align: center; color: #1F2937; font: 800 22px/1.3 'Manrope', sans-serif; } .bf-chiedi span { display: block; font-size: 74px; line-height: 1.2; } .bf-chiedi small { display: block; margin-top: 6px; font: 600 16px/1.35 'Inter', sans-serif; color: #475569; }
+@media (max-width: 620px) and (orientation: portrait) {
+  .palco:has(.brano-forma) { height: auto; }
+  .brano-forma { position: static; grid-template-columns: 1fr; padding: 8px; gap: 8px; }
+  .bf-video { height: 24vh; aspect-ratio: auto; } .bf-tit b { font-size: 16px; } .bf-tit { font-size: 12px; padding: 22px 10px 7px; } .bf-play { width: 52px; height: 52px; font-size: 20px; }
+  .bf-mappa { gap: 4px; } .bf-p, .bf-mappa.lunga .bf-p { font-size: 12.5px; padding: 2px 7px 2px 3px; gap: 8px; border-width: 1.5px; } .bf-l, .bf-mappa.lunga .bf-l { height: 25px; min-width: 32px; font-size: 16px; } .bf-l.parola, .bf-mappa.lunga .bf-l.parola { min-width: 70px; font-size: 12px; } .bf-mappa.lunga .bf-l { height: 21px; } .bf-p.coperta .bf-l::after { font-size: 16px; }
+  .bf-chiedi { font-size: 16px; } .bf-chiedi span { font-size: 40px; } .bf-chiedi small { font-size: 13px; }
+}

@@ -691,7 +691,10 @@ Stesso motore delle altre (`_sviluppo/lezioni/`): si spiega un punto alla volta,
 
 ### La frase e la forma (`frase-e-forma.html`)
 - **Concetti**: frase, domanda e risposta, ripetizione/variazione/contrasto, AB, ABA, rondò, tema con variazioni, strofa e ritornello.
-- **Punti di forza**: blocchi colorati con dentro il profilo della melodia (i puntini salgono e scendono); si riconosce la forma a orecchio.
+- **Punti di forza**: le forme si imparano su **musica vera**, da ascoltare intera. AB: Aria sulla quarta corda di Bach; ABA: «Lascia ch'io pianga» di Händel e il Minuetto di Boccherini; rondò: «Per Elisa» e il Rondeau di Purcell; tema con variazioni: Mozart e Paganini; canzone: «Azzurro» e «Someone like you».
+- **La mappa delle parti** accanto al video: mentre si ascolta si tocca la parte che si sente. Con «Copri la mappa» la classe scrive le lettere sul quaderno e poi controlla, scoprendole una alla volta.
+- **Ripetizione, variazione e contrasto** con melodie famose scritte sul pentagramma (Fra Martino, Inno alla gioia, Brilla brilla la stellina…): si sente e si vede che cosa cambia.
+- **Quiz «Che forma è?»** su tre brani veri (Čajkovskij, Daquin, Haydn): la mappa compare solo dopo la risposta e il video non si interrompe.
 
 ---
 
